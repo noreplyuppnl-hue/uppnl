@@ -20,7 +20,7 @@
       color: #212529;
     }
     .top-bar { background: var(--bpnl-dark); color: #fff; font-size: 13px; padding: 6px 0; }
-    .top-bar a { color: #ffd54f; text-decoration: none; cursor: pointer; }
+    .top-bar a { color: #ffd54f; text-decoration: none; }
     .brand-header { background: #ffffff; padding: 12px 0; border-bottom: 2px solid #dee2e6; }
     .emblem-box {
       width: 72px; height: 72px; border-radius: 50%;
@@ -33,7 +33,7 @@
     .bpnl-navbar { background: linear-gradient(180deg, #0e4b8f 0%, #093261 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
     .bpnl-navbar .nav-link {
       color: #ffffff !important; font-weight: 600; font-size: 14px;
-      padding: 11px 14px !important; border-right: 1px solid rgba(255,255,255,0.12); cursor: pointer;
+      padding: 11px 14px !important; border-right: 1px solid rgba(255,255,255,0.12);
     }
     .bpnl-navbar .nav-link:hover, .bpnl-navbar .dropdown-item:hover { background-color: var(--bpnl-green); color: #fff !important; }
     .news-ticker { background: #ffffff; border-bottom: 2px solid var(--bpnl-orange); padding: 7px 0; }
@@ -96,9 +96,9 @@
         </div>
       </div>
       <div class="d-flex gap-2">
-        <button type="button" class="btn btn-success fw-bold px-4" href="/apply.html">
+        <a href="/apply.html" class="btn btn-success fw-bold px-4">
           <i class="fa-solid fa-user-plus me-1"></i> ऑनलाइन आवेदन करें
-        </button>
+        </a>
         <a href="/admin.html" class="btn btn-outline-primary fw-bold">
           <i class="fa-solid fa-user-shield me-1"></i> एडमिन
         </a>
@@ -114,7 +114,7 @@
       </button>
       <div class="collapse navbar-collapse" id="mainMenu">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="#">मुख पृष्ठ</a></li>
+          <li class="nav-item"><a class="nav-link" href="/">मुख पृष्ठ</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">संगठन</a>
             <ul class="dropdown-menu">
@@ -130,7 +130,16 @@
               <li><a class="dropdown-item" href="#activitiesSection">दुग्धधारा बिक्री केंद्र</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="#activitiesSection">प्रशिक्षण एवं गतिविधियां</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">प्रशिक्षण कार्यक्रम</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/apply.html">पशु स्वास्थ्य कार्यकर्ता (AHW)</a></li>
+              <li><a class="dropdown-item" href="/apply.html">डेयरी फार्मिंग प्रशिक्षण</a></li>
+              <li><a class="dropdown-item" href="/apply.html">बकरी एवं मुर्गी पालन प्रशिक्षण</a></li>
+              <li><a class="dropdown-item" href="/apply.html">पैरावेट सह कृत्रिम गर्भाधान</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#activitiesSection">योजनाएं एवं गतिविधियां</a></li>
           <li class="nav-item"><a class="nav-link" href="/apply.html">ऑनलाइन आवेदन</a></li>
           <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क करें</a></li>
         </ul>
@@ -153,14 +162,14 @@
     <div class="row g-3">
       <div class="col-lg-8">
         <div id="bpnlSlider" class="carousel slide hero-banner shadow-sm" data-bs-ride="carousel">
-          <div class="carousel-inner" id="sliderContainer">
+          <div class="carousel-inner">
             <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80');">
               <div class="banner-caption">
                 <div style="max-width: 560px;">
                   <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold" id="slide1Badge">ग्रामीण विकास एवं पशुपालन</span>
                   <h2 class="fw-bold mb-2" id="slide1Title">पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण</h2>
                   <p class="small mb-3" id="slide1Desc">ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।</p>
-                  <button type="button" class="btn btn-warning fw-bold px-4" href="/apply.html">अभी ऑनलाइन आवेदन करें</button>
+                  <a href="/apply.html" class="btn btn-warning fw-bold px-4">अभी ऑनलाइन आवेदन करें</a>
                 </div>
               </div>
             </div>
@@ -170,7 +179,7 @@
                   <span class="badge bg-success mb-2 px-3 py-1 fw-bold" id="slide2Badge">उन्नत पशु आहार एवं सेवा</span>
                   <h2 class="fw-bold mb-2" id="slide2Title">उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा</h2>
                   <p class="small mb-3" id="slide2Desc">दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।</p>
-                  <a href="#activitiesSection" class="btn btn-light text-primary fw-bold px-4">निगम की गतिविधियां देखें</a>
+                  <a href="/apply.html" class="btn btn-light text-primary fw-bold px-4">पंजीकरण फॉर्म खोलें</a>
                 </div>
               </div>
             </div>
@@ -213,18 +222,14 @@
       <div class="bpnl-heading">
         <h3>निगम की मुख्य गतिविधियां एवं सेवाएं</h3>
       </div>
-      <div class="row g-3" id="activitiesGrid">
-        <!-- JS द्वारा डायनामिक कार्ड लोड होंगे -->
-      </div>
+      <div class="row g-3" id="activitiesGrid"></div>
     </section>
   </div>
 
   <!-- Stats Strip -->
   <section class="stats-bar mt-4">
     <div class="container">
-      <div class="row text-center g-3" id="statsGrid">
-        <!-- JS द्वारा डायनामिक आंकड़े लोड होंगे -->
-      </div>
+      <div class="row text-center g-3" id="statsGrid"></div>
     </div>
   </section>
 
@@ -239,9 +244,9 @@
           <p class="small mb-0"><i class="fa-solid fa-envelope text-warning me-2"></i>Send Mail Us: <span id="footerEmail">info@uppnl.in</span></p>
         </div>
         <div class="col-md-4">
-          <h5>महत्वपूर्ण विभाग एवं केंद्र</h5>
+          <h5>महत्वपूर्ण विभाग एवं लिंक</h5>
           <ul class="list-unstyled small lh-lg">
-            <li><a href="#activitiesSection" class="text-light text-decoration-none">› प्रशिक्षण एवं कौशल विकास विभाग</a></li>
+            <li><a href="/apply.html" class="text-light text-decoration-none">› ऑनलाइन पंजीकरण / आवेदन 2026-27</a></li>
             <li><a href="#activitiesSection" class="text-light text-decoration-none">› पशुपालक सेवा एवं ज्ञान केंद्र</a></li>
             <li><a href="#activitiesSection" class="text-light text-decoration-none">› पशु आहार एवं उत्पादन विभाग</a></li>
             <li><a href="/admin.html" class="text-light text-decoration-none">› विभागीय एडमिन पैनल</a></li>
@@ -261,61 +266,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Online Application Popup Modal -->
-  <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header text-white" style="background: var(--bpnl-blue);">
-          <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-signature me-2 text-warning"></i>ऑनलाइन आवेदन / पंजीकरण प्रपत्र</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div id="successAlert" class="alert alert-success d-none" role="alert"></div>
-          <form id="applyForm">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label fw-semibold">आवेदक का पूरा नाम *</label>
-                <input type="text" name="full_name" class="form-control" required placeholder="अपना पूरा नाम लिखें">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label fw-semibold">पिता / पति का नाम *</label>
-                <input type="text" name="father_name" class="form-control" required placeholder="पिता या पति का नाम लिखें">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">मोबाइल नंबर *</label>
-                <input type="tel" name="mobile" class="form-control" required pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">पंजीकृत ईमेल आईडी</label>
-                <input type="email" name="email" class="form-control" placeholder="example@gmail.com">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">योजना / प्रशिक्षण / पद चुनें *</label>
-                <select name="scheme_name" id="schemeSelect" class="form-select" required>
-                  <option value="">-- चयन करें --</option>
-                </select>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label fw-semibold">जनपद (जिला) *</label>
-                <input type="text" name="district" class="form-control" required placeholder="अपने जनपद का नाम लिखें">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label fw-semibold">राज्य *</label>
-                <input type="text" name="state" class="form-control" value="उत्तर प्रदेश" required>
-              </div>
-              <div class="col-12 text-end mt-4">
-                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">बंद करें</button>
-                <button type="submit" id="submitBtn" class="btn btn-success px-4 fw-bold">
-                  <i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -349,12 +299,6 @@
         { num: "15,000+", label: "प्रशिक्षित कार्यकर्ता" },
         { num: "50,000+", label: "लाभान्वित पशुपालक" }
       ],
-      schemes: [
-        "पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)",
-        "पशुपालक सेवा केंद्र संचालक",
-        "डेयरी उद्यमिता विकास प्रशिक्षण",
-        "पशु आहार सर्वेक्षण एवं वितरण"
-      ],
       footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं पंजीकृत ईमेल आईडी (Inbox / Spam फ़ोल्डर) को नियमित रूप से जांचते रहें।"
     };
 
@@ -380,7 +324,6 @@
       document.getElementById('aboutHeading').innerText = c.aboutHeading;
       document.getElementById('aboutBody').innerText = c.aboutBody;
 
-      // गतिविधियां कार्ड रेंडर करें
       document.getElementById('activitiesGrid').innerHTML = (c.activities || []).map(item => `
         <div class="col-md-4 col-sm-6">
           <div class="activity-card shadow-sm">
@@ -391,18 +334,12 @@
         </div>
       `).join('');
 
-      // आंकड़े (Stats) रेंडर करें
       document.getElementById('statsGrid').innerHTML = (c.stats || []).map(s => `
         <div class="col-md-3 col-6">
           <h2 class="fw-bold mb-0">${s.num}</h2>
           <small>${s.label}</small>
         </div>
       `).join('');
-
-      // आवेदन फॉर्म ड्रॉपडाउन रेंडर करें
-      const select = document.getElementById('schemeSelect');
-      select.innerHTML = '<option value="">-- चयन करें --</option>' +
-        (c.schemes || []).map(sch => `<option value="${sch}">${sch}</option>`).join('');
     }
 
     async function loadSiteContent() {
@@ -424,7 +361,7 @@
         if (data.success && data.notices.length > 0) {
           board.innerHTML = data.notices.map(n => `
             <div class="notice-row">
-              <a href="${n.link || '#'}">
+              <a href="${n.link && n.link !== '#' ? n.link : '/apply.html'}">
                 <i class="fa-solid fa-caret-right text-danger me-1"></i> ${n.title}
               </a>
               ${n.is_new ? '<span class="new-pill">NEW</span>' : ''}
@@ -432,45 +369,15 @@
           `).join('');
         } else {
           board.innerHTML = `
-            <div class="notice-row"><a href="#" href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
-            <div class="notice-row"><a href="#" href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> सभी अभ्यर्थी आवेदन के समय सही मोबाइल नंबर एवं ईमेल आईडी दर्ज करें।</a></div>
+            <div class="notice-row"><a href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
+            <div class="notice-row"><a href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> सभी अभ्यर्थी आवेदन के समय सही मोबाइल नंबर, आधार संख्या एवं ईमेल आईडी दर्ज करें।</a></div>
+            <div class="notice-row"><a href="#activitiesSection"><i class="fa-solid fa-caret-right text-danger me-1"></i> जनपद एवं विकास खंड स्तर पर पशु आहार बिक्री केंद्र डीलरशिप दिशा-निर्देश।</a></div>
           `;
         }
       } catch (e) {
         board.innerHTML = '<p class="text-muted small">सूचनाएं उपलब्ध नहीं हैं।</p>';
       }
     }
-
-    document.getElementById('applyForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.innerText = 'सबमिट हो रहा है...';
-
-      const formData = Object.fromEntries(new FormData(e.target).entries());
-
-      try {
-        const res = await fetch('/api/apply', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
-        });
-        const result = await res.json();
-        if (result.success) {
-          const alertBox = document.getElementById('successAlert');
-          alertBox.classList.remove('d-none');
-          alertBox.innerHTML = `<strong>आवेदन सफल!</strong> आपका पंजीकरण नंबर है: <strong>${result.reg_no}</strong>`;
-          e.target.reset();
-        } else {
-          alert('त्रुटि: ' + result.error);
-        }
-      } catch (err) {
-        alert('सर्वर से संपर्क नहीं हो पाया।');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें';
-      }
-    });
 
     loadSiteContent();
     loadNotices();

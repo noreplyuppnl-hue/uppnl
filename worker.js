@@ -58,7 +58,7 @@ export default {
           }
           await env.DB.prepare(
             "INSERT INTO notices (title, link, is_new) VALUES (?, ?, ?)"
-          ).bind(data.title, data.link || "#", data.is_new ? 1 : 0).run();
+          ).bind(data.title, data.link || "/apply.html", data.is_new ? 1 : 0).run();
           return Response.json({ success: true });
         } catch (err) {
           return Response.json({ success: false, error: err.message }, { status: 500 });

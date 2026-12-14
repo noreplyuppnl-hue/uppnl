@@ -18,7 +18,7 @@
     <!-- Login Box -->
     <div id="loginBox" class="card shadow-sm mx-auto p-4" style="max-width: 420px;">
       <h5 class="fw-bold text-center text-primary mb-3">एडमिन लॉगिन</h5>
-      <input type="password" id="adminPass" class="form-control mb-3" placeholder="पासवर्ड दर्ज करें (9520063490)">
+      <input type="password" id="adminPass" class="form-control mb-3" placeholder="पासवर्ड दर्ज करें (admin123)">
       <button onclick="loginAdmin()" class="btn btn-primary w-100 fw-bold">लॉगिन करें</button>
     </div>
 
@@ -49,7 +49,7 @@
                 <input type="text" id="noticeTitle" class="form-control" placeholder="नोटिस का शीर्षक लिखें">
               </div>
               <div class="col-md-3">
-                <input type="text" id="noticeLink" class="form-control" placeholder="लिंक (वैकल्पिक, जैसे #)">
+                <input type="text" id="noticeLink" class="form-control" placeholder="लिंक (वैकल्पिक, जैसे /apply.html)">
               </div>
               <div class="col-md-3">
                 <button onclick="addNotice()" class="btn btn-success w-100 fw-bold">नोटिस प्रकाशित करें</button>
@@ -185,15 +185,15 @@
               <button onclick="loadApplications()" class="btn btn-outline-primary btn-sm">रिफ्रेश करें</button>
             </div>
             <div class="table-responsive">
-              <table class="table table-bordered table-striped align-middle">
+              <table class="table table-bordered table-striped align-middle small">
                 <thead class="table-primary">
                   <tr>
-                    <th>पंजीकरण नं.</th>
-                    <th>नाम</th>
-                    <th>पिता का नाम</th>
-                    <th>मोबाइल</th>
-                    <th>योजना / पद</th>
-                    <th>जनपद / राज्य</th>
+                    <th>पंजीकरण नं. / वर्ग</th>
+                    <th>अभ्यर्थी एवं परिवार विवरण</th>
+                    <th>संपर्क</th>
+                    <th>पद एवं योग्यता</th>
+                    <th>पता एवं जनपद</th>
+                    <th>फ़ोटो / हस्ताक्षर</th>
                   </tr>
                 </thead>
                 <tbody id="appsTableBody"></tbody>
@@ -286,7 +286,6 @@
       });
       document.getElementById('cfg_schemes').value = (currentContent.schemes || []).join('\n');
 
-      // 6 Activities Editor
       document.getElementById('activitiesEditor').innerHTML = currentContent.activities.map((act, idx) => `
         <div class="col-md-6">
           <div class="border rounded p-3 bg-light">
@@ -298,7 +297,6 @@
         </div>
       `).join('');
 
-      // 4 Stats Editor
       document.getElementById('statsEditor').innerHTML = currentContent.stats.map((st, idx) => `
         <div class="col-md-3 col-6">
           <div class="border rounded p-2 bg-light">
@@ -363,12 +361,32 @@
       }
       tbody.innerHTML = apps.map(a => `
         <tr>
-          <td class="fw-bold text-primary">${a.reg_no}</td>
-          <td>${a.full_name}</td>
-          <td>${a.father_name}</td>
-          <td>${a.mobile}</td>
-          <td>${a.scheme_name}</td>
-          <td>${a.district}, ${a.state}</td>
+          <td class="fw-bold text-primary">
+            ${a.reg_no}<br>
+            <small class="text-muted">${a.category || ''} | ${a.gender || ''}</small>
+          </td>
+          <td>
+            <strong>${a.full_name}</strong><br>
+            <small>पिता: ${a.father_name || '-'} | माता: ${a.mother_name || '-'}</small><br>
+            <small class="text-muted">DOB: ${a.dob || '-'} | Aadhaar: ${a.aadhaar || '-'}</small>
+          </td>
+          <td>
+            ${a.mobile}<br>
+            <small class="text-muted">${a.email || '-'}</small>
+          </td>
+          <td>
+            <strong>${a.scheme_name}</strong><br>
+            <small class="text-success">10वीं: ${a.edu_10_board || '-'} (${a.edu_10_year || '-'}) - ${a.edu_10_percent || '-'}</small><br>
+            <small class="text-secondary">12वीं: ${a.edu_12_board || '-'} (${a.edu_12_percent || '-'})</small>
+          </td>
+          <td>
+            ${a.district}, ${a.domicile_state || a.state || ''}<br>
+            <small class="text-muted">${a.address || ''} (${a.pincode || ''})</small>
+          </td>
+          <td class="text-center">
+            ${a.photo_data ? `<img src="${a.photo_data}" style="width:45px;height:55px;object-fit:cover;border:1px solid #ccc;">` : '-'}
+            ${a.sign_data ? `<br><img src="${a.sign_data}" style="width:65px;height:22px;object-fit:contain;border:1px solid #ccc;margin-top:2px;">` : ''}
+          </td>
         </tr>
       `).join('');
     }
@@ -391,7 +409,7 @@
 
     async function addNotice() {
       const title = document.getElementById('noticeTitle').value.trim();
-      const link = document.getElementById('noticeLink').value.trim() || '#';
+      const link = document.getElementById('noticeLink').value.trim() || '/apply.html';
       if (!title) return alert('कृपया नोटिस का शीर्षक लिखें');
 
       const res = await fetch('/api/notices', {

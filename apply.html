@@ -13,71 +13,15 @@
       --bpnl-green: #1e7e34;
       --bpnl-orange: #e65100;
     }
-    body {
-      background-color: #eef2f7;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #1e293b;
-    }
-    .top-header {
-      background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue));
-      color: #fff;
-      padding: 14px 0;
-      border-bottom: 4px solid var(--bpnl-orange);
-    }
-    .step-badge {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--bpnl-blue);
-      text-align: center;
-    }
-    .form-section-card {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      margin-bottom: 22px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-    .section-head {
-      background: #e8f0fe;
-      color: var(--bpnl-blue);
-      font-weight: 700;
-      font-size: 16px;
-      padding: 10px 16px;
-      border-bottom: 2px solid var(--bpnl-blue);
-      border-left: 5px solid var(--bpnl-orange);
-    }
+    body { background-color: #eef2f7; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; }
+    .top-header { background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue)); color: #fff; padding: 14px 0; border-bottom: 4px solid var(--bpnl-orange); }
+    .step-badge { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; font-weight: 700; color: var(--bpnl-blue); text-align: center; }
+    .form-section-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; margin-bottom: 22px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .section-head { background: #e8f0fe; color: var(--bpnl-blue); font-weight: 700; font-size: 16px; padding: 10px 16px; border-bottom: 2px solid var(--bpnl-blue); border-left: 5px solid var(--bpnl-orange); }
     .req { color: #dc2626; font-weight: bold; }
-    .preview-box {
-      width: 135px;
-      height: 165px;
-      border: 2px dashed #94a3b8;
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin: 0 auto;
-    }
-    .preview-sign {
-      width: 190px;
-      height: 65px;
-      border: 2px dashed #94a3b8;
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin: 0 auto;
-    }
-    .preview-box img, .preview-sign img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .preview-box { width: 135px; height: 165px; border: 2px dashed #94a3b8; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; }
+    .preview-sign { width: 190px; height: 65px; border: 2px dashed #94a3b8; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; }
+    .preview-box img, .preview-sign img { max-width: 100%; max-height: 100%; object-fit: contain; }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
@@ -87,7 +31,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header class="top-header no-print">
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
@@ -101,7 +44,6 @@
   </header>
 
   <div class="container my-4">
-    <!-- Process Steps Bar -->
     <div class="row g-2 mb-3 no-print">
       <div class="col-md-3 col-6"><div class="step-badge">1. व्यक्तिगत व संपर्क विवरण</div></div>
       <div class="col-md-3 col-6"><div class="step-badge">2. निवास एवं पत्राचार पता</div></div>
@@ -109,16 +51,13 @@
       <div class="col-md-3 col-6"><div class="step-badge">4. फ़ोटो, हस्ताक्षर एवं सबमिट</div></div>
     </div>
 
-    <!-- Instructions Box -->
     <div class="alert alert-warning border-warning small no-print">
-      <strong><i class="fa-solid fa-circle-info me-1"></i> महत्वपूर्ण निर्देश (UPESSC पैटर्न के अनुरूप):</strong>
-      सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पासपोर्ट साइज फ़ोटो (JPG/PNG) व हस्ताक्षर स्पष्ट अपलोड करें।
+      <strong><i class="fa-solid fa-circle-info me-1"></i> महत्वपूर्ण निर्देश:</strong>
+      सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पासपोर्ट साइज फ़ोटो व हस्ताक्षर स्पष्ट अपलोड करें।
     </div>
 
-    <!-- MAIN REGISTRATION FORM -->
     <form id="fullRegistrationForm" class="no-print">
-      
-      <!-- SECTION 1: Post & Contact Verification -->
+      <!-- SECTION 1 -->
       <div class="form-section-card">
         <div class="section-head">भाग-1: आवेदन पद एवं संपर्क विवरण (Post & Contact Details)</div>
         <div class="p-3">
@@ -149,7 +88,7 @@
         </div>
       </div>
 
-      <!-- SECTION 2: Personal Details -->
+      <!-- SECTION 2 -->
       <div class="form-section-card">
         <div class="section-head">भाग-2: अभ्यर्थी का व्यक्तिगत विवरण (Personal Details)</div>
         <div class="p-3">
@@ -216,7 +155,7 @@
         </div>
       </div>
 
-      <!-- SECTION 3: Domicile & Communication Address -->
+      <!-- SECTION 3 -->
       <div class="form-section-card">
         <div class="section-head">भाग-3: मूल निवास एवं पत्राचार का पता (Domicile & Address Details)</div>
         <div class="p-3">
@@ -253,7 +192,7 @@
         </div>
       </div>
 
-      <!-- SECTION 4: Educational Qualification -->
+      <!-- SECTION 4 -->
       <div class="form-section-card">
         <div class="section-head">भाग-4: शैक्षणिक योग्यता विवरण (Academic Qualification Details)</div>
         <div class="p-3 table-responsive">
@@ -293,7 +232,7 @@
         </div>
       </div>
 
-      <!-- SECTION 5: Photo & Signature Upload -->
+      <!-- SECTION 5 -->
       <div class="form-section-card">
         <div class="section-head">भाग-5: अभ्यर्थी का फ़ोटो एवं हस्ताक्षर अपलोड (Photo & Signature Upload)</div>
         <div class="p-3">
@@ -304,7 +243,7 @@
                 <span class="text-muted small">फ़ोटो प्रीव्यू</span>
               </div>
               <input type="file" id="photoInput" accept="image/jpeg,image/png,image/jpg" class="form-control form-control-sm mx-auto" style="max-width: 280px;" required>
-              <small class="text-muted d-block mt-1">अधिकतम साइज: 100 KB (JPG/PNG)</small>
+              <small class="text-muted d-block mt-1">JPG / PNG फ़ोटो चुनें</small>
             </div>
             <div class="col-md-6">
               <label class="form-label fw-bold">अभ्यर्थी के स्पष्ट हस्ताक्षर अपलोड करें <span class="req">*</span></label>
@@ -312,13 +251,13 @@
                 <span class="text-muted small">हस्ताक्षर प्रीव्यू</span>
               </div>
               <input type="file" id="signInput" accept="image/jpeg,image/png,image/jpg" class="form-control form-control-sm mx-auto" style="max-width: 280px;" required>
-              <small class="text-muted d-block mt-1">अधिकतम साइज: 50 KB (सफ़ेद कागज पर काली/नीली स्याही से)</small>
+              <small class="text-muted d-block mt-1">सफ़ेद कागज पर काली/नीली स्याही से</small>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SECTION 6: Declaration -->
+      <!-- SECTION 6 -->
       <div class="form-section-card">
         <div class="section-head">भाग-6: घोषणा (Declaration)</div>
         <div class="p-3">
@@ -337,7 +276,7 @@
       </div>
     </form>
 
-    <!-- ACKNOWLEDGEMENT RECEIPT (Shown after successful submission) -->
+    <!-- ACKNOWLEDGEMENT RECEIPT -->
     <div id="receiptSection" class="d-none">
       <div class="alert alert-success text-center no-print">
         <h5 class="fw-bold mb-1"><i class="fa-solid fa-circle-check me-1"></i> आपका ऑनलाइन पंजीकरण सफलतापूर्वक पूर्ण हो गया है!</h5>
@@ -345,7 +284,6 @@
         <button onclick="window.print()" class="btn btn-primary fw-bold px-4 me-2"><i class="fa-solid fa-print me-1"></i> प्रिंट / PDF डाउनलोड करें</button>
         <a href="/" class="btn btn-outline-dark fw-bold">मुख्य पृष्ठ पर जाएं</a>
       </div>
-
       <div class="card p-4 receipt-box border-dark" id="receiptContent"></div>
     </div>
   </div>
@@ -354,7 +292,6 @@
     let compressedPhotoBase64 = "";
     let compressedSignBase64 = "";
 
-    // एडमिन पैनल से अपडेट किए गए पद लोड करें
     async function loadSchemes() {
       try {
         const res = await fetch('/api/site-content');
@@ -367,7 +304,6 @@
       } catch (e) {}
     }
 
-    // इमेज को हल्का (Compress) करके Base64 में बदलें ताकि D1 डेटाबेस में आसानी से सेव हो
     function compressImage(file, maxWidth, maxHeight, callback) {
       const reader = new FileReader();
       reader.onload = function(event) {
