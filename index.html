@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>उत्तर प्रदेश पशुपालन एवं विकास निगम | आधिकारिक पोर्टल</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-green: #14532d;
+      --nav-green: #15803d;
+      --saffron: #ea580c;
+      --bg-light: #f4f7f5;
+    }
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg-light);
+      color: #1f2937;
+    }
+    /* Top Bar */
+    .top-bar {
+      background: var(--primary-green);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 2px solid var(--saffron);
+    }
+    .top-bar a { color: #fff; text-decoration: none; }
+    .top-bar a:hover { color: #fde047; }
+
+    /* Header */
+    .main-header {
+      background: #fff;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .org-logo {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-green);
+      padding: 4px;
+      object-fit: contain;
+    }
+    .org-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-green);
+      margin: 0;
+    }
+    .org-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--saffron);
+      margin: 0;
+    }
+    .apply-btn {
+      background: linear-gradient(135deg, var(--saffron), #c2410c);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+    }
+    .apply-btn:hover { color: #fff; background: #9a3412; }
+
+    /* Navbar */
+    .main-navbar { background: var(--nav-green); padding: 0; }
+    .main-navbar .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+      padding: 12px 16px !important;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .main-navbar .nav-link:hover, .main-navbar .nav-link.active {
+      background: var(--saffron);
+    }
+
+    /* Ticker */
+    .ticker-bar {
+      background: #fff;
+      border-bottom: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-label {
+      background: var(--saffron);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 16px;
+      white-space: nowrap;
+    }
+    .ticker-content { padding: 6px 12px; width: 100%; font-weight: 600; color: #b91c1c; }
+    .ticker-content a { color: #b91c1c; text-decoration: none; margin-right: 35px; }
+
+    /* Slider */
+    .hero-carousel img { height: 380px; object-fit: cover; }
+    .carousel-caption {
+      background: rgba(20, 83, 45, 0.85);
+      border-left: 5px solid var(--saffron);
+      border-radius: 6px;
+      padding: 15px 20px;
+    }
+
+    /* Boxes & Cards */
+    .section-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--primary-green);
+      margin-bottom: 22px;
+    }
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+    .scheme-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 100%;
+      background: #fff;
+    }
+    .scheme-card img { height: 155px; width: 100%; object-fit: cover; }
+
+    /* Notice Sidebar */
+    .notice-box {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #d1d5db;
+      margin-bottom: 20px;
+    }
+    .notice-header {
+      background: var(--primary-green);
+      color: #fff;
+      padding: 12px 15px;
+      font-weight: 700;
+    }
+    .notice-scroll {
+      height: 270px;
+      padding: 12px;
+      background: #fefce8;
+    }
+    .notice-item {
+      padding: 8px 5px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .notice-item a { color: #1e293b; text-decoration: none; font-weight: 600; }
+    .badge-new {
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .quick-links a {
+      display: block;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      color: var(--primary-green);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .quick-links a:hover { background: #dcfce7; }
+
+    /* Footer */
+    .main-footer {
+      background: #111827;
+      color: #d1d5db;
+      padding-top: 35px;
+      border-top: 4px solid var(--saffron);
+    }
+    .footer-title {
+      color: #fff;
+      font-weight: 700;
+      border-left: 3px solid var(--saffron);
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-bottom {
+      background: #030712;
+      padding: 12px 0;
+      margin-top: 25px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP BAR -->
+  <div class="top-bar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <div>
+        <i class="fa-solid fa-phone me-1"></i> हेल्पलाइन: <a href="tel:+919520063490">+91 95200 63490</a>
+        <span class="mx-2">|</span>
+        <i class="fa-solid fa-envelope me-1"></i> <a href="mailto:info@uppnl.in">info@uppnl.in</a>
+      </div>
+      <div>
+        <a href="admin.html" class="badge bg-warning text-dark text-decoration-none"><i class="fa-solid fa-lock me-1"></i> एडमिन लॉगिन</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER -->
+  <header class="main-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="https://via.placeholder.com/100x100.png?text=UPPNL" alt="Logo" class="org-logo" />
+        <div>
+          <h1 class="org-title">आपकी संस्था / निगम का नाम</h1>
+          <p class="org-subtitle">(पंजीकृत स्वायत्त प्रशिक्षण एवं विकास संस्थान)</p>
+        </div>
+      </div>
+      <button class="btn apply-btn" data-bs-toggle="modal" data-bs-target="#applyModal">
+        <i class="fa-solid fa-pen-to-square me-1"></i> ऑनलाइन आवेदन करें
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
+    <div class="container">
+      <button class="navbar-toggler my-2" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">होम</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">संगठन</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#about">संस्था का परिचय</a></li>
+              <li><a class="dropdown-item" href="#about">उद्देश्य एवं लक्ष्य</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">योजनाएं</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#schemes">कौशल विकास प्रशिक्षण</a></li>
+              <li><a class="dropdown-item" href="#schemes">डिजिटल शिक्षा मिशन</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">भर्ती / ऑनलाइन आवेदन</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">संपर्क करें</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 4. TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-label"><i class="fa-solid fa-bullhorn me-1"></i> ताज़ा सूचना</div>
+    <div class="ticker-content">
+      <marquee id="topTicker" behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+        ★ ऑनलाइन आवेदन पोर्टल सक्रिय है — इच्छुक अभ्यर्थी अंतिम तिथि से पूर्व आवेदन करें।
+      </marquee>
+    </div>
+  </div>
+
+  <!-- 5. HERO SLIDER -->
+  <div id="heroSlider" class="carousel slide hero-carousel" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Banner 1" />
+        <div class="carousel-caption d-none d-md-block text-start">
+          <h3 class="fw-bold">कौशल विकास एवं आत्मनिर्भर भारत अभियान</h3>
+          <p class="mb-0">युवाओं को व्यावहारिक प्रशिक्षण एवं रोजगार से जोड़ने की पहल।</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Banner 2" />
+        <div class="carousel-caption d-none d-md-block text-start">
+          <h3 class="fw-bold">ऑनलाइन प्रवेश एवं पंजीकरण 2026-27</h3>
+          <p class="mb-0">घर बैठे ऑनलाइन आवेदन करें और अपना पंजीकरण नंबर प्राप्त करें।</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- 6. MAIN 2-COLUMN BODY -->
+  <main class="container my-4">
+    <div class="row">
+      <!-- Left 70% -->
+      <div class="col-lg-8">
+        <section class="section-box" id="about">
+          <h2 class="section-heading">संस्था का <span style="color: var(--saffron);">परिचय</span></h2>
+          <p style="text-align: justify; line-height: 1.8;">
+            <strong>आपकी संस्था का नाम</strong> की स्थापना ग्रामीण एवं शहरी क्षेत्रों में कौशल विकास, प्रशिक्षण, डिजिटल साक्षरता और स्वरोजगार को बढ़ावा देने के उद्देश्य से की गई है। हमारी संस्था का लक्ष्य युवाओं को आधुनिक तकनीक और व्यावहारिक प्रशिक्षण के माध्यम से आत्मनिर्भर बनाना है।
+          </p>
+        </section>
+
+        <section class="section-box" id="schemes">
+          <h2 class="section-heading">प्रमुख <span style="color: var(--saffron);">योजनाएं एवं कार्यक्रम</span></h2>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="scheme-card">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Scheme 1" />
+                <div class="p-3">
+                  <h6 class="fw-bold text-success">कौशल विकास प्रशिक्षण</h6>
+                  <p class="small text-muted">रोजगारपरक एवं व्यावहारिक प्रशिक्षण कार्यक्रम।</p>
+                  <button class="btn btn-sm btn-outline-success w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#applyModal">आवेदन करें</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="scheme-card">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Scheme 2" />
+                <div class="p-3">
+                  <h6 class="fw-bold text-success">डिजिटल साक्षरता अभियान</h6>
+                  <p class="small text-muted">छात्र-छात्राओं को कंप्यूटर एवं डिजिटल तकनीक का प्रशिक्षण।</p>
+                  <button class="btn btn-sm btn-outline-success w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#applyModal">आवेदन करें</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="scheme-card">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Scheme 3" />
+                <div class="p-3">
+                  <h6 class="fw-bold text-success">ग्रामीण उद्यमिता केंद्र</h6>
+                  <p class="small text-muted">जिला एवं ब्लॉक स्तर पर प्रशिक्षण केंद्र स्थापना।</p>
+                  <button class="btn btn-sm btn-outline-success w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#applyModal">आवेदन करें</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 30% -->
+      <div class="col-lg-4">
+        <div class="notice-box">
+          <div class="notice-header"><i class="fa-solid fa-bell me-2"></i> नवीनतम सूचनाएं / विज्ञप्ति</div>
+          <div class="notice-scroll">
+            <marquee direction="up" scrollamount="2" height="250" onmouseover="this.stop();" onmouseout="this.start();" id="noticeBoard">
+              <div class="notice-item">सूचनाएं लोड हो रही हैं...</div>
+            </marquee>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <div class="notice-header" style="background: var(--saffron);"><i class="fa-solid fa-link me-2"></i> महत्वपूर्ण लिंक्स</div>
+          <div class="quick-links">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#applyModal">» ऑनलाइन आवेदन करें (Apply Online)</a>
+            <a href="#">» प्रवेश पत्र डाउनलोड करें (Admit Card)</a>
+            <a href="#">» परीक्षा परिणाम देखें (Result)</a>
+            <a href="admin.html">» एडमिन पैनल लॉगिन (Admin)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="main-footer" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h5 class="footer-title">संस्था के बारे में</h5>
+          <p class="small">हमारी संस्था युवाओं को कौशल प्रशिक्षण, डिजिटल शिक्षा और रोजगार के अवसर उपलब्ध कराने के लिए प्रतिबद्ध है।</p>
+        </div>
+        <div class="col-md-6">
+          <h5 class="footer-title">संपर्क सूत्र</h5>
+          <p class="small mb-1"><i class="fa-solid fa-location-dot text-warning me-2"></i> मुख्य कार्यालय: आपका पूरा पता, शहर, राज्य</p>
+          <p class="small mb-1"><i class="fa-solid fa-phone text-warning me-2"></i> हेल्पलाइन: +91 95200 63490</p>
+          <p class="small mb-0"><i class="fa-solid fa-envelope text-warning me-2"></i> ईमेल: info@uppnl.in</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      © 2026 आपकी संस्था का नाम। सर्वाधिकार सुरक्षित।
+    </div>
+  </footer>
+
+  <!-- APPLY MODAL -->
+  <div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header text-white" style="background: var(--primary-green);">
+          <h5 class="modal-title fw-bold">ऑनलाइन आवेदन फॉर्म</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="successAlert" class="alert alert-success d-none"></div>
+          <form id="applyForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">आवेदक का पूरा नाम *</label>
+                <input type="text" class="form-control" name="full_name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">पिता / पति का नाम *</label>
+                <input type="text" class="form-control" name="father_name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">मोबाइल नंबर *</label>
+                <input type="tel" class="form-control" name="mobile" pattern="[0-9]{10}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">ईमेल आईडी</label>
+                <input type="email" class="form-control" name="email" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">योजना / पद चुनें *</label>
+                <select class="form-select" name="scheme_name" required>
+                  <option value="कौशल विकास प्रशिक्षण">कौशल विकास प्रशिक्षण</option>
+                  <option value="डिजिटल साक्षरता अभियान">डिजिटल साक्षरता अभियान</option>
+                  <option value="ग्रामीण उद्यमिता केंद्र">ग्रामीण उद्यमिता केंद्र</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold">जिला *</label>
+                <input type="text" class="form-control" name="district" required />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold">राज्य *</label>
+                <input type="text" class="form-control" name="state" required />
+              </div>
+            </div>
+            <div class="mt-4 text-end">
+              <button type="submit" class="btn btn-success fw-bold px-4" id="submitBtn">आवेदन सबमिट करें</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 1. डेटाबेस से लाइव नोटिस लोड करना
+    async function loadNotices() {
+      try {
+        const res = await fetch('/api/notices');
+        const data = await res.json();
+        if (data.success && data.notices.length > 0) {
+          const board = document.getElementById('noticeBoard');
+          const ticker = document.getElementById('topTicker');
+          board.innerHTML = data.notices.map(n => `
+            <div class="notice-item">
+              <a href="${n.link}">${n.title} ${n.is_new ? '<span class="badge-new">NEW</span>' : ''}</a>
+              <div class="text-muted small mt-1"><i class="fa-regular fa-calendar me-1"></i> ${n.created_at}</div>
+            </div>
+          `).join('');
+          ticker.innerHTML = data.notices.map(n => `<a href="${n.link}">★ ${n.title}</a>`).join('');
+        }
+      } catch (e) {
+        console.log('Notice load error:', e);
+      }
+    }
+    loadNotices();
+
+    // 2. आवेदन फॉर्म सबमिट करना
+    document.getElementById('applyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerText = 'सबमिट हो रहा है...';
+
+      const formData = Object.fromEntries(new FormData(e.target).entries());
+      try {
+        const res = await fetch('/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        const result = await res.json();
+        if (result.success) {
+          const alertBox = document.getElementById('successAlert');
+          alertBox.classList.remove('d-none');
+          alertBox.innerHTML = `<strong>आवेदन सफल!</strong> आपका पंजीकरण नंबर है: <strong>${result.reg_no}</strong>`;
+          e.target.reset();
+        } else {
+          alert('त्रुटि: ' + result.error);
+        }
+      } catch (err) {
+        alert('सर्वर से संपर्क नहीं हो पाया।');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'आवेदन सबमिट करें';
+      }
+    });
+  </script>
+</body>
+</html>
