@@ -24,6 +24,39 @@
 
     <!-- Main Admin Dashboard -->
     <div id="dashboardBox" class="d-none">
+
+      <!-- LIVE ACCOUNT-WISE COLLECTION SUMMARY CARDS -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+          <div class="card shadow-sm border-0 border-start border-4 border-primary p-3 h-100">
+            <div class="small fw-bold text-primary" id="card_acc1_title">Razorpay Account 1</div>
+            <div class="fs-4 fw-bold text-dark mt-1">₹<span id="card_acc1_amt">0</span></div>
+            <small class="text-muted"><span id="card_acc1_cnt">0</span> कैंडिडेट Paid</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card shadow-sm border-0 border-start border-4 border-success p-3 h-100">
+            <div class="small fw-bold text-success" id="card_acc2_title">Razorpay Account 2</div>
+            <div class="fs-4 fw-bold text-dark mt-1">₹<span id="card_acc2_amt">0</span></div>
+            <small class="text-muted"><span id="card_acc2_cnt">0</span> कैंडिडेट Paid</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card shadow-sm border-0 border-start border-4 border-warning p-3 h-100">
+            <div class="small fw-bold text-dark" id="card_acc3_title">Razorpay Account 3</div>
+            <div class="fs-4 fw-bold text-dark mt-1">₹<span id="card_acc3_amt">0</span></div>
+            <small class="text-muted"><span id="card_acc3_cnt">0</span> कैंडिडेट Paid</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card shadow-sm border-0 border-start border-4 border-danger p-3 h-100 bg-white">
+            <div class="small fw-bold text-danger">कुल कलेक्शन (Total Paid)</div>
+            <div class="fs-4 fw-bold text-success mt-1">₹<span id="card_total_amt">0</span></div>
+            <small class="text-muted">कुल <span id="card_total_cnt">0</span> सफल भुगतान</small>
+          </div>
+        </div>
+      </div>
+
       <ul class="nav nav-tabs mb-3 fw-bold" id="adminTabs">
         <li class="nav-item">
           <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabPaidApps">
@@ -58,11 +91,19 @@
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
                 <h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5>
-                <small class="text-muted">यहाँ यह भी दिखेगा कि पेमेंट किस Razorpay Account (Account 1 / 2 / 3) में गया है।</small>
+                <small class="text-muted">अकाउंट फ़िल्टर से आप हर खाते का अलग हिसाब भी देख सकते हैं।</small>
               </div>
-              <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold">
-                <i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें
-              </button>
+              <div class="d-flex gap-2 align-items-center">
+                <select id="accountFilter" onchange="filterPaidByAccount()" class="form-select form-select-sm fw-bold" style="width: 190px;">
+                  <option value="ALL">सभी Accounts दिखाएं</option>
+                  <option value="Account 1">केवल Account 1</option>
+                  <option value="Account 2">केवल Account 2</option>
+                  <option value="Account 3">केवल Account 3</option>
+                </select>
+                <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold text-nowrap">
+                  <i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें
+                </button>
+              </div>
             </div>
 
             <div class="table-responsive">
@@ -141,10 +182,12 @@
 
             <!-- 3 Razorpay Accounts Boxes -->
             <div class="row g-3 mb-4">
-              <!-- Account 1 -->
               <div class="col-md-4">
                 <div class="border rounded p-3 bg-light h-100 border-primary">
-                  <h6 class="fw-bold text-primary border-bottom pb-2">Razorpay Account 1</h6>
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                    <h6 class="fw-bold text-primary mb-0">Razorpay Account 1</h6>
+                    <span class="badge bg-primary">जमा: ₹<span id="box_acc1_amt">0</span></span>
+                  </div>
                   <div class="mb-2">
                     <label class="small fw-semibold">अकाउंट का नाम / पहचान</label>
                     <input type="text" id="cfg_rzp1_label" class="form-control form-control-sm" placeholder="जैसे: Main Bank A/c">
@@ -160,10 +203,12 @@
                 </div>
               </div>
 
-              <!-- Account 2 -->
               <div class="col-md-4">
                 <div class="border rounded p-3 bg-light h-100 border-success">
-                  <h6 class="fw-bold text-success border-bottom pb-2">Razorpay Account 2</h6>
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                    <h6 class="fw-bold text-success mb-0">Razorpay Account 2</h6>
+                    <span class="badge bg-success">जमा: ₹<span id="box_acc2_amt">0</span></span>
+                  </div>
                   <div class="mb-2">
                     <label class="small fw-semibold">अकाउंट का नाम / पहचान</label>
                     <input type="text" id="cfg_rzp2_label" class="form-control form-control-sm" placeholder="जैसे: Second Account">
@@ -179,10 +224,12 @@
                 </div>
               </div>
 
-              <!-- Account 3 -->
               <div class="col-md-4">
                 <div class="border rounded p-3 bg-light h-100 border-warning">
-                  <h6 class="fw-bold text-dark border-bottom pb-2">Razorpay Account 3</h6>
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                    <h6 class="fw-bold text-dark mb-0">Razorpay Account 3</h6>
+                    <span class="badge bg-warning text-dark">जमा: ₹<span id="box_acc3_amt">0</span></span>
+                  </div>
                   <div class="mb-2">
                     <label class="small fw-semibold">अकाउंट का नाम / पहचान</label>
                     <input type="text" id="cfg_rzp3_label" class="form-control form-control-sm" placeholder="जैसे: Third Account">
@@ -338,6 +385,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     let savedPassword = "";
+    let allApplicationsCache = [];
+
     const DEFAULT_NAV_PAGES = {
       home: { label: "मुख पृष्ठ" },
       org: { label: "संगठन", title: "संगठन का परिचय एवं उद्देश्य", body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने वाला संस्थान है।" },
@@ -424,6 +473,10 @@
             ...data.content,
             navPages: { ...DEFAULT_NAV_PAGES, ...(data.content.navPages || {}) }
           };
+          // Update summary card custom labels
+          if (currentContent.rzp1_label) document.getElementById('card_acc1_title').innerText = `Account 1 (${currentContent.rzp1_label})`;
+          if (currentContent.rzp2_label) document.getElementById('card_acc2_title').innerText = `Account 2 (${currentContent.rzp2_label})`;
+          if (currentContent.rzp3_label) document.getElementById('card_acc3_title').innerText = `Account 3 (${currentContent.rzp3_label})`;
         }
       } catch (e) {}
       populateEditors();
@@ -511,8 +564,10 @@
         body: JSON.stringify({ password: savedPassword, content: currentContent })
       });
       const data = await res.json();
-      if (data.success) alert('तीनों Razorpay Accounts और सभी सेटिंग्स सफलतापूर्वक सेव हो गई हैं!');
-      else alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
+      if (data.success) {
+        alert('तीनों Razorpay Accounts और सभी सेटिंग्स सफलतापूर्वक सेव हो गई हैं!');
+        loadAdminContent();
+      } else alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
     }
 
     async function loadApplications() {
@@ -577,39 +632,82 @@
       if (data.success) loadApplications();
     }
 
+    function updateCollectionCards(paidApps) {
+      let a1Amt = 0, a1Cnt = 0;
+      let a2Amt = 0, a2Cnt = 0;
+      let a3Amt = 0, a3Cnt = 0;
+      let totAmt = 0;
+
+      paidApps.forEach(a => {
+        const amt = Number(a.fee_amount || 0);
+        totAmt += amt;
+        if (a.payment_account === 'Account 1') { a1Amt += amt; a1Cnt++; }
+        else if (a.payment_account === 'Account 2') { a2Amt += amt; a2Cnt++; }
+        else if (a.payment_account === 'Account 3') { a3Amt += amt; a3Cnt++; }
+      });
+
+      document.getElementById('card_acc1_amt').innerText = a1Amt.toLocaleString('en-IN');
+      document.getElementById('card_acc1_cnt').innerText = a1Cnt;
+      document.getElementById('box_acc1_amt').innerText = a1Amt.toLocaleString('en-IN');
+
+      document.getElementById('card_acc2_amt').innerText = a2Amt.toLocaleString('en-IN');
+      document.getElementById('card_acc2_cnt').innerText = a2Cnt;
+      document.getElementById('box_acc2_amt').innerText = a2Amt.toLocaleString('en-IN');
+
+      document.getElementById('card_acc3_amt').innerText = a3Amt.toLocaleString('en-IN');
+      document.getElementById('card_acc3_cnt').innerText = a3Cnt;
+      document.getElementById('box_acc3_amt').innerText = a3Amt.toLocaleString('en-IN');
+
+      document.getElementById('card_total_amt').innerText = totAmt.toLocaleString('en-IN');
+      document.getElementById('card_total_cnt').innerText = paidApps.length;
+    }
+
+    function filterPaidByAccount() {
+      const selected = document.getElementById('accountFilter').value;
+      const paidApps = allApplicationsCache.filter(a => a.payment_status === 'PAID');
+      const filtered = selected === 'ALL' ? paidApps : paidApps.filter(a => a.payment_account === selected);
+      renderPaidRows(filtered);
+    }
+
+    function renderPaidRows(paidApps) {
+      const paidBody = document.getElementById('paidTableBody');
+      if (!paidApps.length) {
+        paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">इस श्रेणी में अभी कोई शुल्क भुगतान रिकॉर्ड नहीं है।</td></tr>';
+        return;
+      }
+      paidBody.innerHTML = paidApps.map(a => `
+        <tr>
+          <td class="fw-bold text-primary">${a.reg_no}<br><small class="text-muted">DOB: ${a.dob}</small></td>
+          <td><strong>${a.full_name}</strong><br><small>पिता: ${a.father_name}</small></td>
+          <td>${a.scheme_name}<br><small>${a.mobile}</small></td>
+          <td>
+            <span class="badge bg-success">₹${a.fee_amount} PAID</span>
+            ${a.payment_account ? `<span class="badge bg-dark ms-1">${a.payment_account}</span>` : ''}
+            <br><small class="fw-bold">ID: ${a.transaction_id}</small>
+          </td>
+          <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
+          <td>
+            ${Number(a.admit_issued) === 1
+              ? `<span class="badge bg-primary mb-1">Admit Card जारी है</span><br>
+                 <small class="text-muted d-block mb-1">${a.exam_date} | ${a.exam_center}</small>
+                 <button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", ${JSON.stringify(a.exam_date||"")}, ${JSON.stringify(a.exam_time||"")}, ${JSON.stringify(a.exam_center||"")})' class="btn btn-outline-primary btn-sm py-0">Edit</button>
+                 <button onclick="revokeAdmitCard(${a.id}, '${a.reg_no}')" class="btn btn-outline-warning btn-sm py-0">रोकें</button>`
+              : `<button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", "", "", "")' class="btn btn-warning btn-sm fw-bold mb-1">Admit Card जारी करें</button>`
+            }
+            <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm py-0 ms-1"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
     function renderApplications(apps) {
+      allApplicationsCache = apps;
       document.getElementById('appCount').innerText = apps.length;
       const paidApps = apps.filter(a => a.payment_status === 'PAID');
       document.getElementById('paidCount').innerText = paidApps.length;
 
-      const paidBody = document.getElementById('paidTableBody');
-      if (!paidApps.length) {
-        paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक किसी ने शुल्क भुगतान नहीं किया है।</td></tr>';
-      } else {
-        paidBody.innerHTML = paidApps.map(a => `
-          <tr>
-            <td class="fw-bold text-primary">${a.reg_no}<br><small class="text-muted">DOB: ${a.dob}</small></td>
-            <td><strong>${a.full_name}</strong><br><small>पिता: ${a.father_name}</small></td>
-            <td>${a.scheme_name}<br><small>${a.mobile}</small></td>
-            <td>
-              <span class="badge bg-success">₹${a.fee_amount} PAID</span>
-              ${a.payment_account ? `<span class="badge bg-dark ms-1">${a.payment_account}</span>` : ''}
-              <br><small class="fw-bold">ID: ${a.transaction_id}</small>
-            </td>
-            <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
-            <td>
-              ${Number(a.admit_issued) === 1
-                ? `<span class="badge bg-primary mb-1">Admit Card जारी है</span><br>
-                   <small class="text-muted d-block mb-1">${a.exam_date} | ${a.exam_center}</small>
-                   <button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", ${JSON.stringify(a.exam_date||"")}, ${JSON.stringify(a.exam_time||"")}, ${JSON.stringify(a.exam_center||"")})' class="btn btn-outline-primary btn-sm py-0">Edit</button>
-                   <button onclick="revokeAdmitCard(${a.id}, '${a.reg_no}')" class="btn btn-outline-warning btn-sm py-0">रोकें</button>`
-                : `<button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", "", "", "")' class="btn btn-warning btn-sm fw-bold mb-1">Admit Card जारी करें</button>`
-              }
-              <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm py-0 ms-1"><i class="fa-solid fa-trash"></i></button>
-            </td>
-          </tr>
-        `).join('');
-      }
+      updateCollectionCards(paidApps);
+      filterPaidByAccount();
 
       const tbody = document.getElementById('appsTableBody');
       if (!apps.length) {

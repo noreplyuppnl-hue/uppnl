@@ -84,12 +84,12 @@
         <div class="col-md-6" id="paymentGatewayBox">
           <div class="card-box p-4 h-100 border-top border-4 border-warning">
             <h6 class="fw-bold text-dark border-bottom pb-2">
-              <i class="fa-solid fa-shield-halved text-success me-1"></i> ऑनलाइन शुल्क भुगतान (Razorpay Secure Gateway)
+              <i class="fa-solid fa-shield-halved text-success me-1"></i> UPPNL ऑनलाइन शुल्क भुगतान (Secure Gateway)
             </h6>
 
             <div id="unpaidControls" class="text-center py-2">
               <p class="small text-muted mb-3">
-                UPI (GPay / PhonePe / Paytm), Debit Card, Credit Card, Net Banking या Wallet से तुरंत भुगतान करें। भुगतान होते ही रसीद अपने आप सत्यापित हो जाएगी।
+                UPI (GPay / PhonePe / Paytm), Debit Card, Credit Card, Net Banking या Wallet से तुरंत <strong>UPPNL</strong> को शुल्क भुगतान करें। भुगतान होते ही रसीद अपने आप सत्यापित हो जाएगी।
               </p>
               <button type="button" id="rzpPayNowBtn" onclick="startRazorpayPayment()" class="btn btn-success btn-lg w-100 fw-bold shadow-sm">
                 <i class="fa-solid fa-lock me-2"></i> ₹<span id="btnFeeText"></span> ऑनलाइन भुगतान करें (Pay Now)
@@ -101,7 +101,7 @@
 
             <div id="paidSuccessMsg" class="d-none text-center py-3">
               <i class="fa-solid fa-circle-check text-success fs-1 mb-2"></i>
-              <h6 class="fw-bold text-success">आपका आवेदन शुल्क सफलतापूर्वक जमा हो चुका है!</h6>
+              <h6 class="fw-bold text-success">आपका आवेदन शुल्क सफलतापूर्वक UPPNL में जमा हो चुका है!</h6>
               <p class="small text-muted mb-0" id="admitWaitMsg">एडमिट कार्ड जारी होने पर यहीं से डाउनलोड कर सकेंगे।</p>
             </div>
           </div>
@@ -283,7 +283,7 @@
     async function startRazorpayPayment() {
       const btn = document.getElementById('rzpPayNowBtn');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> पेमेंट गेटवे खुल रहा है...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> UPPNL पेमेंट गेटवे खुल रहा है...';
 
       try {
         const orderRes = await fetch('/api/razorpay/create-order', {
@@ -304,8 +304,8 @@
           key: orderData.key_id,
           amount: orderData.amount,
           currency: orderData.currency,
-          name: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
-          description: `Application Fee (${currentApp.reg_no})`,
+          name: "UPPNL",
+          description: `UPPNL Application Fee (${currentApp.reg_no})`,
           order_id: orderData.order_id,
           prefill: {
             name: currentApp.full_name,
@@ -329,7 +329,7 @@
             });
             const verifyData = await verifyRes.json();
             if (verifyData.success) {
-              alert("बधाई हो! आपका शुल्क भुगतान सफलतापूर्वक सत्यापित हो गया है।");
+              alert("बधाई हो! आपका शुल्क भुगतान सफलतापूर्वक UPPNL में जमा हो गया है।");
               currentApp.payment_status = "PAID";
               currentApp.transaction_id = response.razorpay_payment_id;
               currentApp.fee_amount = String(orderData.fee_inr);
