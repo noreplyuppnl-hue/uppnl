@@ -1,96 +1,113 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>एडमिन पैनल | पोर्टल प्रबंधन</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>एडमिन पैनल - उत्तर प्रदेश पशुपालन निगम लिमिटेड</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
+
   <nav class="navbar navbar-dark bg-success px-3">
-    <span class="navbar-brand fw-bold">एडमिन कंट्रोल पैनल</span>
-    <a href="index.html" class="btn btn-sm btn-light fw-bold">वेबसाइट देखें</a>
+    <span class="navbar-brand fw-bold">उत्तर प्रदेश पशुपालन निगम लिमिटेड - एडमिन पैनल</span>
+    <a href="/" class="btn btn-light btn-sm fw-semibold">मुख्य वेबसाइट पर जाएं</a>
   </nav>
 
   <div class="container my-4">
-    <!-- Login Box -->
-    <div id="loginBox" class="card mx-auto p-4 shadow-sm" style="max-width: 400px;">
-      <h5 class="fw-bold mb-3 text-center">एडमिन लॉगिन</h5>
-      <input type="password" id="adminPass" class="form-control mb-3" placeholder="पासवर्ड डालें (admin123)" />
-      <button class="btn btn-success w-100 fw-bold" onclick="loginAdmin()">लॉगिन करें</button>
+    <!-- Login Card -->
+    <div id="loginBox" class="card shadow-sm mx-auto p-4" style="max-width: 420px;">
+      <h5 class="fw-bold text-center text-success mb-3">एडमिन लॉगिन</h5>
+      <input type="password" id="adminPass" class="form-control mb-3" placeholder="पासवर्ड दर्ज करें (admin123)">
+      <button onclick="loginAdmin()" class="btn btn-success w-100 fw-bold">लॉगिन करें</button>
     </div>
 
     <!-- Dashboard -->
-    <div id="dashboard" class="d-none">
-      <div class="row g-4">
-        <!-- नया नोटिस जोड़ें -->
-        <div class="col-md-5">
-          <div class="card p-3 shadow-sm">
-            <h5 class="fw-bold text-success mb-3">नया नोटिस / सूचना जोड़ें</h5>
-            <input type="text" id="noticeTitle" class="form-control mb-2" placeholder="सूचना का शीर्षक लिखें..." />
-            <input type="text" id="noticeLink" class="form-control mb-2" placeholder="लिंक (उदा. #applyModal या URL)" value="#" />
-            <div class="form-check mb-3">
-              <input class="form-check-input" type="checkbox" id="noticeNew" checked />
-              <label class="form-check-label">NEW बैज दिखाएं</label>
-            </div>
-            <button class="btn btn-success w-100 fw-bold" onclick="addNotice()">नोटिस प्रकाशित करें</button>
-
-            <hr />
-            <h6 class="fw-bold">मौजूदा नोटिस</h6>
-            <ul class="list-group" id="adminNoticeList"></ul>
+    <div id="dashboardBox" class="d-none">
+      <!-- Add Notice -->
+      <div class="card shadow-sm p-4 mb-4">
+        <h5 class="fw-bold text-success mb-3">नया नोटिस जोड़ें</h5>
+        <div class="row g-2">
+          <div class="col-md-6">
+            <input type="text" id="noticeTitle" class="form-control" placeholder="नोटिस का शीर्षक लिखें">
+          </div>
+          <div class="col-md-3">
+            <input type="text" id="noticeLink" class="form-control" placeholder="लिंक (वैकल्पिक, जैसे #)">
+          </div>
+          <div class="col-md-3 d-flex gap-2">
+            <button onclick="addNotice()" class="btn btn-primary w-100 fw-bold">नोटिस प्रकाशित करें</button>
           </div>
         </div>
+        <hr>
+        <h6 class="fw-bold">प्रकाशित नोटिस सूची:</h6>
+        <div id="adminNoticesList" class="mt-2"></div>
+      </div>
 
-        <!-- आवेदकों की सूची -->
-        <div class="col-md-7">
-          <div class="card p-3 shadow-sm">
-            <h5 class="fw-bold text-primary mb-3">प्राप्त ऑनलाइन आवेदन (Applications)</h5>
-            <div class="table-responsive">
-              <table class="table table-bordered table-sm small">
-                <thead class="table-dark">
-                  <tr>
-                    <th>रजि. नं.</th>
-                    <th>नाम</th>
-                    <th>पिता का नाम</th>
-                    <th>मोबाइल</th>
-                    <th>योजना</th>
-                    <th>जिला</th>
-                  </tr>
-                </thead>
-                <tbody id="appTableBody"></tbody>
-              </table>
-            </div>
-          </div>
+      <!-- Applications List -->
+      <div class="card shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold text-success mb-0">प्राप्त ऑनलाइन आवेदन</h5>
+          <button onclick="loadApplications()" class="btn btn-outline-success btn-sm">रिफ्रेश करें</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle">
+            <thead class="table-success">
+              <tr>
+                <th>पंजीकरण नं.</th>
+                <th>नाम</th>
+                <th>पिता का नाम</th>
+                <th>मोबाइल</th>
+                <th>योजना / पद</th>
+                <th>जनपद / राज्य</th>
+              </tr>
+            </thead>
+            <tbody id="appsTableBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    let savedPass = '';
+    let savedPassword = "";
 
     async function loginAdmin() {
-      savedPass = document.getElementById('adminPass').value;
+      const pass = document.getElementById('adminPass').value;
       const res = await fetch('/api/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'list', password: savedPass })
+        body: JSON.stringify({ action: 'list', password: pass })
       });
       const data = await res.json();
-      if (!data.success) {
-        alert('गलत पासवर्ड!');
-        return;
+      if (data.success) {
+        savedPassword = pass;
+        document.getElementById('loginBox').classList.add('d-none');
+        document.getElementById('dashboardBox').classList.remove('d-none');
+        renderApplications(data.applications);
+        loadAdminNotices();
+      } else {
+        alert(data.error || 'गलत पासवर्ड');
       }
-      document.getElementById('loginBox').classList.add('d-none');
-      document.getElementById('dashboard').classList.remove('d-none');
-      renderApps(data.applications);
-      loadAdminNotices();
     }
 
-    function renderApps(apps) {
-      document.getElementById('appTableBody').innerHTML = apps.map(a => `
+    async function loadApplications() {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'list', password: savedPassword })
+      });
+      const data = await res.json();
+      if (data.success) renderApplications(data.applications);
+    }
+
+    function renderApplications(apps) {
+      const tbody = document.getElementById('appsTableBody');
+      if (!apps.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक कोई आवेदन नहीं आया है।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = apps.map(a => `
         <tr>
-          <td class="fw-bold">${a.reg_no}</td>
+          <td class="fw-bold text-primary">${a.reg_no}</td>
           <td>${a.full_name}</td>
           <td>${a.father_name}</td>
           <td>${a.mobile}</td>
@@ -103,36 +120,47 @@
     async function loadAdminNotices() {
       const res = await fetch('/api/notices');
       const data = await res.json();
-      document.getElementById('adminNoticeList').innerHTML = data.notices.map(n => `
-        <li class="list-group-item d-flex justify-content-between align-items-center small">
-          <span>${n.title}</span>
-          <button class="btn btn-sm btn-danger" onclick="deleteNotice(${n.id})">हटाएं</button>
-        </li>
-      `).join('');
+      const box = document.getElementById('adminNoticesList');
+      if (data.success && data.notices.length) {
+        box.innerHTML = data.notices.map(n => `
+          <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+            <span>${n.title}</span>
+            <button onclick="deleteNotice(${n.id})" class="btn btn-danger btn-sm">हटाएं</button>
+          </div>
+        `).join('');
+      } else {
+        box.innerHTML = '<p class="text-muted small">कोई कस्टम नोटिस नहीं है।</p>';
+      }
     }
 
     async function addNotice() {
-      const title = document.getElementById('noticeTitle').value;
-      const link = document.getElementById('noticeLink').value;
-      const is_new = document.getElementById('noticeNew').checked;
-      if (!title) return alert('शीर्षक लिखें');
+      const title = document.getElementById('noticeTitle').value.trim();
+      const link = document.getElementById('noticeLink').value.trim() || '#';
+      if (!title) return alert('कृपया नोटिस का शीर्षक लिखें');
 
-      await fetch('/api/notices', {
+      const res = await fetch('/api/notices', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: savedPass, title, link, is_new })
+        body: JSON.stringify({ password: savedPassword, title, link, is_new: true })
       });
-      document.getElementById('noticeTitle').value = '';
-      loadAdminNotices();
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('noticeTitle').value = '';
+        document.getElementById('noticeLink').value = '';
+        loadAdminNotices();
+      } else {
+        alert(data.error);
+      }
     }
 
     async function deleteNotice(id) {
-      await fetch('/api/notices', {
+      const res = await fetch('/api/notices', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: savedPass, action: 'delete', id })
+        body: JSON.stringify({ password: savedPassword, action: 'delete', id })
       });
-      loadAdminNotices();
+      const data = await res.json();
+      if (data.success) loadAdminNotices();
     }
   </script>
 </body>
