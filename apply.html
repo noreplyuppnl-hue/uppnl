@@ -37,9 +37,14 @@
         <h4 class="fw-bold mb-0">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
         <small class="text-warning fw-semibold">ऑनलाइन एकल पंजीकरण एवं आवेदन प्रपत्र (Online Registration Form 2026-27)</small>
       </div>
-      <a href="/" class="btn btn-outline-light btn-sm fw-bold">
-        <i class="fa-solid fa-house me-1"></i> मुख्य पृष्ठ पर वापस जाएं
-      </a>
+      <div class="d-flex gap-2">
+        <a href="/login.html" class="btn btn-warning btn-sm fw-bold">
+          <i class="fa-solid fa-right-to-bracket me-1"></i> कैंडिडेट लॉगिन
+        </a>
+        <a href="/" class="btn btn-outline-light btn-sm fw-bold">
+          <i class="fa-solid fa-house me-1"></i> मुख्य पृष्ठ
+        </a>
+      </div>
     </div>
   </header>
 
@@ -53,7 +58,7 @@
 
     <div class="alert alert-warning border-warning small no-print">
       <strong><i class="fa-solid fa-circle-info me-1"></i> महत्वपूर्ण निर्देश:</strong>
-      सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पासपोर्ट साइज फ़ोटो व हस्ताक्षर स्पष्ट अपलोड करें।
+      सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पंजीकरण सबमिट करने के पश्चात <strong>कैंडिडेट लॉगिन</strong> से आवेदन शुल्क का भुगतान करें।
     </div>
 
     <form id="fullRegistrationForm" class="no-print">
@@ -280,9 +285,16 @@
     <div id="receiptSection" class="d-none">
       <div class="alert alert-success text-center no-print">
         <h5 class="fw-bold mb-1"><i class="fa-solid fa-circle-check me-1"></i> आपका ऑनलाइन पंजीकरण सफलतापूर्वक पूर्ण हो गया है!</h5>
-        <p class="mb-2 small">भविष्य के संदर्भ हेतु नीचे दिए गए बटन से अपना आवेदन पत्र प्रिंट करें या PDF में सुरक्षित रखें।</p>
-        <button onclick="window.print()" class="btn btn-primary fw-bold px-4 me-2"><i class="fa-solid fa-print me-1"></i> प्रिंट / PDF डाउनलोड करें</button>
-        <a href="/" class="btn btn-outline-dark fw-bold">मुख्य पृष्ठ पर जाएं</a>
+        <p class="mb-3 small">आवेदन शुल्क जमा करने एवं प्रवेश पत्र (Admit Card) डाउनलोड करने के लिए नीचे दिए गए <strong>फीस भुगतान / कैंडिडेट लॉगिन</strong> बटन पर क्लिक करें।</p>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+          <a href="/login.html" class="btn btn-success fw-bold px-4">
+            <i class="fa-solid fa-credit-card me-1"></i> फीस भुगतान / कैंडिडेट लॉगिन
+          </a>
+          <button onclick="window.print()" class="btn btn-primary fw-bold px-4">
+            <i class="fa-solid fa-print me-1"></i> प्रिंट / PDF डाउनलोड करें
+          </button>
+          <a href="/" class="btn btn-outline-dark fw-bold">मुख्य पृष्ठ पर जाएं</a>
+        </div>
       </div>
       <div class="card p-4 receipt-box border-dark" id="receiptContent"></div>
     </div>
@@ -377,6 +389,7 @@
                 <table class="table table-bordered table-sm">
                   <tr><th style="width:35%">पंजीकरण संख्या (Reg. No.)</th><td class="fw-bold text-danger fs-5">${result.reg_no}</td></tr>
                   <tr><th>आवेदित पद / योजना</th><td class="fw-bold">${formData.scheme_name}</td></tr>
+                  <tr><th>निर्धारित आवेदन शुल्क</th><td class="fw-bold text-success">₹${result.fee_amount || '250'} (कैंडिडेट लॉगिन से भुगतान करें)</td></tr>
                   <tr><th>अभ्यर्थी का नाम</th><td>${formData.full_name}</td></tr>
                   <tr><th>पिता / पति का नाम</th><td>${formData.father_name}</td></tr>
                   <tr><th>माता का नाम</th><td>${formData.mother_name}</td></tr>

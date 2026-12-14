@@ -79,6 +79,7 @@
       </div>
       <div>
         <a href="/apply.html" class="me-3"><i class="fa-solid fa-file-pen me-1"></i>ऑनलाइन आवेदन</a>
+        <a href="/login.html" class="me-3"><i class="fa-solid fa-right-to-bracket me-1"></i>कैंडिडेट लॉगिन</a>
         <a href="/admin.html"><i class="fa-solid fa-lock me-1"></i>एडमिन लॉगिन</a>
       </div>
     </div>
@@ -95,11 +96,14 @@
           <small class="text-muted fw-semibold" id="orgSubtitle">ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान</small>
         </div>
       </div>
-      <div class="d-flex gap-2">
-        <a href="/apply.html" class="btn btn-success fw-bold px-4">
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/apply.html" class="btn btn-success fw-bold px-3">
           <i class="fa-solid fa-user-plus me-1"></i> ऑनलाइन आवेदन करें
         </a>
-        <a href="/admin.html" class="btn btn-outline-primary fw-bold">
+        <a href="/login.html" class="btn btn-primary fw-bold px-3">
+          <i class="fa-solid fa-right-to-bracket me-1"></i> कैंडिडेट लॉगिन
+        </a>
+        <a href="/admin.html" class="btn btn-outline-dark fw-bold">
           <i class="fa-solid fa-user-shield me-1"></i> एडमिन
         </a>
       </div>
@@ -141,6 +145,7 @@
           </li>
           <li class="nav-item"><a class="nav-link" href="#activitiesSection">योजनाएं एवं गतिविधियां</a></li>
           <li class="nav-item"><a class="nav-link" href="/apply.html">ऑनलाइन आवेदन</a></li>
+          <li class="nav-item"><a class="nav-link" href="/login.html">कैंडिडेट लॉगिन / एडमिट कार्ड</a></li>
           <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क करें</a></li>
         </ul>
       </div>
@@ -169,7 +174,8 @@
                   <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold" id="slide1Badge">ग्रामीण विकास एवं पशुपालन</span>
                   <h2 class="fw-bold mb-2" id="slide1Title">पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण</h2>
                   <p class="small mb-3" id="slide1Desc">ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।</p>
-                  <a href="/apply.html" class="btn btn-warning fw-bold px-4">अभी ऑनलाइन आवेदन करें</a>
+                  <a href="/apply.html" class="btn btn-warning fw-bold px-4 me-2">अभी ऑनलाइन आवेदन करें</a>
+                  <a href="/login.html" class="btn btn-light text-primary fw-bold px-3">कैंडिडेट लॉगिन</a>
                 </div>
               </div>
             </div>
@@ -247,8 +253,8 @@
           <h5>महत्वपूर्ण विभाग एवं लिंक</h5>
           <ul class="list-unstyled small lh-lg">
             <li><a href="/apply.html" class="text-light text-decoration-none">› ऑनलाइन पंजीकरण / आवेदन 2026-27</a></li>
+            <li><a href="/login.html" class="text-light text-decoration-none">› कैंडिडेट लॉगिन (फीस भुगतान व एडमिट कार्ड)</a></li>
             <li><a href="#activitiesSection" class="text-light text-decoration-none">› पशुपालक सेवा एवं ज्ञान केंद्र</a></li>
-            <li><a href="#activitiesSection" class="text-light text-decoration-none">› पशु आहार एवं उत्पादन विभाग</a></li>
             <li><a href="/admin.html" class="text-light text-decoration-none">› विभागीय एडमिन पैनल</a></li>
           </ul>
         </div>
@@ -370,7 +376,7 @@
         } else {
           board.innerHTML = `
             <div class="notice-row"><a href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
-            <div class="notice-row"><a href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> सभी अभ्यर्थी आवेदन के समय सही मोबाइल नंबर, आधार संख्या एवं ईमेल आईडी दर्ज करें।</a></div>
+            <div class="notice-row"><a href="/login.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> पंजीकृत अभ्यर्थी शुल्क भुगतान एवं प्रवेश पत्र हेतु कैंडिडेट लॉगिन पर क्लिक करें।</a></div>
             <div class="notice-row"><a href="#activitiesSection"><i class="fa-solid fa-caret-right text-danger me-1"></i> जनपद एवं विकास खंड स्तर पर पशु आहार बिक्री केंद्र डीलरशिप दिशा-निर्देश।</a></div>
           `;
         }

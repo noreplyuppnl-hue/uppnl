@@ -2,7 +2,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. पूरी वेबसाइट का डायनामिक कंटेंट (CMS API)
+    // 1. पूरी वेबसाइट का डायनामिक कंटेंट व फीस सेटिंग (CMS API)
     if (url.pathname === "/api/site-content") {
       if (request.method === "GET") {
         try {
@@ -66,10 +66,12 @@ export default {
       }
     }
 
-    // 3. Full Registration Application API
+    // 3. Registration Application API (Sequence starting UP202600110 + Email)
     if (url.pathname === "/api/apply" && request.method === "POST") {
       try {
         const data = await request.json();
+
+        // Admin List
         if (data.action === "list") {
           if (data.password !== "admin123") {
             return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
@@ -80,9 +82,41 @@ export default {
           return Response.json({ success: true, applications: results });
         }
 
-        const countRes = await env.DB.prepare("SELECT COUNT(*) as total FROM applications").first();
-        const nextNum = 1001 + (countRes?.total || 0);
-        const regNo = `REG2026${nextNum}`;
+        // Admin Issue Admit Card (Only if PAID)
+        if (data.action === "issue_admit") {
+          if (data.password !== "admin123") {
+            return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          }
+          const appRow = await env.DB.prepare("SELECT payment_status FROM applications WHERE id = ?").bind(data.id).first();
+          if (!appRow || appRow.payment_status !== "PAID") {
+            return Response.json({ success: false, error: "केवल Fees Paid अभ्यर्थियों का ही एडमिट कार्ड जारी हो सकता है।" }, { status: 400 });
+          }
+          await env.DB.prepare(
+            "UPDATE applications SET admit_issued = 1, exam_date = ?, exam_time = ?, exam_center = ? WHERE id = ?"
+          ).bind(data.exam_date, data.exam_time, data.exam_center, data.id).run();
+          return Response.json({ success: true });
+        }
+
+        // वर्तमान फीस सेटिंग पढ़ें
+        let currentFee = "250";
+        try {
+          const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
+          if (cfgRow) {
+            const parsed = JSON.parse(cfgRow.content_json);
+            if (parsed.formFee) currentFee = parsed.formFee;
+          }
+        } catch (e) {}
+
+        // Sequential Registration Number: UP202600110 से शुरू
+        const lastRow = await env.DB.prepare("SELECT reg_no FROM applications ORDER BY id DESC LIMIT 1").first();
+        let nextSeq = 110;
+        if (lastRow && lastRow.reg_no && lastRow.reg_no.startsWith("UP2026")) {
+          const numPart = parseInt(lastRow.reg_no.replace("UP2026", ""), 10);
+          if (!isNaN(numPart) && numPart >= 110) {
+            nextSeq = numPart + 1;
+          }
+        }
+        const regNo = `UP2026${String(nextSeq).padStart(5, "0")}`;
 
         await env.DB.prepare(
           `INSERT INTO applications (
@@ -91,8 +125,8 @@ export default {
             domicile_state, district, block_tehsil, address, pincode,
             edu_10_board, edu_10_year, edu_10_roll, edu_10_percent,
             edu_12_board, edu_12_year, edu_12_roll, edu_12_percent,
-            edu_grad_details, photo_data, sign_data
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            edu_grad_details, photo_data, sign_data, fee_amount, payment_status
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'UNPAID')`
         ).bind(
           regNo,
           data.scheme_name || "",
@@ -122,16 +156,77 @@ export default {
           data.edu_12_percent || "",
           data.edu_grad_details || "",
           data.photo_data || "",
-          data.sign_data || ""
+          data.sign_data || "",
+          currentFee
         ).run();
 
-        return Response.json({ success: true, reg_no: regNo });
+        // Registration Success Email भेजें (यदि Resend API Key सेट हो या MailChannels के माध्यम से)
+        if (data.email) {
+          try {
+            if (env.RESEND_API_KEY) {
+              await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: {
+                  "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  from: "UPPNL Portal <onboarding@resend.dev>",
+                  to: [data.email],
+                  subject: `पंजीकरण सफल - ${regNo} | उत्तर प्रदेश पशुपालन निगम लिमिटेड`,
+                  html: `<h3>प्रिय ${data.full_name},</h3>
+                         <p>उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) में आपका ऑनलाइन पंजीकरण सफलतापूर्वक हो गया है।</p>
+                         <p><strong>पंजीकरण संख्या:</strong> ${regNo}<br>
+                         <strong>जन्मतिथि:</strong> ${data.dob}<br>
+                         <strong>आवेदित पद:</strong> ${data.scheme_name}<br>
+                         <strong>आवेदन शुल्क:</strong> ₹${currentFee}</p>
+                         <p>कृपया <a href="${url.origin}/login.html">Candidate Login</a> पर जाकर अपनी पंजीकरण संख्या और जन्मतिथि से लॉगिन करें और आवेदन शुल्क का भुगतान पूर्ण करें।</p>`
+                })
+              });
+            }
+          } catch (mailErr) {}
+        }
+
+        return Response.json({ success: true, reg_no: regNo, fee_amount: currentFee });
       } catch (err) {
         return Response.json({ success: false, error: err.message }, { status: 500 });
       }
     }
 
-    // 4. बाकी सभी पेज दिखाएं
+    // 4. Candidate Login API (Registration No + DOB)
+    if (url.pathname === "/api/candidate-login" && request.method === "POST") {
+      try {
+        const { reg_no, dob } = await request.json();
+        const row = await env.DB.prepare(
+          "SELECT * FROM applications WHERE UPPER(reg_no) = ? AND dob = ?"
+        ).bind((reg_no || "").trim().toUpperCase(), (dob || "").trim()).first();
+
+        if (!row) {
+          return Response.json({ success: false, error: "पंजीकरण संख्या या जन्मतिथि मेल नहीं खा रही है।" }, { status: 401 });
+        }
+        return Response.json({ success: true, application: row });
+      } catch (err) {
+        return Response.json({ success: false, error: err.message }, { status: 500 });
+      }
+    }
+
+    // 5. Candidate Fee Payment Update API
+    if (url.pathname === "/api/pay-fee" && request.method === "POST") {
+      try {
+        const { reg_no, dob, transaction_id, fee_amount } = await request.json();
+        const res = await env.DB.prepare(
+          "UPDATE applications SET payment_status = 'PAID', transaction_id = ?, fee_amount = ? WHERE UPPER(reg_no) = ? AND dob = ?"
+        ).bind(transaction_id, fee_amount, (reg_no || "").trim().toUpperCase(), dob).run();
+
+        if (res.meta.changes === 0) {
+          return Response.json({ success: false, error: "रिकॉर्ड नहीं मिला" }, { status: 404 });
+        }
+        return Response.json({ success: true });
+      } catch (err) {
+        return Response.json({ success: false, error: err.message }, { status: 500 });
+      }
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
