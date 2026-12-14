@@ -29,6 +29,7 @@
     .top-bar a {
       color: #ffd54f;
       text-decoration: none;
+      cursor: pointer;
     }
     /* Main Logo Header */
     .brand-header {
@@ -74,6 +75,7 @@
       font-size: 14px;
       padding: 11px 14px !important;
       border-right: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
     }
     .bpnl-navbar .nav-link:hover, .bpnl-navbar .dropdown-item:hover {
       background-color: var(--bpnl-green);
@@ -110,7 +112,7 @@
       padding: 32px;
       color: #fff;
     }
-    /* Notice Board (BPNL Style) */
+    /* Notice Board */
     .notice-panel {
       background: #fff;
       border: 1px solid #cfd8dc;
@@ -168,7 +170,7 @@
       border-bottom: 3px solid var(--bpnl-orange);
       padding-bottom: 6px;
     }
-    /* Activity / Feature Cards Grid */
+    /* Activity Cards Grid */
     .activity-card {
       background: #fff;
       border: 1px solid #dee2e6;
@@ -202,13 +204,6 @@
       color: #fff;
       padding: 28px 0;
     }
-    /* Application Form Box */
-    .form-wrapper {
-      background: #fff;
-      border: 1px solid #cfd8dc;
-      border-top: 4px solid var(--bpnl-green);
-      border-radius: 4px;
-    }
     /* Connect With Us Footer */
     .connect-footer {
       background: #0b2442;
@@ -241,7 +236,7 @@
         <i class="fa-solid fa-envelope me-1"></i> info@uppnl.in
       </div>
       <div>
-        <a href="#applySection" class="me-3"><i class="fa-solid fa-file-pen me-1"></i>ऑनलाइन आवेदन</a>
+        <a data-bs-toggle="modal" data-bs-target="#applyModal" class="me-3"><i class="fa-solid fa-file-pen me-1"></i>ऑनलाइन आवेदन</a>
         <a href="/admin.html"><i class="fa-solid fa-lock me-1"></i>एडमिन लॉगिन</a>
       </div>
     </div>
@@ -261,9 +256,9 @@
         </div>
       </div>
       <div class="d-flex gap-2">
-        <a href="#applySection" class="btn btn-success fw-bold px-4">
+        <button type="button" class="btn btn-success fw-bold px-4" data-bs-toggle="modal" data-bs-target="#applyModal">
           <i class="fa-solid fa-user-plus me-1"></i> ऑनलाइन आवेदन करें
-        </a>
+        </button>
         <a href="/admin.html" class="btn btn-outline-primary fw-bold">
           <i class="fa-solid fa-user-shield me-1"></i> एडमिन
         </a>
@@ -271,7 +266,7 @@
     </div>
   </header>
 
-  <!-- Navigation Menu (BPNL Structure) -->
+  <!-- Navigation Menu -->
   <nav class="navbar navbar-expand-lg bpnl-navbar p-0">
     <div class="container">
       <button class="navbar-toggler my-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
@@ -299,10 +294,10 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">प्रशिक्षण कार्यक्रम</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#applySection">पशु स्वास्थ्य कार्यकर्ता (AHW)</a></li>
-              <li><a class="dropdown-item" href="#applySection">डेयरी फार्मिंग प्रशिक्षण</a></li>
-              <li><a class="dropdown-item" href="#applySection">बकरी एवं मुर्गी पालन प्रशिक्षण</a></li>
-              <li><a class="dropdown-item" href="#applySection">पैरावेट सह कृत्रिम गर्भाधान</a></li>
+              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">पशु स्वास्थ्य कार्यकर्ता (AHW)</a></li>
+              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">डेयरी फार्मिंग प्रशिक्षण</a></li>
+              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">बकरी एवं मुर्गी पालन प्रशिक्षण</a></li>
+              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">पैरावेट सह कृत्रिम गर्भाधान</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
@@ -312,7 +307,7 @@
               <li><a class="dropdown-item" href="#activitiesSection">संतुलित पशु आहार वितरण</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="#applySection">ऑनलाइन आवेदन</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="modal" data-bs-target="#applyModal">ऑनलाइन आवेदन</a></li>
           <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क करें</a></li>
         </ul>
       </div>
@@ -341,7 +336,7 @@
                   <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold">ग्रामीण विकास एवं पशुपालन</span>
                   <h2 class="fw-bold mb-2">पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण</h2>
                   <p class="small mb-3">ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।</p>
-                  <a href="#applySection" class="btn btn-warning fw-bold px-4">अभी ऑनलाइन आवेदन करें</a>
+                  <button type="button" class="btn btn-warning fw-bold px-4" data-bs-toggle="modal" data-bs-target="#applyModal">अभी ऑनलाइन आवेदन करें</button>
                 </div>
               </div>
             </div>
@@ -384,12 +379,12 @@
       <div class="bpnl-heading">
         <h3>उत्तर प्रदेश पशुपालन निगम लिमिटेड</h3>
       </div>
-      <p class="text-secondary lh-lg text-center mx-auto" style="max-width: 920px;">
+      <p class="text-secondary lh-lg text-center mx-auto mb-0" style="max-width: 920px;">
         देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। <strong>उत्तर प्रदेश पशुपालन निगम लिमिटेड</strong> ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।
       </p>
     </section>
 
-    <!-- Main Activities / Services Grid (Like BPNL Home) -->
+    <!-- Main Activities / Services Grid -->
     <section id="activitiesSection" class="mt-4">
       <div class="bpnl-heading">
         <h3>निगम की मुख्य गतिविधियां एवं सेवाएं</h3>
@@ -465,63 +460,8 @@
     </div>
   </section>
 
-  <!-- Online Application Form -->
-  <div class="container mt-4" id="applySection">
-    <div class="form-wrapper shadow-sm p-4">
-      <div class="bpnl-heading mb-3">
-        <h3>ऑनलाइन आवेदन / पंजीकरण प्रपत्र 2026-27</h3>
-      </div>
-
-      <div id="successAlert" class="alert alert-success d-none" role="alert"></div>
-
-      <form id="applyForm">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label class="form-label fw-semibold">आवेदक का पूरा नाम *</label>
-            <input type="text" name="full_name" class="form-control" required placeholder="अपना पूरा नाम लिखें">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label fw-semibold">पिता / पति का नाम *</label>
-            <input type="text" name="father_name" class="form-control" required placeholder="पिता या पति का नाम लिखें">
-          </div>
-          <div class="col-md-4">
-            <label class="form-label fw-semibold">मोबाइल नंबर *</label>
-            <input type="tel" name="mobile" class="form-control" required pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
-          </div>
-          <div class="col-md-4">
-            <label class="form-label fw-semibold">पंजीकृत ईमेल आईडी</label>
-            <input type="email" name="email" class="form-control" placeholder="example@gmail.com">
-          </div>
-          <div class="col-md-4">
-            <label class="form-label fw-semibold">योजना / प्रशिक्षण / पद चुनें *</label>
-            <select name="scheme_name" class="form-select" required>
-              <option value="">-- चयन करें --</option>
-              <option value="पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)</option>
-              <option value="पशुपालक सेवा केंद्र संचालक">पशुपालक सेवा केंद्र संचालक</option>
-              <option value="डेयरी उद्यमिता विकास प्रशिक्षण">डेयरी उद्यमिता विकास प्रशिक्षण</option>
-              <option value="पशु आहार सर्वेक्षण एवं वितरण">पशु आहार सर्वेक्षण एवं वितरण</option>
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label fw-semibold">जनपद (जिला) *</label>
-            <input type="text" name="district" class="form-control" required placeholder="अपने जनपद का नाम लिखें">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label fw-semibold">राज्य *</label>
-            <input type="text" name="state" class="form-control" value="उत्तर प्रदेश" required>
-          </div>
-          <div class="col-12 text-center mt-4">
-            <button type="submit" id="submitBtn" class="btn btn-primary px-5 py-2 fw-bold">
-              <i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Connect With Us Footer (BPNL Style) -->
-  <footer id="contactSection" class="connect-footer mt-5">
+  <!-- Connect With Us Footer -->
+  <footer id="contactSection" class="connect-footer">
     <div class="container">
       <div class="row g-4">
         <div class="col-md-4">
@@ -554,6 +494,65 @@
     </div>
   </footer>
 
+  <!-- Online Application Popup Modal (Hidden from Front Page until Clicked) -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header text-white" style="background: var(--bpnl-blue);">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-signature me-2 text-warning"></i>ऑनलाइन आवेदन / पंजीकरण प्रपत्र 2026-27</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="successAlert" class="alert alert-success d-none" role="alert"></div>
+          <form id="applyForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">आवेदक का पूरा नाम *</label>
+                <input type="text" name="full_name" class="form-control" required placeholder="अपना पूरा नाम लिखें">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">पिता / पति का नाम *</label>
+                <input type="text" name="father_name" class="form-control" required placeholder="पिता या पति का नाम लिखें">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">मोबाइल नंबर *</label>
+                <input type="tel" name="mobile" class="form-control" required pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">पंजीकृत ईमेल आईडी</label>
+                <input type="email" name="email" class="form-control" placeholder="example@gmail.com">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">योजना / प्रशिक्षण / पद चुनें *</label>
+                <select name="scheme_name" class="form-select" required>
+                  <option value="">-- चयन करें --</option>
+                  <option value="पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)</option>
+                  <option value="पशुपालक सेवा केंद्र संचालक">पशुपालक सेवा केंद्र संचालक</option>
+                  <option value="डेयरी उद्यमिता विकास प्रशिक्षण">डेयरी उद्यमिता विकास प्रशिक्षण</option>
+                  <option value="पशु आहार सर्वेक्षण एवं वितरण">पशु आहार सर्वेक्षण एवं वितरण</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">जनपद (जिला) *</label>
+                <input type="text" name="district" class="form-control" required placeholder="अपने जनपद का नाम लिखें">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">राज्य *</label>
+                <input type="text" name="state" class="form-control" value="उत्तर प्रदेश" required>
+              </div>
+              <div class="col-12 text-end mt-4">
+                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">बंद करें</button>
+                <button type="submit" id="submitBtn" class="btn btn-success px-4 fw-bold">
+                  <i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     // D1 डेटाबेस से नोटिस लोड करें
@@ -573,8 +572,8 @@
           `).join('');
         } else {
           board.innerHTML = `
-            <div class="notice-row"><a href="#applySection"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
-            <div class="notice-row"><a href="#applySection"><i class="fa-solid fa-caret-right text-danger me-1"></i> सभी अभ्यर्थी आवेदन के समय सही मोबाइल नंबर एवं ईमेल आईडी दर्ज करें।</a></div>
+            <div class="notice-row"><a href="#" data-bs-toggle="modal" data-bs-target="#applyModal"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
+            <div class="notice-row"><a href="#" data-bs-toggle="modal" data-bs-target="#applyModal"><i class="fa-solid fa-caret-right text-danger me-1"></i> सभी अभ्यर्थी आवेदन के समय सही मोबाइल नंबर एवं ईमेल आईडी दर्ज करें।</a></div>
             <div class="notice-row"><a href="#activitiesSection"><i class="fa-solid fa-caret-right text-danger me-1"></i> जनपद एवं विकास खंड स्तर पर पशु आहार बिक्री केंद्र डीलरशिप दिशा-निर्देश।</a></div>
           `;
         }
