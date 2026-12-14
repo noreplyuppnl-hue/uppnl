@@ -11,6 +11,14 @@
     body { background: #eef2f7; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     .top-header { background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue)); color: #fff; padding: 14px 0; border-bottom: 4px solid var(--bpnl-orange); }
     .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .qr-wrapper {
+      background: #ffffff;
+      border: 2px solid #0b3d75;
+      border-radius: 10px;
+      padding: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(11, 61, 117, 0.12);
+    }
     .admit-table th, .admit-table td { border: 1.5px solid #000 !important; padding: 6px 8px !important; font-size: 13.5px; vertical-align: middle; }
     .admit-table th { background-color: #f1f5f9 !important; font-weight: 700; color: #000; }
     .admit-outer { border: 2.5px solid #000; background: #fff; padding: 18px; color: #000; }
@@ -27,7 +35,7 @@
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
         <h4 class="fw-bold mb-0">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
-        <small class="text-warning">अभ्यर्थी लॉगिन पोर्टल (Candidate Login, Fee Payment & Admit Card)</small>
+        <small class="text-warning">अभ्यर्थी लॉगिन पोर्टल (Candidate Login, Dynamic UPI QR Payment & Admit Card)</small>
       </div>
       <div>
         <a href="/" class="btn btn-outline-light btn-sm fw-bold me-2">मुख्य पृष्ठ</a>
@@ -66,39 +74,63 @@
         <button onclick="location.reload()" class="btn btn-danger btn-sm fw-bold">लॉगआउट (Logout)</button>
       </div>
 
-      <!-- STATUS & PAYMENT SECTION -->
+      <!-- STATUS & DYNAMIC UPI QR PAYMENT SECTION -->
       <div class="row g-3 mb-4 no-print">
-        <div class="col-md-6">
+        <div class="col-md-5">
           <div class="card-box p-4 h-100 border-top border-4 border-primary">
             <h6 class="fw-bold text-primary border-bottom pb-2">आवेदन एवं शुल्क स्थिति (Application & Fee Status)</h6>
-            <p class="mb-1"><strong>पंजीकरण संख्या:</strong> <span class="text-danger fw-bold" id="d_reg"></span></p>
-            <p class="mb-1"><strong>आवेदित पद / योजना:</strong> <span id="d_scheme"></span></p>
-            <p class="mb-1"><strong>निर्धारित आवेदन शुल्क:</strong> <span class="fw-bold text-success fs-5">₹<span id="d_fee"></span></span></p>
+            <p class="mb-2"><strong>पंजीकरण संख्या:</strong> <span class="text-danger fw-bold fs-5" id="d_reg"></span></p>
+            <p class="mb-2"><strong>आवेदित पद / योजना:</strong> <span id="d_scheme"></span></p>
+            <p class="mb-2"><strong>निर्धारित आवेदन शुल्क:</strong> <span class="fw-bold text-success fs-4">₹<span id="d_fee"></span></span></p>
             <p class="mb-0"><strong>भुगतान स्थिति (Payment Status):</strong> <span id="d_payBadge"></span></p>
-            <p class="small text-muted mt-1 mb-0" id="d_txnShow"></p>
+            <p class="small text-muted mt-2 mb-0" id="d_txnShow"></p>
           </div>
         </div>
 
-        <!-- PAYMENT GATEWAY BOX -->
-        <div class="col-md-6" id="paymentGatewayBox">
+        <!-- DYNAMIC UPI QR CODE PAYMENT GATEWAY -->
+        <div class="col-md-7" id="paymentGatewayBox">
           <div class="card-box p-4 h-100 border-top border-4 border-warning">
-            <h6 class="fw-bold text-dark border-bottom pb-2"><i class="fa-solid fa-credit-card text-warning me-1"></i> ऑनलाइन शुल्क भुगतान (Payment Gateway)</h6>
+            <h6 class="fw-bold text-dark border-bottom pb-2">
+              <i class="fa-solid fa-qrcode text-primary me-1"></i> ऑनलाइन शुल्क भुगतान (Dynamic UPI QR Code)
+            </h6>
+
             <div id="unpaidControls">
-              <p class="small text-muted mb-2">नीचे दिए गए UPI ID पर निर्धारित शुल्क का भुगतान करें और 12 अंकों का UTR / Transaction ID दर्ज करें:</p>
-              <div class="alert alert-info py-2 px-3 small mb-2">
-                <strong>UPI ID:</strong> <span id="upiIdDisplay" class="fw-bold text-dark">uppnl@upi</span>
-                <button type="button" onclick="copyUpi()" class="btn btn-sm btn-outline-primary py-0 ms-2">Copy</button>
+              <div class="row align-items-center g-3">
+                <!-- Left: Dynamic Auto-Amount QR Code -->
+                <div class="col-sm-5 text-center">
+                  <div class="qr-wrapper">
+                    <img id="dynamicQrImg" src="" alt="Dynamic UPI QR Code" style="width: 175px; height: 175px;">
+                    <div class="mt-1 fw-bold text-success small">Scan & Pay ₹<span id="qrAmountText"></span></div>
+                  </div>
+                  <div class="small text-muted mt-1" style="font-size: 11px;">PhonePe • GPay • Paytm • BHIM</div>
+                </div>
+
+                <!-- Right: Direct Pay Link + UTR Verification -->
+                <div class="col-sm-7">
+                  <div class="small fw-semibold text-dark mb-2">
+                    1. मोबाइल से QR कोड स्कैन करें (राशि <strong>₹<span id="stepAmountText"></span></strong> अपने आप भर जाएगी) या नीचे बटन दबाएं:
+                  </div>
+
+                  <div class="alert alert-light border py-1 px-2 small mb-2 d-flex justify-content-between align-items-center">
+                    <span><strong>UPI ID:</strong> <span id="upiIdDisplay" class="text-primary fw-bold">uppnl@upi</span></span>
+                    <button type="button" onclick="copyUpi()" class="btn btn-sm btn-outline-primary py-0">Copy</button>
+                  </div>
+
+                  <a id="upiPayLink" href="#" class="btn btn-success btn-sm w-100 fw-bold mb-3">
+                    <i class="fa-solid fa-mobile-screen-button me-1"></i> मोबाइल UPI App से सीधे ₹<span id="btnAmountText"></span> भुगतान करें
+                  </a>
+
+                  <div class="small fw-semibold text-dark mb-1">
+                    2. भुगतान के बाद 12 अंकों का UTR / Ref No. दर्ज कर सत्यापित करें:
+                  </div>
+                  <form id="paymentSubmitForm" class="d-flex gap-2">
+                    <input type="text" id="txnInput" class="form-control form-control-sm" required minlength="8" maxlength="25" placeholder="12 अंकों का UTR / Ref No.">
+                    <button type="submit" id="paySubmitBtn" class="btn btn-primary btn-sm fw-bold text-nowrap">सबमिट करें</button>
+                  </form>
+                </div>
               </div>
-              <div class="mb-2">
-                <a id="upiPayLink" href="#" class="btn btn-success btn-sm w-100 fw-bold mb-2">
-                  <i class="fa-solid fa-mobile-screen-button me-1"></i> UPI App (GPay / PhonePe / Paytm) से भुगतान करें
-                </a>
-              </div>
-              <form id="paymentSubmitForm" class="d-flex gap-2">
-                <input type="text" id="txnInput" class="form-control form-control-sm" required placeholder="12 अंकों का UTR / Ref No. डालें">
-                <button type="submit" id="paySubmitBtn" class="btn btn-primary btn-sm fw-bold text-nowrap">भुगतान सत्यापित करें</button>
-              </form>
             </div>
+
             <div id="paidSuccessMsg" class="d-none text-center py-3">
               <i class="fa-solid fa-circle-check text-success fs-1 mb-2"></i>
               <h6 class="fw-bold text-success">आपका आवेदन शुल्क सफलतापूर्वक जमा हो चुका है!</h6>
@@ -119,7 +151,6 @@
 
         <div id="admitPrintBox">
           <div class="admit-outer">
-            <!-- Header Banner -->
             <div class="d-flex align-items-center justify-content-between border-bottom border-2 border-dark pb-2 mb-3">
               <div style="width: 65px; height: 65px; border: 2px solid #000; border-radius: 50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px;">
                 UPPNL
@@ -134,7 +165,6 @@
               </div>
             </div>
 
-            <!-- Roll No & Registration Strip -->
             <table class="table admit-table mb-2">
               <tr>
                 <th style="width: 24%;">अनुक्रमांक (Roll Number):</th>
@@ -148,7 +178,6 @@
               </tr>
             </table>
 
-            <!-- Candidate Personal Details + Photo & Signature Box -->
             <div class="row g-0 mb-2">
               <div class="col-9 pe-2">
                 <table class="table admit-table mb-0">
@@ -196,7 +225,6 @@
               </div>
             </div>
 
-            <!-- Examination Center & Timing Details -->
             <table class="table admit-table mb-3">
               <tr>
                 <th colspan="2" class="text-center bg-secondary text-white" style="background:#0b3d75 !important; color:#fff !important;">
@@ -217,7 +245,6 @@
               </tr>
             </table>
 
-            <!-- Signature Footer -->
             <div class="row align-items-end border-top border-dark pt-2 mb-3">
               <div class="col-7 small">
                 <strong>कक्ष निरीक्षक के समक्ष अभ्यर्थी के हस्ताक्षर:</strong><br><br>
@@ -229,7 +256,6 @@
               </div>
             </div>
 
-            <!-- Official Hindi/English Instructions -->
             <div style="border: 1.5px solid #000; padding: 10px; font-size: 12px; line-height: 1.55;">
               <div class="fw-bold text-decoration-underline mb-1">अभ्यर्थियों के लिए महत्वपूर्ण अनुदेश (IMPORTANT INSTRUCTIONS FOR CANDIDATES):</div>
               <ol class="mb-0 ps-3">
@@ -333,8 +359,14 @@
       document.getElementById('d_scheme').innerText = a.scheme_name;
       document.getElementById('d_fee').innerText = payableFee;
 
+      // Dynamic UPI Deep Link & Auto-Amount QR Code Generation
+      const upiDeepLink = `upi://pay?pa=${encodeURIComponent(siteUpi)}&pn=${encodeURIComponent("UPPNL")}&am=${encodeURIComponent(payableFee)}&cu=INR&tn=${encodeURIComponent(a.reg_no)}`;
       document.getElementById('upiIdDisplay').innerText = siteUpi;
-      document.getElementById('upiPayLink').href = `upi://pay?pa=${encodeURIComponent(siteUpi)}&pn=UPPNL&am=${encodeURIComponent(payableFee)}&cu=INR&tn=${encodeURIComponent(a.reg_no)}`;
+      document.getElementById('upiPayLink').href = upiDeepLink;
+      document.getElementById('qrAmountText').innerText = payableFee;
+      document.getElementById('stepAmountText').innerText = payableFee;
+      document.getElementById('btnAmountText').innerText = payableFee;
+      document.getElementById('dynamicQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiDeepLink)}`;
 
       if (a.payment_status === 'PAID') {
         document.getElementById('d_payBadge').innerHTML = '<span class="badge bg-success">PAID (भुगतान पूर्ण)</span>';
@@ -397,7 +429,7 @@
     document.getElementById('paymentSubmitForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const txn = document.getElementById('txnInput').value.trim();
-      if (txn.length < 6) return alert("कृपया वैध UTR / Transaction ID दर्ज करें।");
+      if (txn.length < 8) return alert("कृपया वैध 12 अंकों का UTR / Transaction ID दर्ज करें।");
 
       const btn = document.getElementById('paySubmitBtn');
       btn.disabled = true;
@@ -430,7 +462,7 @@
         alert("नेटवर्क त्रुटि");
       } finally {
         btn.disabled = false;
-        btn.innerText = "भुगतान सत्यापित करें";
+        btn.innerText = "सबमिट करें";
       }
     });
   </script>
