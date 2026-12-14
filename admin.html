@@ -37,7 +37,7 @@
         </li>
         <li class="nav-item">
           <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFeeSettings">
-            3. फॉर्म फीस व पद (Posts)
+            3. Razorpay (3 Accounts), फीस व पद
           </button>
         </li>
         <li class="nav-item">
@@ -58,7 +58,7 @@
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
                 <h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5>
-                <small class="text-muted">जब आप चाहें, तब नीचे दिए गए बटन से किसी भी Paid अभ्यर्थी का Admit Card जारी या निरस्त कर सकते हैं।</small>
+                <small class="text-muted">यहाँ यह भी दिखेगा कि पेमेंट किस Razorpay Account (Account 1 / 2 / 3) में गया है।</small>
               </div>
               <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold">
                 <i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें
@@ -72,7 +72,7 @@
                     <th>पंजीकरण नं.</th>
                     <th>अभ्यर्थी का नाम व पिता</th>
                     <th>पद / मोबाइल</th>
-                    <th>शुल्क / UTR No.</th>
+                    <th>शुल्क / Payment ID / Account</th>
                     <th>फ़ोटो</th>
                     <th>एडमिट कार्ड व एक्शन</th>
                   </tr>
@@ -109,30 +109,104 @@
           </div>
         </div>
 
-        <!-- TAB 3: FORM FEE, UPI & APPLICATION POSTS/SCHEMES -->
+        <!-- TAB 3: RAZORPAY 3 ACCOUNTS, FORM FEE & POSTS -->
         <div class="tab-pane fade" id="tabFeeSettings">
-          <div class="card shadow-sm p-4" style="max-width: 750px;">
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-indian-rupee-sign me-1"></i> आवेदन शुल्क (Fee), UPI और आवेदित पद प्रबंधन</h5>
-            <div class="row g-3">
-              <div class="col-md-6">
+          <div class="card shadow-sm p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-credit-card me-1"></i> Razorpay (3 Accounts), आवेदन शुल्क और पद प्रबंधन</h5>
+              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">
+                <i class="fa-solid fa-floppy-disk me-1"></i> सभी सेटिंग सेव करें
+              </button>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
                 <label class="form-label fw-bold">आवेदन शुल्क राशि (₹ INR में)</label>
                 <input type="number" id="cfg_formFee" class="form-control" placeholder="जैसे: 250">
               </div>
-              <div class="col-md-6">
-                <label class="form-label fw-bold">संस्था की UPI ID (Payment Gateway हेतु)</label>
+              <div class="col-md-4">
+                <label class="form-label fw-bold text-danger">कौन-सा Razorpay Account चलाना है?</label>
+                <select id="cfg_rzp_mode" class="form-select border-primary fw-semibold">
+                  <option value="1">केवल Account 1 चलाएं</option>
+                  <option value="2">केवल Account 2 चलाएं</option>
+                  <option value="3">केवल Account 3 चलाएं</option>
+                  <option value="rotate">Auto Rotate (1 → 2 → 3 बारी-बारी)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-bold">वैकल्पिक Backup UPI ID</label>
                 <input type="text" id="cfg_upiId" class="form-control" placeholder="जैसे: uppnl@sbi">
               </div>
-              <div class="col-12">
-                <label class="form-label fw-bold text-success">आवेदित पद / प्रशिक्षण योजनाएं (हर नई लाइन में एक पद लिखें) *</label>
-                <textarea id="cfg_schemes" class="form-control" rows="6" placeholder="हर नई लाइन में एक पद का नाम लिखें"></textarea>
-                <small class="text-muted">यही सभी पद ऑनलाइन आवेदन फॉर्म (`apply.html`) के **"आवेदित पद / प्रशिक्षण योजना चुनें"** ड्रॉपडाउन में दिखेंगे।</small>
+            </div>
+
+            <!-- 3 Razorpay Accounts Boxes -->
+            <div class="row g-3 mb-4">
+              <!-- Account 1 -->
+              <div class="col-md-4">
+                <div class="border rounded p-3 bg-light h-100 border-primary">
+                  <h6 class="fw-bold text-primary border-bottom pb-2">Razorpay Account 1</h6>
+                  <div class="mb-2">
+                    <label class="small fw-semibold">अकाउंट का नाम / पहचान</label>
+                    <input type="text" id="cfg_rzp1_label" class="form-control form-control-sm" placeholder="जैसे: Main Bank A/c">
+                  </div>
+                  <div class="mb-2">
+                    <label class="small fw-semibold">Razorpay Key ID *</label>
+                    <input type="text" id="cfg_rzp1_key" class="form-control form-control-sm" placeholder="rzp_live_xxxxxxxx">
+                  </div>
+                  <div>
+                    <label class="small fw-semibold">Razorpay Key Secret *</label>
+                    <input type="password" id="cfg_rzp1_secret" class="form-control form-control-sm" placeholder="Key Secret डालें">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Account 2 -->
+              <div class="col-md-4">
+                <div class="border rounded p-3 bg-light h-100 border-success">
+                  <h6 class="fw-bold text-success border-bottom pb-2">Razorpay Account 2</h6>
+                  <div class="mb-2">
+                    <label class="small fw-semibold">अकाउंट का नाम / पहचान</label>
+                    <input type="text" id="cfg_rzp2_label" class="form-control form-control-sm" placeholder="जैसे: Second Account">
+                  </div>
+                  <div class="mb-2">
+                    <label class="small fw-semibold">Razorpay Key ID *</label>
+                    <input type="text" id="cfg_rzp2_key" class="form-control form-control-sm" placeholder="rzp_live_xxxxxxxx">
+                  </div>
+                  <div>
+                    <label class="small fw-semibold">Razorpay Key Secret *</label>
+                    <input type="password" id="cfg_rzp2_secret" class="form-control form-control-sm" placeholder="Key Secret डालें">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Account 3 -->
+              <div class="col-md-4">
+                <div class="border rounded p-3 bg-light h-100 border-warning">
+                  <h6 class="fw-bold text-dark border-bottom pb-2">Razorpay Account 3</h6>
+                  <div class="mb-2">
+                    <label class="small fw-semibold">अकाउंट का नाम / पहचान</label>
+                    <input type="text" id="cfg_rzp3_label" class="form-control form-control-sm" placeholder="जैसे: Third Account">
+                  </div>
+                  <div class="mb-2">
+                    <label class="small fw-semibold">Razorpay Key ID *</label>
+                    <input type="text" id="cfg_rzp3_key" class="form-control form-control-sm" placeholder="rzp_live_xxxxxxxx">
+                  </div>
+                  <div>
+                    <label class="small fw-semibold">Razorpay Key Secret *</label>
+                    <input type="password" id="cfg_rzp3_secret" class="form-control form-control-sm" placeholder="Key Secret डालें">
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="mt-3">
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">
-                <i class="fa-solid fa-floppy-disk me-1"></i> फीस, UPI और पद लाइव सेव करें
-              </button>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold text-success">आवेदित पद / प्रशिक्षण योजनाएं (हर नई लाइन में एक पद लिखें) *</label>
+              <textarea id="cfg_schemes" class="form-control" rows="5"></textarea>
             </div>
+
+            <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">
+              <i class="fa-solid fa-check-circle me-1"></i> तीनों Razorpay Accounts, फीस और पद सेव करें
+            </button>
           </div>
         </div>
 
@@ -160,18 +234,10 @@
         <div class="tab-pane fade" id="tabMenuPages">
           <div class="card shadow-sm p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <div>
-                <h5 class="fw-bold text-primary mb-0">नेविगेशन मेन्यू के नाम और उनके अंदर का कंटेंट एडिट करें</h5>
-                <small class="text-muted">यहाँ से आप हर मेन्यू टैब का नाम और उस पर क्लिक करने पर खुलने वाला विवरण बदल सकते हैं।</small>
-              </div>
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">
-                <i class="fa-solid fa-floppy-disk me-1"></i> सभी मेन्यू व पेज सेव करें
-              </button>
+              <h5 class="fw-bold text-primary mb-0">नेविगेशन मेन्यू के नाम और उनके अंदर का कंटेंट एडिट करें</h5>
+              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">सभी मेन्यू व पेज सेव करें</button>
             </div>
             <div class="row g-3" id="menuPagesEditor"></div>
-            <div class="mt-4 text-end">
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">वेबसाइट पर लाइव अपडेट करें</button>
-            </div>
           </div>
         </div>
 
@@ -184,7 +250,6 @@
             </div>
 
             <div class="row g-3">
-              <!-- Organization Header -->
               <div class="col-md-6">
                 <label class="form-label fw-semibold">संस्था का नाम (हिंदी)</label>
                 <input type="text" id="cfg_orgTitleHi" class="form-control">
@@ -194,94 +259,41 @@
                 <input type="text" id="cfg_orgTitleEn" class="form-control">
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold">उपशीर्षक (टैगलाइन)</label>
+                <label class="form-label fw-semibold">उपशीर्षक</label>
                 <input type="text" id="cfg_orgSubtitle" class="form-control">
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold">ब्रेकिंग न्यूज़ टिकर (चलती हुई पट्टी)</label>
+                <label class="form-label fw-semibold">ब्रेकिंग न्यूज़ टिकर</label>
                 <textarea id="cfg_ticker" class="form-control" rows="2"></textarea>
               </div>
-
-              <!-- Slider Banners -->
               <hr class="my-2">
               <h6 class="fw-bold text-primary">स्लाइडर बैनर 1</h6>
-              <div class="col-md-4">
-                <label class="form-label small fw-semibold">बैज टेक्स्ट</label>
-                <input type="text" id="cfg_slide1Badge" class="form-control">
-              </div>
-              <div class="col-md-8">
-                <label class="form-label small fw-semibold">मुख्य शीर्षक</label>
-                <input type="text" id="cfg_slide1Title" class="form-control">
-              </div>
-              <div class="col-md-8">
-                <label class="form-label small fw-semibold">विवरण</label>
-                <input type="text" id="cfg_slide1Desc" class="form-control">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small fw-semibold">बैनर इमेज URL (वैकल्पिक)</label>
-                <input type="text" id="cfg_slide1Img" class="form-control">
-              </div>
+              <div class="col-md-4"><input type="text" id="cfg_slide1Badge" class="form-control" placeholder="बैज"></div>
+              <div class="col-md-8"><input type="text" id="cfg_slide1Title" class="form-control" placeholder="शीर्षक"></div>
+              <div class="col-md-8"><input type="text" id="cfg_slide1Desc" class="form-control" placeholder="विवरण"></div>
+              <div class="col-md-4"><input type="text" id="cfg_slide1Img" class="form-control" placeholder="इमेज URL"></div>
 
-              <h6 class="fw-bold text-primary mt-3">स्लाइडर बैनर 2</h6>
-              <div class="col-md-4">
-                <label class="form-label small fw-semibold">बैज टेक्स्ट</label>
-                <input type="text" id="cfg_slide2Badge" class="form-control">
-              </div>
-              <div class="col-md-8">
-                <label class="form-label small fw-semibold">मुख्य शीर्षक</label>
-                <input type="text" id="cfg_slide2Title" class="form-control">
-              </div>
-              <div class="col-md-8">
-                <label class="form-label small fw-semibold">विवरण</label>
-                <input type="text" id="cfg_slide2Desc" class="form-control">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small fw-semibold">बैनर इमेज URL (वैकल्पिक)</label>
-                <input type="text" id="cfg_slide2Img" class="form-control">
-              </div>
+              <h6 class="fw-bold text-primary mt-2">स्लाइडर बैनर 2</h6>
+              <div class="col-md-4"><input type="text" id="cfg_slide2Badge" class="form-control" placeholder="बैज"></div>
+              <div class="col-md-8"><input type="text" id="cfg_slide2Title" class="form-control" placeholder="शीर्षक"></div>
+              <div class="col-md-8"><input type="text" id="cfg_slide2Desc" class="form-control" placeholder="विवरण"></div>
+              <div class="col-md-4"><input type="text" id="cfg_slide2Img" class="form-control" placeholder="इमेज URL"></div>
 
-              <!-- About Section -->
               <hr class="my-2">
               <div class="col-12">
                 <label class="form-label fw-semibold">निगम का परिचय (About Section)</label>
                 <textarea id="cfg_aboutBody" class="form-control" rows="3"></textarea>
               </div>
-
-              <!-- 6 Activities Cards -->
+              <div class="row g-3 mt-1" id="activitiesEditor"></div>
+              <div class="row g-3 mt-1" id="statsEditor"></div>
               <hr class="my-2">
-              <h6 class="fw-bold text-primary">निगम की मुख्य गतिविधियां एवं सेवाएं (6 कार्ड)</h6>
-              <div class="row g-3" id="activitiesEditor"></div>
-
-              <!-- 4 Stats Strip -->
-              <hr class="my-2">
-              <h6 class="fw-bold text-primary">नीचे वाली आंकड़े पट्टी (4 Stats Boxes)</h6>
-              <div class="row g-3" id="statsEditor"></div>
-
-              <!-- Contact & Footer -->
-              <hr class="my-2">
-              <h6 class="fw-bold text-primary">संपर्क विवरण एवं फ़ुटर निर्देश</h6>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">हेल्पलाइन नंबर</label>
-                <input type="text" id="cfg_phone" class="form-control">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">ईमेल आईडी</label>
-                <input type="text" id="cfg_email" class="form-control">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label fw-semibold">कार्यालय पता</label>
-                <input type="text" id="cfg_address" class="form-control">
-              </div>
-              <div class="col-12">
-                <label class="form-label fw-semibold">फ़ुटर निर्देश (अभ्यर्थियों हेतु)</label>
-                <input type="text" id="cfg_footerNote" class="form-control">
-              </div>
+              <div class="col-md-4"><label class="form-label fw-semibold">हेल्पलाइन नंबर</label><input type="text" id="cfg_phone" class="form-control"></div>
+              <div class="col-md-4"><label class="form-label fw-semibold">ईमेल आईडी</label><input type="text" id="cfg_email" class="form-control"></div>
+              <div class="col-md-4"><label class="form-label fw-semibold">कार्यालय पता</label><input type="text" id="cfg_address" class="form-control"></div>
+              <div class="col-12"><label class="form-label fw-semibold">फ़ुटर निर्देश</label><input type="text" id="cfg_footerNote" class="form-control"></div>
             </div>
-
             <div class="mt-4 text-end">
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5 py-2">
-                <i class="fa-solid fa-check-circle me-1"></i> संपूर्ण वेबसाइट लाइव अपडेट करें
-              </button>
+              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">संपूर्ण वेबसाइट लाइव अपडेट करें</button>
             </div>
           </div>
         </div>
@@ -289,7 +301,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ISSUE ADMIT CARD FOR SPECIFIC CANDIDATE -->
+  <!-- MODAL: ISSUE ADMIT CARD -->
   <div class="modal fade" id="admitIssueModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow">
@@ -303,23 +315,21 @@
             <strong>अभ्यर्थी:</strong> <span id="modalCandName"></span> (<span id="modalCandReg" class="text-danger fw-bold"></span>)
           </div>
           <div class="mb-3">
-            <label class="form-label fw-bold small">परीक्षा तिथि (Exam Date) *</label>
-            <input type="text" id="modalExamDate" class="form-control" value="25-01-2027" placeholder="जैसे: 25-01-2027">
+            <label class="form-label fw-bold small">परीक्षा तिथि *</label>
+            <input type="text" id="modalExamDate" class="form-control" value="25-01-2027">
           </div>
           <div class="mb-3">
-            <label class="form-label fw-bold small">परीक्षा समय एवं पाली (Exam Time & Shift) *</label>
+            <label class="form-label fw-bold small">परीक्षा समय एवं पाली *</label>
             <input type="text" id="modalExamTime" class="form-control" value="प्रथम पाली - प्रातः 10:00 से 12:00 बजे (रिपोर्टिंग: 08:30 AM)">
           </div>
           <div class="mb-3">
-            <label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पूरा पता (Exam Center Code & Address) *</label>
+            <label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पता *</label>
             <textarea id="modalExamCenter" class="form-control" rows="2">[Center Code: 1042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ (उत्तर प्रदेश)</textarea>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">रद्द करें</button>
-          <button type="button" onclick="confirmIssueAdmit()" class="btn btn-success fw-bold px-4">
-            <i class="fa-solid fa-check-circle me-1"></i> Admit Card जारी करें
-          </button>
+          <button type="button" onclick="confirmIssueAdmit()" class="btn btn-success fw-bold px-4">Admit Card जारी करें</button>
         </div>
       </div>
     </div>
@@ -330,61 +340,45 @@
     let savedPassword = "";
     const DEFAULT_NAV_PAGES = {
       home: { label: "मुख पृष्ठ" },
-      org: {
-        label: "संगठन",
-        title: "संगठन का परिचय एवं उद्देश्य",
-        body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने तथा पशुपालकों को आधुनिक तकनीकी सहायता प्रदान करने वाला अग्रणी संस्थान है।"
-      },
-      centers: {
-        label: "निगम के केंद्र",
-        title: "निगम के प्रमुख सेवा एवं प्रशिक्षण केंद्र",
-        body: "1. पशुपालक सेवा केंद्र\n2. पशुपालन ज्ञान केंद्र\n3. दुग्धधारा बिक्री केंद्र"
-      },
-      training: {
-        label: "प्रशिक्षण कार्यक्रम",
-        title: "कौशल विकास एवं प्रशिक्षण कार्यक्रम 2026-27",
-        body: "• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)\n• डेयरी उद्यमिता विकास प्रशिक्षण\n• बकरी एवं मुर्गी पालन प्रबंधन प्रशिक्षण"
-      },
-      schemes: {
-        label: "योजनाएं एवं गतिविधियां",
-        title: "निगम की प्रमुख योजनाएं एवं गतिविधियां",
-        body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• संतुलित पशु आहार वितरण योजना"
-      },
-      contact: {
-        label: "संपर्क करें",
-        title: "संपर्क विवरण एवं हेल्पलाइन डेस्क",
-        body: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश\nहेल्पलाइन: +91 95200 63490\nईमेल: info@uppnl.in"
-      }
+      org: { label: "संगठन", title: "संगठन का परिचय एवं उद्देश्य", body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने वाला संस्थान है।" },
+      centers: { label: "निगम के केंद्र", title: "निगम के प्रमुख केंद्र", body: "1. पशुपालक सेवा केंद्र\n2. पशुपालन ज्ञान केंद्र\n3. दुग्धधारा बिक्री केंद्र" },
+      training: { label: "प्रशिक्षण कार्यक्रम", title: "प्रशिक्षण कार्यक्रम 2026-27", body: "• पशु स्वास्थ्य कार्यकर्ता (AHW)\n• डेयरी उद्यमिता विकास प्रशिक्षण" },
+      schemes: { label: "योजनाएं एवं गतिविधियां", title: "निगम की योजनाएं", body: "• राष्ट्रीय पशुधन संवर्धन अभियान\n• संतुलित पशु आहार वितरण" },
+      contact: { label: "संपर्क करें", title: "संपर्क विवरण", body: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश\nहेल्पलाइन: +91 95200 63490" }
     };
 
     let currentContent = {
       formFee: "250",
       upiId: "uppnl@upi",
+      rzp_mode: "1",
+      rzp1_label: "Account 1", rzp1_key: "", rzp1_secret: "",
+      rzp2_label: "Account 2", rzp2_key: "", rzp2_secret: "",
+      rzp3_label: "Account 3", rzp3_key: "", rzp3_secret: "",
       orgTitleHi: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
       orgTitleEn: "UTTAR PRADESH PASHUPALAN NIGAM LIMITED",
       orgSubtitle: "ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान",
       phone: "+91 95200 63490",
       email: "info@uppnl.in",
       address: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश",
-      footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं पंजीकृत ईमेल आईडी (Inbox / Spam फ़ोल्डर) को नियमित रूप से जांचते रहें।",
-      ticker: "उत्तर प्रदेश पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत पशुपालक सेवा केंद्र संचालन, पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण एवं सर्वेक्षण पदों हेतु ऑनलाइन आवेदन प्रारंभ हैं।",
+      footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं ईमेल को नियमित जांचते रहें।",
+      ticker: "उत्तर प्रदेश पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत ऑनलाइन आवेदन प्रारंभ हैं।",
       slide1Badge: "ग्रामीण विकास एवं पशुपालन",
       slide1Title: "पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण",
-      slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।",
+      slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को प्रशिक्षण।",
       slide1Img: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80",
       slide2Badge: "उन्नत पशु आहार एवं सेवा",
       slide2Title: "उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा",
       slide2Desc: "दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।",
       slide2Img: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80",
-      aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
+      aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
       navPages: DEFAULT_NAV_PAGES,
       activities: [
-        { icon: "fa-graduation-cap", title: "पशुपालक प्रशिक्षण कार्यक्रम", desc: "पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन में व्यावहारिक कौशल प्रशिक्षण।" },
-        { icon: "fa-briefcase", title: "निगम में रोजगार के अवसर", desc: "ग्राम पंचायत, न्याय पंचायत एवं विकास खंड स्तर पर सर्वेक्षण एवं केंद्र संचालन हेतु नियुक्तियां।" },
-        { icon: "fa-house-medical", title: "पशुपालक सेवा केंद्र", desc: "पशुपालकों के द्वार पर प्राथमिक पशु चिकित्सा सलाह, टीकाकरण जागरूकता एवं परामर्श सुविधा।" },
-        { icon: "fa-wheat-awn", title: "निगम के उत्पाद एवं पशु आहार", desc: "दुग्ध उत्पादन वृद्धि हेतु पोषक तत्वों से भरपूर संतुलित पशु आहार एवं मिनरल सप्लीमेंट।" },
-        { icon: "fa-book-open-reader", title: "पशुपालन ज्ञान केंद्र", desc: "आधुनिक पशुपालन तकनीकों, पशु रोग बचाव और सरकारी योजनाओं की विस्तृत जानकारी।" },
-        { icon: "fa-handshake", title: "डीलरशिप एवं बिक्री केंद्र", desc: "प्रत्येक जनपद एवं ब्लॉक स्तर पर दुग्धधारा बिक्री केंद्र एवं पशु आहार वितरण डीलरशिप।" }
+        { icon: "fa-graduation-cap", title: "पशुपालक प्रशिक्षण कार्यक्रम", desc: "पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन प्रशिक्षण।" },
+        { icon: "fa-briefcase", title: "निगम में रोजगार के अवसर", desc: "ग्राम पंचायत, न्याय पंचायत एवं विकास खंड स्तर पर सर्वेक्षण एवं केंद्र संचालन नियुक्तियां।" },
+        { icon: "fa-house-medical", title: "पशुपालक सेवा केंद्र", desc: "पशुपालकों के द्वार पर प्राथमिक पशु चिकित्सा सलाह एवं परामर्श सुविधा।" },
+        { icon: "fa-wheat-awn", title: "निगम के उत्पाद एवं पशु आहार", desc: "दुग्ध उत्पादन वृद्धि हेतु संतुलित पशु आहार एवं मिनरल सप्लीमेंट।" },
+        { icon: "fa-book-open-reader", title: "पशुपालन ज्ञान केंद्र", desc: "आधुनिक पशुपालन तकनीकों और सरकारी योजनाओं की विस्तृत जानकारी।" },
+        { icon: "fa-handshake", title: "डीलरशिप एवं बिक्री केंद्र", desc: "प्रत्येक जनपद एवं ब्लॉक स्तर पर दुग्धधारा बिक्री केंद्र डीलरशिप।" }
       ],
       stats: [
         { num: "75", label: "जनपद कार्यक्षेत्र" },
@@ -422,7 +416,7 @@
 
     async function loadAdminContent() {
       try {
-        const res = await fetch('/api/site-content');
+        const res = await fetch('/api/site-content?admin=1');
         const data = await res.json();
         if (data.success && data.content) {
           currentContent = {
@@ -437,7 +431,11 @@
 
     function populateEditors() {
       const fields = [
-        'formFee','upiId','orgTitleHi','orgTitleEn','orgSubtitle','ticker',
+        'formFee','upiId','rzp_mode',
+        'rzp1_label','rzp1_key','rzp1_secret',
+        'rzp2_label','rzp2_key','rzp2_secret',
+        'rzp3_label','rzp3_key','rzp3_secret',
+        'orgTitleHi','orgTitleEn','orgSubtitle','ticker',
         'slide1Badge','slide1Title','slide1Desc','slide1Img',
         'slide2Badge','slide2Title','slide2Desc','slide2Img',
         'aboutBody','phone','email','address','footerNote'
@@ -453,55 +451,27 @@
       document.getElementById('menuPagesEditor').innerHTML = keys.map((k, idx) => {
         const item = np[k] || DEFAULT_NAV_PAGES[k];
         if (k === 'home') {
-          return `
-            <div class="col-md-6">
-              <div class="border rounded p-3 bg-light h-100">
-                <label class="fw-bold text-primary small mb-1">मेन्यू टैब #1 का नाम (होम बटन)</label>
-                <input type="text" id="np_label_${k}" class="form-control" value="${item.label || ''}">
-              </div>
-            </div>
-          `;
+          return `<div class="col-md-6"><div class="border rounded p-3 bg-light h-100"><label class="fw-bold text-primary small mb-1">मेन्यू टैब #1 का नाम</label><input type="text" id="np_label_${k}" class="form-control" value="${item.label || ''}"></div></div>`;
         }
-        return `
-          <div class="col-md-6">
-            <div class="border rounded p-3 bg-light h-100">
-              <label class="fw-bold text-primary small mb-1">मेन्यू टैब #${idx + 1} का नाम</label>
-              <input type="text" id="np_label_${k}" class="form-control mb-2" value="${item.label || ''}">
-              <label class="fw-semibold small mb-1">पेज के अंदर का शीर्षक</label>
-              <input type="text" id="np_title_${k}" class="form-control mb-2" value="${item.title || ''}">
-              <label class="fw-semibold small mb-1">पेज के अंदर का विवरण</label>
-              <textarea id="np_body_${k}" class="form-control" rows="4">${item.body || ''}</textarea>
-            </div>
-          </div>
-        `;
+        return `<div class="col-md-6"><div class="border rounded p-3 bg-light h-100"><label class="fw-bold text-primary small mb-1">मेन्यू टैब #${idx + 1} नाम</label><input type="text" id="np_label_${k}" class="form-control mb-2" value="${item.label || ''}"><label class="fw-semibold small mb-1">शीर्षक</label><input type="text" id="np_title_${k}" class="form-control mb-2" value="${item.title || ''}"><label class="fw-semibold small mb-1">विवरण</label><textarea id="np_body_${k}" class="form-control" rows="3">${item.body || ''}</textarea></div></div>`;
       }).join('');
 
       document.getElementById('activitiesEditor').innerHTML = (currentContent.activities || []).map((act, idx) => `
-        <div class="col-md-6">
-          <div class="border rounded p-3 bg-light">
-            <label class="fw-bold text-primary small mb-1">गतिविधि कार्ड #${idx + 1} शीर्षक</label>
-            <input type="text" id="act_title_${idx}" class="form-control mb-2" value="${act.title}">
-            <label class="fw-semibold small mb-1">विवरण</label>
-            <textarea id="act_desc_${idx}" class="form-control" rows="2">${act.desc}</textarea>
-          </div>
-        </div>
+        <div class="col-md-6"><div class="border rounded p-3 bg-light"><label class="fw-bold text-primary small mb-1">कार्ड #${idx + 1} शीर्षक</label><input type="text" id="act_title_${idx}" class="form-control mb-2" value="${act.title}"><textarea id="act_desc_${idx}" class="form-control" rows="2">${act.desc}</textarea></div></div>
       `).join('');
 
       document.getElementById('statsEditor').innerHTML = (currentContent.stats || []).map((st, idx) => `
-        <div class="col-md-3 col-6">
-          <div class="border rounded p-2 bg-light">
-            <label class="small fw-bold">संख्या #${idx + 1}</label>
-            <input type="text" id="stat_num_${idx}" class="form-control mb-1" value="${st.num}">
-            <label class="small">शीर्षक</label>
-            <input type="text" id="stat_lbl_${idx}" class="form-control" value="${st.label}">
-          </div>
-        </div>
+        <div class="col-md-3 col-6"><div class="border rounded p-2 bg-light"><label class="small fw-bold">संख्या #${idx + 1}</label><input type="text" id="stat_num_${idx}" class="form-control mb-1" value="${st.num}"><input type="text" id="stat_lbl_${idx}" class="form-control" value="${st.label}"></div></div>
       `).join('');
     }
 
     async function saveAllContent() {
       const fields = [
-        'formFee','upiId','orgTitleHi','orgTitleEn','orgSubtitle','ticker',
+        'formFee','upiId','rzp_mode',
+        'rzp1_label','rzp1_key','rzp1_secret',
+        'rzp2_label','rzp2_key','rzp2_secret',
+        'rzp3_label','rzp3_key','rzp3_secret',
+        'orgTitleHi','orgTitleEn','orgSubtitle','ticker',
         'slide1Badge','slide1Title','slide1Desc','slide1Img',
         'slide2Badge','slide2Title','slide2Desc','slide2Img',
         'aboutBody','phone','email','address','footerNote'
@@ -511,8 +481,7 @@
         if (el) currentContent[f] = el.value;
       });
       currentContent.aboutHeading = currentContent.orgTitleHi;
-      currentContent.schemes = document.getElementById('cfg_schemes').value
-        .split('\n').map(s => s.trim()).filter(Boolean);
+      currentContent.schemes = document.getElementById('cfg_schemes').value.split('\n').map(s => s.trim()).filter(Boolean);
 
       const keys = ['home', 'org', 'centers', 'training', 'schemes', 'contact'];
       const updatedNav = {};
@@ -542,11 +511,8 @@
         body: JSON.stringify({ password: savedPassword, content: currentContent })
       });
       const data = await res.json();
-      if (data.success) {
-        alert('सभी बदलाव (पद/योजनाएं, बैनर, मेन्यू, आंकड़े व कंटेंट) सफलतापूर्वक लाइव सेव हो गए हैं!');
-      } else {
-        alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
-      }
+      if (data.success) alert('तीनों Razorpay Accounts और सभी सेटिंग्स सफलतापूर्वक सेव हो गई हैं!');
+      else alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
     }
 
     async function loadApplications() {
@@ -560,21 +526,14 @@
     }
 
     async function deleteCandidate(appId, regNo, fullName) {
-      if (!confirm(`क्या आप वाकई अभ्यर्थी "${fullName}" (${regNo}) का पूरा डेटा स्थायी रूप से डिलीट करना चाहते हैं?`)) {
-        return;
-      }
+      if (!confirm(`क्या आप वाकई "${fullName}" (${regNo}) का डेटा डिलीट करना चाहते हैं?`)) return;
       const res = await fetch('/api/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'delete', password: savedPassword, id: appId })
       });
       const data = await res.json();
-      if (data.success) {
-        alert("अभ्यर्थी का डेटा डिलीट कर दिया गया है।");
-        loadApplications();
-      } else {
-        alert(data.error || "डिलीट नहीं हो पाया");
-      }
+      if (data.success) loadApplications();
     }
 
     function openAdmitModal(id, regNo, fullName, existingDate, existingTime, existingCenter) {
@@ -592,42 +551,30 @@
       const exam_date = document.getElementById('modalExamDate').value.trim();
       const exam_time = document.getElementById('modalExamTime').value.trim();
       const exam_center = document.getElementById('modalExamCenter').value.trim();
-      if (!exam_date || !exam_center) return alert("कृपया परीक्षा तिथि और परीक्षा केंद्र अवश्य भरें।");
+      if (!exam_date || !exam_center) return alert("कृपया परीक्षा तिथि और परीक्षा केंद्र भरें।");
 
       const res = await fetch('/api/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'issue_admit',
-          password: savedPassword,
-          id: appId,
-          exam_date,
-          exam_time,
-          exam_center
-        })
+        body: JSON.stringify({ action: 'issue_admit', password: savedPassword, id: appId, exam_date, exam_time, exam_center })
       });
       const data = await res.json();
       if (data.success) {
         bootstrap.Modal.getInstance(document.getElementById('admitIssueModal')).hide();
-        alert("प्रवेश पत्र (Admit Card) जारी कर दिया गया है!");
+        alert("Admit Card जारी हो गया है!");
         loadApplications();
-      } else {
-        alert(data.error || "त्रुटि हुई");
-      }
+      } else alert(data.error || "त्रुटि हुई");
     }
 
     async function revokeAdmitCard(appId, regNo) {
-      if (!confirm(`क्या आप ${regNo} का जारी किया गया Admit Card वापस रोकना (Cancel) चाहते हैं?`)) return;
+      if (!confirm(`क्या आप ${regNo} का Admit Card रोकना चाहते हैं?`)) return;
       const res = await fetch('/api/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'revoke_admit', password: savedPassword, id: appId })
       });
       const data = await res.json();
-      if (data.success) {
-        alert("एडमिट कार्ड रोक दिया गया है।");
-        loadApplications();
-      }
+      if (data.success) loadApplications();
     }
 
     function renderApplications(apps) {
@@ -637,14 +584,18 @@
 
       const paidBody = document.getElementById('paidTableBody');
       if (!paidApps.length) {
-        paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक किसी अभ्यर्थी ने शुल्क भुगतान नहीं किया है।</td></tr>';
+        paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक किसी ने शुल्क भुगतान नहीं किया है।</td></tr>';
       } else {
         paidBody.innerHTML = paidApps.map(a => `
           <tr>
             <td class="fw-bold text-primary">${a.reg_no}<br><small class="text-muted">DOB: ${a.dob}</small></td>
             <td><strong>${a.full_name}</strong><br><small>पिता: ${a.father_name}</small></td>
             <td>${a.scheme_name}<br><small>${a.mobile}</small></td>
-            <td><span class="badge bg-success">₹${a.fee_amount} PAID</span><br><small class="fw-bold">UTR: ${a.transaction_id}</small></td>
+            <td>
+              <span class="badge bg-success">₹${a.fee_amount} PAID</span>
+              ${a.payment_account ? `<span class="badge bg-dark ms-1">${a.payment_account}</span>` : ''}
+              <br><small class="fw-bold">ID: ${a.transaction_id}</small>
+            </td>
             <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
             <td>
               ${Number(a.admit_issued) === 1
@@ -654,9 +605,7 @@
                    <button onclick="revokeAdmitCard(${a.id}, '${a.reg_no}')" class="btn btn-outline-warning btn-sm py-0">रोकें</button>`
                 : `<button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", "", "", "")' class="btn btn-warning btn-sm fw-bold mb-1">Admit Card जारी करें</button>`
               }
-              <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm py-0 ms-1" title="डेटा डिलीट करें">
-                <i class="fa-solid fa-trash"></i>
-              </button>
+              <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm py-0 ms-1"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `).join('');
@@ -675,17 +624,13 @@
           <td><strong>${a.scheme_name}</strong><br><small>10वीं: ${a.edu_10_percent || '-'}</small></td>
           <td>
             ${a.payment_status === 'PAID'
-              ? `<span class="badge bg-success">PAID (₹${a.fee_amount})</span><br><small>UTR: ${a.transaction_id}</small>`
+              ? `<span class="badge bg-success">PAID (₹${a.fee_amount})</span> <span class="badge bg-dark">${a.payment_account || ''}</span><br><small>ID: ${a.transaction_id}</small>`
               : `<span class="badge bg-danger">UNPAID</span>`
             }
           </td>
+          <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
           <td class="text-center">
-            ${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}
-          </td>
-          <td class="text-center">
-            <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm">
-              <i class="fa-solid fa-trash"></i> Delete
-            </button>
+            <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Delete</button>
           </td>
         </tr>
       `).join('');
@@ -702,16 +647,13 @@
             <button onclick="deleteNotice(${n.id})" class="btn btn-danger btn-sm">हटाएं</button>
           </div>
         `).join('');
-      } else {
-        box.innerHTML = '<p class="text-muted small">कोई कस्टम नोटिस नहीं है।</p>';
-      }
+      } else box.innerHTML = '<p class="text-muted small">कोई कस्टम नोटिस नहीं है।</p>';
     }
 
     async function addNotice() {
       const title = document.getElementById('noticeTitle').value.trim();
       const link = document.getElementById('noticeLink').value.trim() || '/apply.html';
       if (!title) return alert('कृपया नोटिस का शीर्षक लिखें');
-
       const res = await fetch('/api/notices', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -722,8 +664,6 @@
         document.getElementById('noticeTitle').value = '';
         document.getElementById('noticeLink').value = '';
         loadAdminNotices();
-      } else {
-        alert(data.error);
       }
     }
 

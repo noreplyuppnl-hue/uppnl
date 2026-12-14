@@ -6,19 +6,12 @@
   <title>कैंडिडेट लॉगिन एवं डैशबोर्ड | उत्तर प्रदेश पशुपालन निगम लिमिटेड</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root { --bpnl-blue: #0b3d75; --bpnl-dark: #07274d; --bpnl-orange: #e65100; }
     body { background: #eef2f7; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     .top-header { background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue)); color: #fff; padding: 14px 0; border-bottom: 4px solid var(--bpnl-orange); }
     .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .qr-wrapper {
-      background: #ffffff;
-      border: 2px solid #0b3d75;
-      border-radius: 10px;
-      padding: 12px;
-      display: inline-block;
-      box-shadow: 0 4px 12px rgba(11, 61, 117, 0.12);
-    }
     .admit-table th, .admit-table td { border: 1.5px solid #000 !important; padding: 6px 8px !important; font-size: 13.5px; vertical-align: middle; }
     .admit-table th { background-color: #f1f5f9 !important; font-weight: 700; color: #000; }
     .admit-outer { border: 2.5px solid #000; background: #fff; padding: 18px; color: #000; }
@@ -35,7 +28,7 @@
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
         <h4 class="fw-bold mb-0">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
-        <small class="text-warning">अभ्यर्थी लॉगिन पोर्टल (Candidate Login, Dynamic UPI QR Payment & Admit Card)</small>
+        <small class="text-warning">अभ्यर्थी लॉगिन पोर्टल (Candidate Login, Online Fee Payment & Admit Card)</small>
       </div>
       <div>
         <a href="/" class="btn btn-outline-light btn-sm fw-bold me-2">मुख्य पृष्ठ</a>
@@ -74,9 +67,9 @@
         <button onclick="location.reload()" class="btn btn-danger btn-sm fw-bold">लॉगआउट (Logout)</button>
       </div>
 
-      <!-- STATUS & DYNAMIC UPI QR PAYMENT SECTION -->
+      <!-- STATUS & RAZORPAY PAYMENT GATEWAY -->
       <div class="row g-3 mb-4 no-print">
-        <div class="col-md-5">
+        <div class="col-md-6">
           <div class="card-box p-4 h-100 border-top border-4 border-primary">
             <h6 class="fw-bold text-primary border-bottom pb-2">आवेदन एवं शुल्क स्थिति (Application & Fee Status)</h6>
             <p class="mb-2"><strong>पंजीकरण संख्या:</strong> <span class="text-danger fw-bold fs-5" id="d_reg"></span></p>
@@ -87,47 +80,22 @@
           </div>
         </div>
 
-        <!-- DYNAMIC UPI QR CODE PAYMENT GATEWAY -->
-        <div class="col-md-7" id="paymentGatewayBox">
+        <!-- AUTO RAZORPAY GATEWAY -->
+        <div class="col-md-6" id="paymentGatewayBox">
           <div class="card-box p-4 h-100 border-top border-4 border-warning">
             <h6 class="fw-bold text-dark border-bottom pb-2">
-              <i class="fa-solid fa-qrcode text-primary me-1"></i> ऑनलाइन शुल्क भुगतान (Dynamic UPI QR Code)
+              <i class="fa-solid fa-shield-halved text-success me-1"></i> ऑनलाइन शुल्क भुगतान (Razorpay Secure Gateway)
             </h6>
 
-            <div id="unpaidControls">
-              <div class="row align-items-center g-3">
-                <!-- Left: Dynamic Auto-Amount QR Code -->
-                <div class="col-sm-5 text-center">
-                  <div class="qr-wrapper">
-                    <img id="dynamicQrImg" src="" alt="Dynamic UPI QR Code" style="width: 175px; height: 175px;">
-                    <div class="mt-1 fw-bold text-success small">Scan & Pay ₹<span id="qrAmountText"></span></div>
-                  </div>
-                  <div class="small text-muted mt-1" style="font-size: 11px;">PhonePe • GPay • Paytm • BHIM</div>
-                </div>
-
-                <!-- Right: Direct Pay Link + UTR Verification -->
-                <div class="col-sm-7">
-                  <div class="small fw-semibold text-dark mb-2">
-                    1. मोबाइल से QR कोड स्कैन करें (राशि <strong>₹<span id="stepAmountText"></span></strong> अपने आप भर जाएगी) या नीचे बटन दबाएं:
-                  </div>
-
-                  <div class="alert alert-light border py-1 px-2 small mb-2 d-flex justify-content-between align-items-center">
-                    <span><strong>UPI ID:</strong> <span id="upiIdDisplay" class="text-primary fw-bold">uppnl@upi</span></span>
-                    <button type="button" onclick="copyUpi()" class="btn btn-sm btn-outline-primary py-0">Copy</button>
-                  </div>
-
-                  <a id="upiPayLink" href="#" class="btn btn-success btn-sm w-100 fw-bold mb-3">
-                    <i class="fa-solid fa-mobile-screen-button me-1"></i> मोबाइल UPI App से सीधे ₹<span id="btnAmountText"></span> भुगतान करें
-                  </a>
-
-                  <div class="small fw-semibold text-dark mb-1">
-                    2. भुगतान के बाद 12 अंकों का UTR / Ref No. दर्ज कर सत्यापित करें:
-                  </div>
-                  <form id="paymentSubmitForm" class="d-flex gap-2">
-                    <input type="text" id="txnInput" class="form-control form-control-sm" required minlength="8" maxlength="25" placeholder="12 अंकों का UTR / Ref No.">
-                    <button type="submit" id="paySubmitBtn" class="btn btn-primary btn-sm fw-bold text-nowrap">सबमिट करें</button>
-                  </form>
-                </div>
+            <div id="unpaidControls" class="text-center py-2">
+              <p class="small text-muted mb-3">
+                UPI (GPay / PhonePe / Paytm), Debit Card, Credit Card, Net Banking या Wallet से तुरंत भुगतान करें। भुगतान होते ही रसीद अपने आप सत्यापित हो जाएगी।
+              </p>
+              <button type="button" id="rzpPayNowBtn" onclick="startRazorpayPayment()" class="btn btn-success btn-lg w-100 fw-bold shadow-sm">
+                <i class="fa-solid fa-lock me-2"></i> ₹<span id="btnFeeText"></span> ऑनलाइन भुगतान करें (Pay Now)
+              </button>
+              <div class="mt-2 small text-muted">
+                <i class="fa-solid fa-credit-card me-1"></i> UPI • Cards • NetBanking • Wallets
               </div>
             </div>
 
@@ -140,7 +108,7 @@
         </div>
       </div>
 
-      <!-- OFFICIAL UP EXAM FORMAT ADMIT CARD (Visible ONLY when Admin issues it) -->
+      <!-- OFFICIAL UP EXAM FORMAT ADMIT CARD -->
       <div id="admitCardWrapper" class="d-none mb-4">
         <div class="d-flex justify-content-between align-items-center mb-2 no-print">
           <h5 class="fw-bold text-success mb-0"><i class="fa-solid fa-id-card me-1"></i> आपका प्रवेश पत्र (Provisional Admit Card) जारी हो गया है!</h5>
@@ -181,34 +149,13 @@
             <div class="row g-0 mb-2">
               <div class="col-9 pe-2">
                 <table class="table admit-table mb-0">
-                  <tr>
-                    <th style="width: 35%;">अभ्यर्थी का नाम (Candidate Name):</th>
-                    <td class="fw-bold text-uppercase" id="ac_name"></td>
-                  </tr>
-                  <tr>
-                    <th>पिता / पति का नाम (Father's Name):</th>
-                    <td class="text-uppercase" id="ac_father"></td>
-                  </tr>
-                  <tr>
-                    <th>माता का नाम (Mother's Name):</th>
-                    <td class="text-uppercase" id="ac_mother"></td>
-                  </tr>
-                  <tr>
-                    <th>जन्मतिथि (Date of Birth):</th>
-                    <td id="ac_dob"></td>
-                  </tr>
-                  <tr>
-                    <th>लिंग (Gender) / श्रेणी (Category):</th>
-                    <td id="ac_cat"></td>
-                  </tr>
-                  <tr>
-                    <th>आधार संख्या (Aadhaar No.):</th>
-                    <td id="ac_aadhaar"></td>
-                  </tr>
-                  <tr>
-                    <th>स्थायी पता (Address):</th>
-                    <td class="small" id="ac_address"></td>
-                  </tr>
+                  <tr><th style="width: 35%;">अभ्यर्थी का नाम (Candidate Name):</th><td class="fw-bold text-uppercase" id="ac_name"></td></tr>
+                  <tr><th>पिता / पति का नाम (Father's Name):</th><td class="text-uppercase" id="ac_father"></td></tr>
+                  <tr><th>माता का नाम (Mother's Name):</th><td class="text-uppercase" id="ac_mother"></td></tr>
+                  <tr><th>जन्मतिथि (Date of Birth):</th><td id="ac_dob"></td></tr>
+                  <tr><th>लिंग (Gender) / श्रेणी (Category):</th><td id="ac_cat"></td></tr>
+                  <tr><th>आधार संख्या (Aadhaar No.):</th><td id="ac_aadhaar"></td></tr>
+                  <tr><th>स्थायी पता (Address):</th><td class="small" id="ac_address"></td></tr>
                 </table>
               </div>
               <div class="col-3">
@@ -227,22 +174,13 @@
 
             <table class="table admit-table mb-3">
               <tr>
-                <th colspan="2" class="text-center bg-secondary text-white" style="background:#0b3d75 !important; color:#fff !important;">
+                <th colspan="2" class="text-center" style="background:#0b3d75 !important; color:#fff !important;">
                   परीक्षा केंद्र एवं तिथि का विवरण (EXAMINATION CENTRE & SCHEDULE DETAILS)
                 </th>
               </tr>
-              <tr>
-                <th style="width: 30%;">परीक्षा की तिथि (Date of Examination):</th>
-                <td class="fw-bold fs-6" id="ac_exam_date"></td>
-              </tr>
-              <tr>
-                <th>परीक्षा का समय एवं पाली (Shift & Timing):</th>
-                <td class="fw-bold" id="ac_exam_time"></td>
-              </tr>
-              <tr>
-                <th>परीक्षा केंद्र कोड एवं पता (Exam Center):</th>
-                <td class="fw-bold" id="ac_exam_center"></td>
-              </tr>
+              <tr><th style="width: 30%;">परीक्षा की तिथि (Date of Examination):</th><td class="fw-bold fs-6" id="ac_exam_date"></td></tr>
+              <tr><th>परीक्षा का समय एवं पाली (Shift & Timing):</th><td class="fw-bold" id="ac_exam_time"></td></tr>
+              <tr><th>परीक्षा केंद्र कोड एवं पता (Exam Center):</th><td class="fw-bold" id="ac_exam_center"></td></tr>
             </table>
 
             <div class="row align-items-end border-top border-dark pt-2 mb-3">
@@ -259,7 +197,7 @@
             <div style="border: 1.5px solid #000; padding: 10px; font-size: 12px; line-height: 1.55;">
               <div class="fw-bold text-decoration-underline mb-1">अभ्यर्थियों के लिए महत्वपूर्ण अनुदेश (IMPORTANT INSTRUCTIONS FOR CANDIDATES):</div>
               <ol class="mb-0 ps-3">
-                <li>परीक्षा केंद्र पर प्रवेश पत्र (E-Admit Card) की मुद्रित प्रति के साथ मूल फोटो पहचान पत्र (<strong>आधार कार्ड / पैन कार्ड / ड्राइविंग लाइसेंस / पासपोर्ट</strong>) तथा उसकी एक छायाप्रति एवं <strong>02 नवीनतम पासपोर्ट साइज रंगीन फ़ोटो</strong> (जिनके पीछे अभ्यर्थी का नाम व अनुक्रमांक लिखा हो) अनिवार्य रूप से लेकर उपस्थित हों।</li>
+                <li>परीक्षा केंद्र पर प्रवेश पत्र (E-Admit Card) की मुद्रित प्रति के साथ मूल फोटो पहचान पत्र (<strong>आधार कार्ड / पैन कार्ड / ड्राइविंग लाइसेंस / पासपोर्ट</strong>) तथा उसकी एक छायाप्रति एवं <strong>02 नवीनतम पासपोर्ट साइज रंगीन फ़ोटो</strong> अनिवार्य रूप से लेकर उपस्थित हों।</li>
                 <li>परीक्षा प्रारंभ होने से <strong>90 मिनट पूर्व</strong> परीक्षा केंद्र पर रिपोर्ट करना अनिवार्य है। परीक्षा प्रारंभ होने के 30 मिनट पूर्व मुख्य प्रवेश द्वार बंद कर दिया जाएगा।</li>
                 <li>परीक्षा कक्ष के भीतर मोबाइल फोन, स्मार्ट वॉच, कैलकुलेटर, ब्लूटूथ या किसी भी प्रकार का इलेक्ट्रॉनिक उपकरण ले जाना पूर्णतः वर्जित है।</li>
                 <li>अभ्यर्थी केवल काले या नीले बॉल प्वाइंट पेन (Black/Blue Ball Point Pen) का ही प्रयोग करें।</li>
@@ -283,22 +221,15 @@
   <script>
     let currentApp = null;
     let siteFee = "250";
-    let siteUpi = "uppnl@upi";
 
     async function loadFeeSettings() {
       try {
         const res = await fetch('/api/site-content');
         const data = await res.json();
-        if (data.success && data.content) {
-          if (data.content.formFee) siteFee = data.content.formFee;
-          if (data.content.upiId) siteUpi = data.content.upiId;
+        if (data.success && data.content && data.content.formFee) {
+          siteFee = data.content.formFee;
         }
       } catch (e) {}
-    }
-
-    function copyUpi() {
-      navigator.clipboard.writeText(siteUpi);
-      alert("UPI ID कॉपी हो गया: " + siteUpi);
     }
 
     function printSection(elementId) {
@@ -349,6 +280,81 @@
       }
     });
 
+    async function startRazorpayPayment() {
+      const btn = document.getElementById('rzpPayNowBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> पेमेंट गेटवे खुल रहा है...';
+
+      try {
+        const orderRes = await fetch('/api/razorpay/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reg_no: currentApp.reg_no, dob: currentApp.dob })
+        });
+        const orderData = await orderRes.json();
+
+        if (!orderData.success) {
+          alert(orderData.error || "पेमेंट शुरू नहीं हो सका।");
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-lock me-2"></i> ₹${siteFee} ऑनलाइन भुगतान करें (Pay Now)`;
+          return;
+        }
+
+        const options = {
+          key: orderData.key_id,
+          amount: orderData.amount,
+          currency: orderData.currency,
+          name: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
+          description: `Application Fee (${currentApp.reg_no})`,
+          order_id: orderData.order_id,
+          prefill: {
+            name: currentApp.full_name,
+            email: currentApp.email,
+            contact: currentApp.mobile
+          },
+          theme: { color: "#0b3d75" },
+          handler: async function (response) {
+            const verifyRes = await fetch('/api/razorpay/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                reg_no: currentApp.reg_no,
+                dob: currentApp.dob,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                account_slot: orderData.account_slot,
+                fee_inr: orderData.fee_inr
+              })
+            });
+            const verifyData = await verifyRes.json();
+            if (verifyData.success) {
+              alert("बधाई हो! आपका शुल्क भुगतान सफलतापूर्वक सत्यापित हो गया है।");
+              currentApp.payment_status = "PAID";
+              currentApp.transaction_id = response.razorpay_payment_id;
+              currentApp.fee_amount = String(orderData.fee_inr);
+              renderDashboard(currentApp);
+            } else {
+              alert(verifyData.error || "भुगतान सत्यापन में त्रुटि हुई।");
+            }
+          },
+          modal: {
+            ondismiss: function () {
+              btn.disabled = false;
+              btn.innerHTML = `<i class="fa-solid fa-lock me-2"></i> ₹${orderData.fee_inr} ऑनलाइन भुगतान करें (Pay Now)`;
+            }
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+      } catch (err) {
+        alert("नेटवर्क त्रुटि हुई।");
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-lock me-2"></i> ₹${siteFee} ऑनलाइन भुगतान करें (Pay Now)`;
+      }
+    }
+
     function renderDashboard(a) {
       document.getElementById('loginCard').classList.add('d-none');
       document.getElementById('dashboardArea').classList.remove('d-none');
@@ -358,26 +364,17 @@
       document.getElementById('d_reg').innerText = a.reg_no;
       document.getElementById('d_scheme').innerText = a.scheme_name;
       document.getElementById('d_fee').innerText = payableFee;
-
-      // Dynamic UPI Deep Link & Auto-Amount QR Code Generation
-      const upiDeepLink = `upi://pay?pa=${encodeURIComponent(siteUpi)}&pn=${encodeURIComponent("UPPNL")}&am=${encodeURIComponent(payableFee)}&cu=INR&tn=${encodeURIComponent(a.reg_no)}`;
-      document.getElementById('upiIdDisplay').innerText = siteUpi;
-      document.getElementById('upiPayLink').href = upiDeepLink;
-      document.getElementById('qrAmountText').innerText = payableFee;
-      document.getElementById('stepAmountText').innerText = payableFee;
-      document.getElementById('btnAmountText').innerText = payableFee;
-      document.getElementById('dynamicQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiDeepLink)}`;
+      document.getElementById('btnFeeText').innerText = payableFee;
 
       if (a.payment_status === 'PAID') {
         document.getElementById('d_payBadge').innerHTML = '<span class="badge bg-success">PAID (भुगतान पूर्ण)</span>';
-        document.getElementById('d_txnShow').innerText = "Transaction / UTR No.: " + a.transaction_id;
+        document.getElementById('d_txnShow').innerText = "Payment ID: " + a.transaction_id;
         document.getElementById('unpaidControls').classList.add('d-none');
         document.getElementById('paidSuccessMsg').classList.remove('d-none');
       } else {
         document.getElementById('d_payBadge').innerHTML = '<span class="badge bg-danger">UNPAID (शुल्क लंबित)</span>';
       }
 
-      // Show Admit Card ONLY if Paid AND Admin has issued it (admit_issued === 1)
       if (a.payment_status === 'PAID' && Number(a.admit_issued) === 1) {
         document.getElementById('admitWaitMsg').innerText = "आपका प्रवेश पत्र जारी हो चुका है, नीचे से प्रिंट/डाउनलोड करें।";
         document.getElementById('admitCardWrapper').classList.remove('d-none');
@@ -400,7 +397,6 @@
         document.getElementById('ac_exam_center').innerText = a.exam_center || "-";
       }
 
-      // Application Slip
       document.getElementById('slipPrintBox').innerHTML = `
         <div class="text-center border-bottom pb-2 mb-3">
           <h5 class="fw-bold mb-0">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h5>
@@ -415,7 +411,7 @@
               <tr><th>जन्मतिथि / वर्ग / लिंग</th><td>${a.dob} | ${a.category} | ${a.gender}</td></tr>
               <tr><th>मोबाइल / ईमेल / आधार</th><td>${a.mobile} | ${a.email} | ${a.aadhaar}</td></tr>
               <tr><th>पता</th><td>${a.address}, ${a.block_tehsil}, ${a.district}, ${a.domicile_state} - ${a.pincode}</td></tr>
-              <tr><th>शुल्क भुगतान स्थिति</th><td><strong>${a.payment_status}</strong> (₹${payableFee}) ${a.transaction_id ? '| UTR: ' + a.transaction_id : ''}</td></tr>
+              <tr><th>शुल्क भुगतान स्थिति</th><td><strong>${a.payment_status}</strong> (₹${payableFee}) ${a.transaction_id ? '| Payment ID: ' + a.transaction_id : ''}</td></tr>
             </table>
           </div>
           <div class="col-3 text-center">
@@ -425,46 +421,6 @@
         </div>
       `;
     }
-
-    document.getElementById('paymentSubmitForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const txn = document.getElementById('txnInput').value.trim();
-      if (txn.length < 8) return alert("कृपया वैध 12 अंकों का UTR / Transaction ID दर्ज करें।");
-
-      const btn = document.getElementById('paySubmitBtn');
-      btn.disabled = true;
-      btn.innerText = "सेव हो रहा है...";
-
-      const payableFee = (currentApp.fee_amount && currentApp.fee_amount !== "0") ? currentApp.fee_amount : siteFee;
-
-      try {
-        const res = await fetch('/api/pay-fee', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            reg_no: currentApp.reg_no,
-            dob: currentApp.dob,
-            transaction_id: txn,
-            fee_amount: payableFee
-          })
-        });
-        const data = await res.json();
-        if (data.success) {
-          alert("भुगतान विवरण सफलतापूर्वक दर्ज हो गया है!");
-          currentApp.payment_status = "PAID";
-          currentApp.transaction_id = txn;
-          currentApp.fee_amount = payableFee;
-          renderDashboard(currentApp);
-        } else {
-          alert(data.error || "त्रुटि हुई");
-        }
-      } catch (err) {
-        alert("नेटवर्क त्रुटि");
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "सबमिट करें";
-      }
-    });
   </script>
 </body>
 </html>
