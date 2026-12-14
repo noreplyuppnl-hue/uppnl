@@ -1,5 +1,15 @@
 {
   "name": "uppnl",
+  "main": "worker.js",
   "compatibility_date": "2026-12-14",
-  "pages_build_output_dir": "."
+  "assets": {
+    "directory": "."
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "uppnl-db",
+      "database_id": "617702d4-7895-4060-bdde-a48f8a3dda4e"
+    }
+  ]
 }
