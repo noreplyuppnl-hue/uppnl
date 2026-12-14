@@ -58,24 +58,11 @@
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <div>
                 <h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5>
-                <small class="text-muted">केवल इन्हीं अभ्यर्थियों का प्रवेश पत्र (Admit Card) जारी किया जा सकता है।</small>
+                <small class="text-muted">जब आप चाहें, तब नीचे दिए गए बटन से किसी भी Paid अभ्यर्थी का Admit Card जारी या निरस्त कर सकते हैं।</small>
               </div>
-              <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold">रिफ्रेश करें</button>
-            </div>
-
-            <div class="row g-2 bg-light p-3 rounded border mb-3">
-              <div class="col-md-3">
-                <label class="small fw-bold">परीक्षा तिथि (Exam Date)</label>
-                <input type="text" id="globalExamDate" class="form-control form-control-sm" value="25-01-2027">
-              </div>
-              <div class="col-md-3">
-                <label class="small fw-bold">परीक्षा समय (Exam Time)</label>
-                <input type="text" id="globalExamTime" class="form-control form-control-sm" value="प्रातः 10:00 से 12:00 बजे">
-              </div>
-              <div class="col-md-6">
-                <label class="small fw-bold">परीक्षा केंद्र (Exam Center)</label>
-                <input type="text" id="globalExamCenter" class="form-control form-control-sm" value="राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ">
-              </div>
+              <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold">
+                <i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें
+              </button>
             </div>
 
             <div class="table-responsive">
@@ -87,7 +74,7 @@
                     <th>पद / मोबाइल</th>
                     <th>शुल्क / UTR No.</th>
                     <th>फ़ोटो</th>
-                    <th>एडमिट कार्ड स्थिति / एक्शन</th>
+                    <th>एडमिट कार्ड व एक्शन</th>
                   </tr>
                 </thead>
                 <tbody id="paidTableBody"></tbody>
@@ -113,6 +100,7 @@
                     <th>पद एवं योग्यता</th>
                     <th>पेमेंट स्थिति</th>
                     <th>फ़ोटो</th>
+                    <th>डिलीट</th>
                   </tr>
                 </thead>
                 <tbody id="appsTableBody"></tbody>
@@ -171,9 +159,7 @@
                 <i class="fa-solid fa-floppy-disk me-1"></i> सभी मेन्यू व पेज सेव करें
               </button>
             </div>
-
             <div class="row g-3" id="menuPagesEditor"></div>
-
             <div class="mt-4 text-end">
               <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">वेबसाइट पर लाइव अपडेट करें</button>
             </div>
@@ -235,6 +221,42 @@
     </div>
   </div>
 
+  <!-- MODAL: ISSUE ADMIT CARD FOR SPECIFIC CANDIDATE -->
+  <div class="modal fade" id="admitIssueModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header text-white" style="background: #0b3d75;">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-id-card me-2 text-warning"></i>प्रवेश पत्र (Admit Card) जारी करें</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="modalAppId">
+          <div class="alert alert-info py-2 small mb-3">
+            <strong>अभ्यर्थी:</strong> <span id="modalCandName"></span> (<span id="modalCandReg" class="text-danger fw-bold"></span>)
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold small">परीक्षा तिथि (Exam Date) *</label>
+            <input type="text" id="modalExamDate" class="form-control" value="25-01-2027" placeholder="जैसे: 25-01-2027">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold small">परीक्षा समय एवं पाली (Exam Time & Shift) *</label>
+            <input type="text" id="modalExamTime" class="form-control" value="प्रथम पाली - प्रातः 10:00 से 12:00 बजे (रिपोर्टिंग: 08:30 AM)">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पूरा पता (Exam Center Code & Address) *</label>
+            <textarea id="modalExamCenter" class="form-control" rows="2" placeholder="जैसे: [Center Code: 1042] राजकीय इंटर कॉलेज, निशातगंज, लखनऊ (उ.प्र.)"> [Center Code: 1042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ (उत्तर प्रदेश)</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">रद्द करें</button>
+          <button type="button" onclick="confirmIssueAdmit()" class="btn btn-success fw-bold px-4">
+            <i class="fa-solid fa-check-circle me-1"></i> Admit Card जारी करें
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     let savedPassword = "";
@@ -243,27 +265,27 @@
       org: {
         label: "संगठन",
         title: "संगठन का परिचय एवं उद्देश्य",
-        body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने तथा पशुपालकों को आधुनिक तकनीकी सहायता प्रदान करने वाला अग्रणी संस्थान है।\n\n• निगम के मुख्य उद्देश्य:\n1. ग्राम पंचायत स्तर पर पशुपालन एवं डेयरी व्यवसाय का विस्तार।\n2. शिक्षित बेरोजगार युवाओं को व्यावहारिक प्रशिक्षण एवं स्वरोजगार से जोड़ना।\n3. उच्च गुणवत्ता युक्त संतुलित पशु आहार एवं खनिज मिश्रण की उपलब्धता सुनिश्चित करना।"
+        body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने तथा पशुपालकों को आधुनिक तकनीकी सहायता प्रदान करने वाला अग्रणी संस्थान है।"
       },
       centers: {
         label: "निगम के केंद्र",
         title: "निगम के प्रमुख सेवा एवं प्रशिक्षण केंद्र",
-        body: "उत्तर प्रदेश के समस्त 75 जनपदों एवं विकास खंडों में निगम द्वारा निम्नलिखित केंद्र संचालित किए जा रहे हैं:\n\n1. पशुपालक सेवा केंद्र: ग्राम स्तर पर प्राथमिक पशु देखभाल, टीकाकरण जागरूकता एवं परामर्श।\n2. पशुपालन ज्ञान केंद्र: पशुपालकों को उन्नत नस्ल सुधार व सरकारी योजनाओं की जानकारी।\n3. दुग्धधारा बिक्री केंद्र: शुद्ध दुग्ध उत्पादों एवं संतुलित पशु आहार का वितरण केंद्र।"
+        body: "1. पशुपालक सेवा केंद्र\n2. पशुपालन ज्ञान केंद्र\n3. दुग्धधारा बिक्री केंद्र"
       },
       training: {
         label: "प्रशिक्षण कार्यक्रम",
         title: "कौशल विकास एवं प्रशिक्षण कार्यक्रम 2026-27",
-        body: "निगम द्वारा युवाओं के कौशल विकास हेतु निम्नलिखित प्रमाणित प्रशिक्षण कार्यक्रम संचालित हैं:\n\n• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW) - अवधि: 3 माह (योग्यता: 10वीं/12वीं)\n• डेयरी उद्यमिता विकास प्रशिक्षण - अवधि: 2 माह (योग्यता: 12वीं)\n• बकरी एवं मुर्गी पालन प्रबंधन प्रशिक्षण - अवधि: 1 माह (योग्यता: 10वीं)\n• पैरावेट सह कृत्रिम गर्भाधान जागरूकता प्रशिक्षण"
+        body: "• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)\n• डेयरी उद्यमिता विकास प्रशिक्षण\n• बकरी एवं मुर्गी पालन प्रबंधन प्रशिक्षण"
       },
       schemes: {
         label: "योजनाएं एवं गतिविधियां",
         title: "निगम की प्रमुख योजनाएं एवं गतिविधियां",
-        body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• ग्राम स्तर पर संतुलित पशु आहार एवं मिनरल मिक्चर वितरण योजना\n• पशुपालक सर्वेक्षण एवं डिजिटल डेटा संग्रहण कार्यक्रम\n• ब्लॉक एवं जनपद स्तर पर डीलरशिप एवं बिक्री केंद्र आवंटन योजना"
+        body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• संतुलित पशु आहार वितरण योजना"
       },
       contact: {
         label: "संपर्क करें",
         title: "संपर्क विवरण एवं हेल्पलाइन डेस्क",
-        body: "प्रधान कार्यालय: उत्तर प्रदेश पशुपालन निगम लिमिटेड, लखनऊ, उत्तर प्रदेश\n\n• हेल्पलाइन नंबर: +91 95200 63490 (प्रातः 10:00 से सायं 5:00 बजे तक)\n• आधिकारिक ईमेल: info@uppnl.in\n• ऑनलाइन आवेदन एवं प्रवेश पत्र संबंधी सहायता के लिए अपने पंजीकरण नंबर के साथ संपर्क करें।"
+        body: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश\nहेल्पलाइन: +91 95200 63490\nईमेल: info@uppnl.in"
       }
     };
 
@@ -338,7 +360,6 @@
       });
       document.getElementById('cfg_schemes').value = (currentContent.schemes || []).join('\n');
 
-      // Menu & Pages Editor
       const np = currentContent.navPages || DEFAULT_NAV_PAGES;
       const keys = ['home', 'org', 'centers', 'training', 'schemes', 'contact'];
       document.getElementById('menuPagesEditor').innerHTML = keys.map((k, idx) => {
@@ -349,7 +370,6 @@
               <div class="border rounded p-3 bg-light h-100">
                 <label class="fw-bold text-primary small mb-1">मेन्यू टैब #1 का नाम (होम बटन)</label>
                 <input type="text" id="np_label_${k}" class="form-control" value="${item.label || ''}">
-                <small class="text-muted">यह बटन सीधे मुख्य पृष्ठ खोलेगा।</small>
               </div>
             </div>
           `;
@@ -359,16 +379,15 @@
             <div class="border rounded p-3 bg-light h-100">
               <label class="fw-bold text-primary small mb-1">मेन्यू टैब #${idx + 1} का नाम</label>
               <input type="text" id="np_label_${k}" class="form-control mb-2" value="${item.label || ''}">
-              <label class="fw-semibold small mb-1">पेज के अंदर का मुख्य शीर्षक (Heading)</label>
+              <label class="fw-semibold small mb-1">पेज के अंदर का शीर्षक</label>
               <input type="text" id="np_title_${k}" class="form-control mb-2" value="${item.title || ''}">
-              <label class="fw-semibold small mb-1">पेज के अंदर का पूरा विवरण (Content)</label>
+              <label class="fw-semibold small mb-1">पेज के अंदर का विवरण</label>
               <textarea id="np_body_${k}" class="form-control" rows="4">${item.body || ''}</textarea>
             </div>
           </div>
         `;
       }).join('');
 
-      // Activities Cards Editor
       document.getElementById('activitiesEditor').innerHTML = (currentContent.activities || []).map((act, idx) => `
         <div class="col-md-6">
           <div class="border rounded p-3 bg-light">
@@ -391,7 +410,6 @@
       currentContent.schemes = document.getElementById('cfg_schemes').value
         .split('\n').map(s => s.trim()).filter(Boolean);
 
-      // Save Menu & Pages
       const keys = ['home', 'org', 'centers', 'training', 'schemes', 'contact'];
       const updatedNav = {};
       keys.forEach(k => {
@@ -416,7 +434,7 @@
       });
       const data = await res.json();
       if (data.success) {
-        alert('सभी बदलाव (मेन्यू नाम, पेजेस, फीस व कंटेंट) सफलतापूर्वक सेव हो गए हैं!');
+        alert('सभी बदलाव सफलतापूर्वक सेव हो गए हैं!');
       } else {
         alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
       }
@@ -432,11 +450,42 @@
       if (data.success) renderApplications(data.applications);
     }
 
-    async function issueAdmitCard(appId) {
-      const exam_date = document.getElementById('globalExamDate').value.trim();
-      const exam_time = document.getElementById('globalExamTime').value.trim();
-      const exam_center = document.getElementById('globalExamCenter').value.trim();
-      if (!exam_date || !exam_center) return alert("कृपया ऊपर परीक्षा तिथि और परीक्षा केंद्र भरें।");
+    // Delete Candidate Data
+    async function deleteCandidate(appId, regNo, fullName) {
+      if (!confirm(`क्या आप वाकई अभ्यर्थी "${fullName}" (${regNo}) का पूरा डेटा स्थायी रूप से डिलीट करना चाहते हैं?`)) {
+        return;
+      }
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', password: savedPassword, id: appId })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert("अभ्यर्थी का डेटा डिलीट कर दिया गया है।");
+        loadApplications();
+      } else {
+        alert(data.error || "डिलीट नहीं हो पाया");
+      }
+    }
+
+    // Open Admit Card Modal
+    function openAdmitModal(id, regNo, fullName, existingDate, existingTime, existingCenter) {
+      document.getElementById('modalAppId').value = id;
+      document.getElementById('modalCandReg').innerText = regNo;
+      document.getElementById('modalCandName').innerText = fullName;
+      if (existingDate) document.getElementById('modalExamDate').value = existingDate;
+      if (existingTime) document.getElementById('modalExamTime').value = existingTime;
+      if (existingCenter) document.getElementById('modalExamCenter').value = existingCenter;
+      new bootstrap.Modal(document.getElementById('admitIssueModal')).show();
+    }
+
+    async function confirmIssueAdmit() {
+      const appId = document.getElementById('modalAppId').value;
+      const exam_date = document.getElementById('modalExamDate').value.trim();
+      const exam_time = document.getElementById('modalExamTime').value.trim();
+      const exam_center = document.getElementById('modalExamCenter').value.trim();
+      if (!exam_date || !exam_center) return alert("कृपया परीक्षा तिथि और परीक्षा केंद्र अवश्य भरें।");
 
       const res = await fetch('/api/apply', {
         method: 'POST',
@@ -452,10 +501,25 @@
       });
       const data = await res.json();
       if (data.success) {
-        alert("अभ्यर्थी का एडमिट कार्ड जारी हो गया है!");
+        bootstrap.Modal.getInstance(document.getElementById('admitIssueModal')).hide();
+        alert("प्रवेश पत्र (Admit Card) जारी कर दिया गया है! अब अभ्यर्थी लॉगिन करके इसे डाउनलोड कर सकते हैं।");
         loadApplications();
       } else {
         alert(data.error || "त्रुटि हुई");
+      }
+    }
+
+    async function revokeAdmitCard(appId, regNo) {
+      if (!confirm(`क्या आप ${regNo} का जारी किया गया Admit Card वापस रोकना (Cancel) चाहते हैं?`)) return;
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'revoke_admit', password: savedPassword, id: appId })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert("एडमिट कार्ड रोक दिया गया है।");
+        loadApplications();
       }
     }
 
@@ -464,6 +528,7 @@
       const paidApps = apps.filter(a => a.payment_status === 'PAID');
       document.getElementById('paidCount').innerText = paidApps.length;
 
+      // 1. Paid Candidates Table
       const paidBody = document.getElementById('paidTableBody');
       if (!paidApps.length) {
         paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक किसी अभ्यर्थी ने शुल्क भुगतान नहीं किया है।</td></tr>';
@@ -477,17 +542,24 @@
             <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
             <td>
               ${Number(a.admit_issued) === 1
-                ? `<span class="badge bg-primary mb-1">Admit Card जारी है</span><br><small class="text-muted">${a.exam_date} | ${a.exam_center}</small>`
-                : `<button onclick="issueAdmitCard(${a.id})" class="btn btn-warning btn-sm fw-bold">Admit Card जारी करें</button>`
+                ? `<span class="badge bg-primary mb-1">Admit Card जारी है</span><br>
+                   <small class="text-muted d-block mb-1">${a.exam_date} | ${a.exam_center}</small>
+                   <button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", ${JSON.stringify(a.exam_date||"")}, ${JSON.stringify(a.exam_time||"")}, ${JSON.stringify(a.exam_center||"")})' class="btn btn-outline-primary btn-sm py-0">Edit</button>
+                   <button onclick="revokeAdmitCard(${a.id}, '${a.reg_no}')" class="btn btn-outline-warning btn-sm py-0">रोकें</button>`
+                : `<button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", "", "", "")' class="btn btn-warning btn-sm fw-bold mb-1">Admit Card जारी करें</button>`
               }
+              <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm py-0 ms-1" title="डेटा डिलीट करें">
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </td>
           </tr>
         `).join('');
       }
 
+      // 2. All Applications Table
       const tbody = document.getElementById('appsTableBody');
       if (!apps.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक कोई आवेदन नहीं आया है।</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">अभी तक कोई आवेदन नहीं आया है।</td></tr>';
         return;
       }
       tbody.innerHTML = apps.map(a => `
@@ -504,6 +576,11 @@
           </td>
           <td class="text-center">
             ${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}
+          </td>
+          <td class="text-center">
+            <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
           </td>
         </tr>
       `).join('');

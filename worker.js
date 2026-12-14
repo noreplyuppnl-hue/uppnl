@@ -2,7 +2,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. पूरी वेबसाइट का डायनामिक कंटेंट व फीस सेटिंग (CMS API)
+    // 1. Site Content & Fee Settings (CMS API)
     if (url.pathname === "/api/site-content") {
       if (request.method === "GET") {
         try {
@@ -66,12 +66,12 @@ export default {
       }
     }
 
-    // 3. Registration Application API (Sequence starting UP202600110 + Email)
+    // 3. Applications API (Apply, List, Delete, Issue/Revoke Admit Card)
     if (url.pathname === "/api/apply" && request.method === "POST") {
       try {
         const data = await request.json();
 
-        // Admin List
+        // Admin: List all applications
         if (data.action === "list") {
           if (data.password !== "admin123") {
             return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
@@ -82,7 +82,16 @@ export default {
           return Response.json({ success: true, applications: results });
         }
 
-        // Admin Issue Admit Card (Only if PAID)
+        // Admin: Delete candidate record permanently
+        if (data.action === "delete") {
+          if (data.password !== "admin123") {
+            return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          }
+          await env.DB.prepare("DELETE FROM applications WHERE id = ?").bind(data.id).run();
+          return Response.json({ success: true });
+        }
+
+        // Admin: Issue Admit Card (Only if PAID)
         if (data.action === "issue_admit") {
           if (data.password !== "admin123") {
             return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
@@ -97,7 +106,18 @@ export default {
           return Response.json({ success: true });
         }
 
-        // वर्तमान फीस सेटिंग पढ़ें
+        // Admin: Revoke / Cancel Admit Card
+        if (data.action === "revoke_admit") {
+          if (data.password !== "admin123") {
+            return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          }
+          await env.DB.prepare(
+            "UPDATE applications SET admit_issued = 0 WHERE id = ?"
+          ).bind(data.id).run();
+          return Response.json({ success: true });
+        }
+
+        // Fetch current fee setting
         let currentFee = "250";
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
@@ -107,7 +127,7 @@ export default {
           }
         } catch (e) {}
 
-        // Sequential Registration Number: UP202600110 से शुरू
+        // Sequential Registration Number starting UP202600110
         const lastRow = await env.DB.prepare("SELECT reg_no FROM applications ORDER BY id DESC LIMIT 1").first();
         let nextSeq = 110;
         if (lastRow && lastRow.reg_no && lastRow.reg_no.startsWith("UP2026")) {
@@ -125,8 +145,8 @@ export default {
             domicile_state, district, block_tehsil, address, pincode,
             edu_10_board, edu_10_year, edu_10_roll, edu_10_percent,
             edu_12_board, edu_12_year, edu_12_roll, edu_12_percent,
-            edu_grad_details, photo_data, sign_data, fee_amount, payment_status
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'UNPAID')`
+            edu_grad_details, photo_data, sign_data, fee_amount, payment_status, admit_issued
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'UNPAID', 0)`
         ).bind(
           regNo,
           data.scheme_name || "",
@@ -160,30 +180,28 @@ export default {
           currentFee
         ).run();
 
-        // Registration Success Email भेजें (यदि Resend API Key सेट हो या MailChannels के माध्यम से)
-        if (data.email) {
+        // Send Registration Success Email if RESEND_API_KEY is configured
+        if (data.email && env.RESEND_API_KEY) {
           try {
-            if (env.RESEND_API_KEY) {
-              await fetch("https://api.resend.com/emails", {
-                method: "POST",
-                headers: {
-                  "Authorization": `Bearer ${env.RESEND_API_KEY}`,
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                  from: "UPPNL Portal <onboarding@resend.dev>",
-                  to: [data.email],
-                  subject: `पंजीकरण सफल - ${regNo} | उत्तर प्रदेश पशुपालन निगम लिमिटेड`,
-                  html: `<h3>प्रिय ${data.full_name},</h3>
-                         <p>उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) में आपका ऑनलाइन पंजीकरण सफलतापूर्वक हो गया है।</p>
-                         <p><strong>पंजीकरण संख्या:</strong> ${regNo}<br>
-                         <strong>जन्मतिथि:</strong> ${data.dob}<br>
-                         <strong>आवेदित पद:</strong> ${data.scheme_name}<br>
-                         <strong>आवेदन शुल्क:</strong> ₹${currentFee}</p>
-                         <p>कृपया <a href="${url.origin}/login.html">Candidate Login</a> पर जाकर अपनी पंजीकरण संख्या और जन्मतिथि से लॉगिन करें और आवेदन शुल्क का भुगतान पूर्ण करें।</p>`
-                })
-              });
-            }
+            await fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: {
+                "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                from: "UPPNL Portal <onboarding@resend.dev>",
+                to: [data.email],
+                subject: `पंजीकरण सफल - ${regNo} | उत्तर प्रदेश पशुपालन निगम लिमिटेड`,
+                html: `<h3>प्रिय ${data.full_name},</h3>
+                       <p>उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) में आपका ऑनलाइन पंजीकरण सफलतापूर्वक पूर्ण हो गया है।</p>
+                       <p><strong>पंजीकरण संख्या:</strong> ${regNo}<br>
+                       <strong>जन्मतिथि:</strong> ${data.dob}<br>
+                       <strong>आवेदित पद:</strong> ${data.scheme_name}<br>
+                       <strong>आवेदन शुल्क:</strong> ₹${currentFee}</p>
+                       <p>कृपया <a href="${url.origin}/login.html">Candidate Login</a> पर जाकर अपनी पंजीकरण संख्या और जन्मतिथि से लॉगिन करें और आवेदन शुल्क जमा करें।</p>`
+              })
+            });
           } catch (mailErr) {}
         }
 
@@ -193,7 +211,7 @@ export default {
       }
     }
 
-    // 4. Candidate Login API (Registration No + DOB)
+    // 4. Candidate Login API
     if (url.pathname === "/api/candidate-login" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
