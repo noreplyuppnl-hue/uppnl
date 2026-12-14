@@ -111,7 +111,7 @@
     </div>
   </header>
 
-  <!-- Navigation Menu (Dynamic Names & Content from Admin Panel) -->
+  <!-- Navigation Menu -->
   <nav class="navbar navbar-expand-lg bpnl-navbar p-0">
     <div class="container">
       <button class="navbar-toggler my-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
@@ -146,7 +146,7 @@
       <div class="col-lg-8">
         <div id="bpnlSlider" class="carousel slide hero-banner shadow-sm" data-bs-ride="carousel">
           <div class="carousel-inner">
-            <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80');">
+            <div class="carousel-item active" id="slide1Box" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80');">
               <div class="banner-caption">
                 <div style="max-width: 560px;">
                   <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold" id="slide1Badge">ग्रामीण विकास एवं पशुपालन</span>
@@ -156,7 +156,7 @@
                 </div>
               </div>
             </div>
-            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80');">
+            <div class="carousel-item" id="slide2Box" style="background-image: url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80');">
               <div class="banner-caption">
                 <div style="max-width: 560px;">
                   <span class="badge bg-success mb-2 px-3 py-1 fw-bold" id="slide2Badge">उन्नत पशु आहार एवं सेवा</span>
@@ -250,7 +250,7 @@
     </div>
   </footer>
 
-  <!-- Dynamic Page Viewer Modal (Opens when clicking Menu Items) -->
+  <!-- Dynamic Page Viewer Modal -->
   <div class="modal fade" id="dynamicPageModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content border-0 shadow-lg">
@@ -262,7 +262,6 @@
           <div id="dynPageContent" class="page-content-body"></div>
         </div>
         <div class="modal-footer bg-light">
-          <a href="/apply.html" class="btn btn-success btn-sm fw-bold">ऑनलाइन आवेदन करें</a>
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">बंद करें</button>
         </div>
       </div>
@@ -282,38 +281,20 @@
       slide1Badge: "ग्रामीण विकास एवं पशुपालन",
       slide1Title: "पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण",
       slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।",
+      slide1Img: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80",
       slide2Badge: "उन्नत पशु आहार एवं सेवा",
       slide2Title: "उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा",
       slide2Desc: "दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।",
+      slide2Img: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80",
       aboutHeading: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
       aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
       navPages: {
         home: { label: "मुख पृष्ठ" },
-        org: {
-          label: "संगठन",
-          title: "संगठन का परिचय एवं उद्देश्य",
-          body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने तथा पशुपालकों को आधुनिक तकनीकी सहायता प्रदान करने वाला अग्रणी संस्थान है।\n\n• निगम के मुख्य उद्देश्य:\n1. ग्राम पंचायत स्तर पर पशुपालन एवं डेयरी व्यवसाय का विस्तार।\n2. शिक्षित बेरोजगार युवाओं को व्यावहारिक प्रशिक्षण एवं स्वरोजगार से जोड़ना।\n3. उच्च गुणवत्ता युक्त संतुलित पशु आहार एवं खनिज मिश्रण की उपलब्धता सुनिश्चित करना।"
-        },
-        centers: {
-          label: "निगम के केंद्र",
-          title: "निगम के प्रमुख सेवा एवं प्रशिक्षण केंद्र",
-          body: "उत्तर प्रदेश के समस्त 75 जनपदों एवं विकास खंडों में निगम द्वारा निम्नलिखित केंद्र संचालित किए जा रहे हैं:\n\n1. पशुपालक सेवा केंद्र: ग्राम स्तर पर प्राथमिक पशु देखभाल, टीकाकरण जागरूकता एवं परामर्श।\n2. पशुपालन ज्ञान केंद्र: पशुपालकों को उन्नत नस्ल सुधार व सरकारी योजनाओं की जानकारी।\n3. दुग्धधारा बिक्री केंद्र: शुद्ध दुग्ध उत्पादों एवं संतुलित पशु आहार का वितरण केंद्र।"
-        },
-        training: {
-          label: "प्रशिक्षण कार्यक्रम",
-          title: "कौशल विकास एवं प्रशिक्षण कार्यक्रम 2026-27",
-          body: "निगम द्वारा युवाओं के कौशल विकास हेतु निम्नलिखित प्रमाणित प्रशिक्षण कार्यक्रम संचालित हैं:\n\n• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW) - अवधि: 3 माह (योग्यता: 10वीं/12वीं)\n• डेयरी उद्यमिता विकास प्रशिक्षण - अवधि: 2 माह (योग्यता: 12वीं)\n• बकरी एवं मुर्गी पालन प्रबंधन प्रशिक्षण - अवधि: 1 माह (योग्यता: 10वीं)\n• पैरावेट सह कृत्रिम गर्भाधान जागरूकता प्रशिक्षण"
-        },
-        schemes: {
-          label: "योजनाएं एवं गतिविधियां",
-          title: "निगम की प्रमुख योजनाएं एवं गतिविधियां",
-          body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• ग्राम स्तर पर संतुलित पशु आहार एवं मिनरल मिक्चर वितरण योजना\n• पशुपालक सर्वेक्षण एवं डिजिटल डेटा संग्रहण कार्यक्रम\n• ब्लॉक एवं जनपद स्तर पर डीलरशिप एवं बिक्री केंद्र आवंटन योजना"
-        },
-        contact: {
-          label: "संपर्क करें",
-          title: "संपर्क विवरण एवं हेल्पलाइन डेस्क",
-          body: "प्रधान कार्यालय: उत्तर प्रदेश पशुपालन निगम लिमिटेड, लखनऊ, उत्तर प्रदेश\n\n• हेल्पलाइन नंबर: +91 95200 63490 (प्रातः 10:00 से सायं 5:00 बजे तक)\n• आधिकारिक ईमेल: info@uppnl.in\n• ऑनलाइन आवेदन एवं प्रवेश पत्र संबंधी सहायता के लिए अपने पंजीकरण नंबर के साथ संपर्क करें।"
-        }
+        org: { label: "संगठन", title: "संगठन का परिचय एवं उद्देश्य", body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने तथा पशुपालकों को आधुनिक तकनीकी सहायता प्रदान करने वाला अग्रणी संस्थान है।" },
+        centers: { label: "निगम के केंद्र", title: "निगम के प्रमुख सेवा एवं प्रशिक्षण केंद्र", body: "1. पशुपालक सेवा केंद्र\n2. पशुपालन ज्ञान केंद्र\n3. दुग्धधारा बिक्री केंद्र" },
+        training: { label: "प्रशिक्षण कार्यक्रम", title: "कौशल विकास एवं प्रशिक्षण कार्यक्रम 2026-27", body: "• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)\n• डेयरी उद्यमिता विकास प्रशिक्षण\n• बकरी एवं मुर्गी पालन प्रबंधन प्रशिक्षण" },
+        schemes: { label: "योजनाएं एवं गतिविधियां", title: "निगम की प्रमुख योजनाएं एवं गतिविधियां", body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• संतुलित पशु आहार वितरण योजना" },
+        contact: { label: "संपर्क करें", title: "संपर्क विवरण एवं हेल्पलाइन डेस्क", body: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश\nहेल्पलाइन: +91 95200 63490\nईमेल: info@uppnl.in" }
       },
       activities: [
         { icon: "fa-graduation-cap", title: "पशुपालक प्रशिक्षण कार्यक्रम", desc: "पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन में व्यावहारिक कौशल प्रशिक्षण।" },
@@ -339,8 +320,7 @@
       if (!pageObj) return;
       document.getElementById('dynPageTitle').innerText = pageObj.title || pageObj.label;
       document.getElementById('dynPageContent').innerText = pageObj.body || '';
-      const modal = new bootstrap.Modal(document.getElementById('dynamicPageModal'));
-      modal.show();
+      new bootstrap.Modal(document.getElementById('dynamicPageModal')).show();
     }
 
     function applySiteContent(c) {
@@ -356,7 +336,6 @@
       document.getElementById('footerNote').innerText = c.footerNote;
       document.getElementById('tickerText').innerText = c.ticker;
 
-      // मेन्यू बार के नाम अपडेट करें
       const np = { ...DEFAULT_CONTENT.navPages, ...(c.navPages || {}) };
       document.getElementById('nav_home').innerText = np.home?.label || "मुख पृष्ठ";
       document.getElementById('nav_org').innerText = np.org?.label || "संगठन";
@@ -368,9 +347,12 @@
       document.getElementById('slide1Badge').innerText = c.slide1Badge;
       document.getElementById('slide1Title').innerText = c.slide1Title;
       document.getElementById('slide1Desc').innerText = c.slide1Desc;
+      if (c.slide1Img) document.getElementById('slide1Box').style.backgroundImage = `url('${c.slide1Img}')`;
+
       document.getElementById('slide2Badge').innerText = c.slide2Badge;
       document.getElementById('slide2Title').innerText = c.slide2Title;
       document.getElementById('slide2Desc').innerText = c.slide2Desc;
+      if (c.slide2Img) document.getElementById('slide2Box').style.backgroundImage = `url('${c.slide2Img}')`;
 
       document.getElementById('aboutHeading').innerText = c.aboutHeading;
       document.getElementById('aboutBody').innerText = c.aboutBody;
@@ -422,7 +404,6 @@
           board.innerHTML = `
             <div class="notice-row"><a href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
             <div class="notice-row"><a href="/login.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> पंजीकृत अभ्यर्थी शुल्क भुगतान एवं प्रवेश पत्र हेतु कैंडिडेट लॉगिन पर क्लिक करें।</a></div>
-            <div class="notice-row"><a href="#activitiesSection"><i class="fa-solid fa-caret-right text-danger me-1"></i> जनपद एवं विकास खंड स्तर पर पशु आहार बिक्री केंद्र डीलरशिप दिशा-निर्देश।</a></div>
           `;
         }
       } catch (e) {

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>एडमिन पैनल (CMS) - उत्तर प्रदेश पशुपालन निगम लिमिटेड</title>
+  <title>मास्टर एडमिन पैनल (CMS) - उत्तर प्रदेश पशुपालन निगम लिमिटेड</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
   <nav class="navbar navbar-dark px-3" style="background: #0b3d75;">
-    <span class="navbar-brand fw-bold"><i class="fa-solid fa-shield-halved me-2 text-warning"></i>UPPNL एडमिन कंट्रोल पैनल</span>
+    <span class="navbar-brand fw-bold"><i class="fa-solid fa-shield-halved me-2 text-warning"></i>UPPNL मास्टर एडमिन कंट्रोल पैनल</span>
     <a href="/" target="_blank" class="btn btn-warning btn-sm fw-bold">लाइव वेबसाइट देखें ↗</a>
   </nav>
 
@@ -37,7 +37,7 @@
         </li>
         <li class="nav-item">
           <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFeeSettings">
-            3. फॉर्म फीस सेटिंग
+            3. फॉर्म फीस व पद (Posts)
           </button>
         </li>
         <li class="nav-item">
@@ -47,7 +47,7 @@
           <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabMenuPages">5. मेन्यू नाम व पेजेस</button>
         </li>
         <li class="nav-item">
-          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGeneral">6. मुख्य कंटेंट व कार्ड</button>
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGeneral">6. संपूर्ण वेबसाइट कंटेंट</button>
         </li>
       </ul>
 
@@ -109,21 +109,30 @@
           </div>
         </div>
 
-        <!-- TAB 3: FORM FEE & PAYMENT GATEWAY SETTINGS -->
+        <!-- TAB 3: FORM FEE, UPI & APPLICATION POSTS/SCHEMES -->
         <div class="tab-pane fade" id="tabFeeSettings">
-          <div class="card shadow-sm p-4" style="max-width: 650px;">
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-indian-rupee-sign me-1"></i> ऑनलाइन आवेदन शुल्क (Form Fee) प्रबंधन</h5>
-            <div class="mb-3">
-              <label class="form-label fw-bold">आवेदन शुल्क राशि (₹ INR में)</label>
-              <input type="number" id="cfg_formFee" class="form-control" placeholder="जैसे: 250">
+          <div class="card shadow-sm p-4" style="max-width: 750px;">
+            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-indian-rupee-sign me-1"></i> आवेदन शुल्क (Fee), UPI और आवेदित पद प्रबंधन</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">आवेदन शुल्क राशि (₹ INR में)</label>
+                <input type="number" id="cfg_formFee" class="form-control" placeholder="जैसे: 250">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">संस्था की UPI ID (Payment Gateway हेतु)</label>
+                <input type="text" id="cfg_upiId" class="form-control" placeholder="जैसे: uppnl@sbi">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold text-success">आवेदित पद / प्रशिक्षण योजनाएं (हर नई लाइन में एक पद लिखें) *</label>
+                <textarea id="cfg_schemes" class="form-control" rows="6" placeholder="हर नई लाइन में एक पद का नाम लिखें"></textarea>
+                <small class="text-muted">यही सभी पद ऑनलाइन आवेदन फॉर्म (`apply.html`) के **"आवेदित पद / प्रशिक्षण योजना चुनें"** ड्रॉपडाउन में दिखेंगे।</small>
+              </div>
             </div>
-            <div class="mb-3">
-              <label class="form-label fw-bold">संस्था की UPI ID (Payment Gateway हेतु)</label>
-              <input type="text" id="cfg_upiId" class="form-control" placeholder="जैसे: uppnl@sbi या 9520063490@ybl">
+            <div class="mt-3">
+              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">
+                <i class="fa-solid fa-floppy-disk me-1"></i> फीस, UPI और पद लाइव सेव करें
+              </button>
             </div>
-            <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">
-              <i class="fa-solid fa-floppy-disk me-1"></i> फीस एवं UPI सेटिंग सेव करें
-            </button>
           </div>
         </div>
 
@@ -166,14 +175,16 @@
           </div>
         </div>
 
-        <!-- TAB 6: GENERAL SITE CONTENT -->
+        <!-- TAB 6: COMPLETE WEBSITE CONTENT EDITOR -->
         <div class="tab-pane fade" id="tabGeneral">
           <div class="card shadow-sm p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold text-primary mb-0">वेबसाइट का मुख्य कंटेंट, बैनर, पद और संपर्क</h5>
+              <h5 class="fw-bold text-primary mb-0">संपूर्ण वेबसाइट कंटेंट, बैनर, गतिविधियां, आंकड़े व संपर्क</h5>
               <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">सभी बदलाव सेव करें</button>
             </div>
+
             <div class="row g-3">
+              <!-- Organization Header -->
               <div class="col-md-6">
                 <label class="form-label fw-semibold">संस्था का नाम (हिंदी)</label>
                 <input type="text" id="cfg_orgTitleHi" class="form-control">
@@ -183,21 +194,72 @@
                 <input type="text" id="cfg_orgTitleEn" class="form-control">
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold">उपशीर्षक</label>
+                <label class="form-label fw-semibold">उपशीर्षक (टैगलाइन)</label>
                 <input type="text" id="cfg_orgSubtitle" class="form-control">
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold">ब्रेकिंग न्यूज़ टिकर</label>
+                <label class="form-label fw-semibold">ब्रेकिंग न्यूज़ टिकर (चलती हुई पट्टी)</label>
                 <textarea id="cfg_ticker" class="form-control" rows="2"></textarea>
               </div>
+
+              <!-- Slider Banners -->
+              <hr class="my-2">
+              <h6 class="fw-bold text-primary">स्लाइडर बैनर 1</h6>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">बैज टेक्स्ट</label>
+                <input type="text" id="cfg_slide1Badge" class="form-control">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold">मुख्य शीर्षक</label>
+                <input type="text" id="cfg_slide1Title" class="form-control">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold">विवरण</label>
+                <input type="text" id="cfg_slide1Desc" class="form-control">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">बैनर इमेज URL (वैकल्पिक)</label>
+                <input type="text" id="cfg_slide1Img" class="form-control">
+              </div>
+
+              <h6 class="fw-bold text-primary mt-3">स्लाइडर बैनर 2</h6>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">बैज टेक्स्ट</label>
+                <input type="text" id="cfg_slide2Badge" class="form-control">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold">मुख्य शीर्षक</label>
+                <input type="text" id="cfg_slide2Title" class="form-control">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold">विवरण</label>
+                <input type="text" id="cfg_slide2Desc" class="form-control">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">बैनर इमेज URL (वैकल्पिक)</label>
+                <input type="text" id="cfg_slide2Img" class="form-control">
+              </div>
+
+              <!-- About Section -->
+              <hr class="my-2">
               <div class="col-12">
-                <label class="form-label fw-semibold">निगम का परिचय</label>
+                <label class="form-label fw-semibold">निगम का परिचय (About Section)</label>
                 <textarea id="cfg_aboutBody" class="form-control" rows="3"></textarea>
               </div>
-              <div class="col-12">
-                <label class="form-label fw-semibold">आवेदन फॉर्म के पद / योजनाएं (हर लाइन में एक पद)</label>
-                <textarea id="cfg_schemes" class="form-control" rows="4"></textarea>
-              </div>
+
+              <!-- 6 Activities Cards -->
+              <hr class="my-2">
+              <h6 class="fw-bold text-primary">निगम की मुख्य गतिविधियां एवं सेवाएं (6 कार्ड)</h6>
+              <div class="row g-3" id="activitiesEditor"></div>
+
+              <!-- 4 Stats Strip -->
+              <hr class="my-2">
+              <h6 class="fw-bold text-primary">नीचे वाली आंकड़े पट्टी (4 Stats Boxes)</h6>
+              <div class="row g-3" id="statsEditor"></div>
+
+              <!-- Contact & Footer -->
+              <hr class="my-2">
+              <h6 class="fw-bold text-primary">संपर्क विवरण एवं फ़ुटर निर्देश</h6>
               <div class="col-md-4">
                 <label class="form-label fw-semibold">हेल्पलाइन नंबर</label>
                 <input type="text" id="cfg_phone" class="form-control">
@@ -210,10 +272,16 @@
                 <label class="form-label fw-semibold">कार्यालय पता</label>
                 <input type="text" id="cfg_address" class="form-control">
               </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">फ़ुटर निर्देश (अभ्यर्थियों हेतु)</label>
+                <input type="text" id="cfg_footerNote" class="form-control">
+              </div>
             </div>
-            <div class="row g-3 mt-3" id="activitiesEditor"></div>
+
             <div class="mt-4 text-end">
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">वेबसाइट पर लाइव अपडेट करें</button>
+              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5 py-2">
+                <i class="fa-solid fa-check-circle me-1"></i> संपूर्ण वेबसाइट लाइव अपडेट करें
+              </button>
             </div>
           </div>
         </div>
@@ -244,7 +312,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पूरा पता (Exam Center Code & Address) *</label>
-            <textarea id="modalExamCenter" class="form-control" rows="2" placeholder="जैसे: [Center Code: 1042] राजकीय इंटर कॉलेज, निशातगंज, लखनऊ (उ.प्र.)"> [Center Code: 1042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ (उत्तर प्रदेश)</textarea>
+            <textarea id="modalExamCenter" class="form-control" rows="2">[Center Code: 1042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ (उत्तर प्रदेश)</textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -298,7 +366,16 @@
       phone: "+91 95200 63490",
       email: "info@uppnl.in",
       address: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश",
+      footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं पंजीकृत ईमेल आईडी (Inbox / Spam फ़ोल्डर) को नियमित रूप से जांचते रहें।",
       ticker: "उत्तर प्रदेश पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत पशुपालक सेवा केंद्र संचालन, पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण एवं सर्वेक्षण पदों हेतु ऑनलाइन आवेदन प्रारंभ हैं।",
+      slide1Badge: "ग्रामीण विकास एवं पशुपालन",
+      slide1Title: "पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण",
+      slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।",
+      slide1Img: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80",
+      slide2Badge: "उन्नत पशु आहार एवं सेवा",
+      slide2Title: "उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा",
+      slide2Desc: "दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।",
+      slide2Img: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80",
       aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
       navPages: DEFAULT_NAV_PAGES,
       activities: [
@@ -308,6 +385,12 @@
         { icon: "fa-wheat-awn", title: "निगम के उत्पाद एवं पशु आहार", desc: "दुग्ध उत्पादन वृद्धि हेतु पोषक तत्वों से भरपूर संतुलित पशु आहार एवं मिनरल सप्लीमेंट।" },
         { icon: "fa-book-open-reader", title: "पशुपालन ज्ञान केंद्र", desc: "आधुनिक पशुपालन तकनीकों, पशु रोग बचाव और सरकारी योजनाओं की विस्तृत जानकारी।" },
         { icon: "fa-handshake", title: "डीलरशिप एवं बिक्री केंद्र", desc: "प्रत्येक जनपद एवं ब्लॉक स्तर पर दुग्धधारा बिक्री केंद्र एवं पशु आहार वितरण डीलरशिप।" }
+      ],
+      stats: [
+        { num: "75", label: "जनपद कार्यक्षेत्र" },
+        { num: "825+", label: "विकास खंड नेटवर्क" },
+        { num: "15,000+", label: "प्रशिक्षित कार्यकर्ता" },
+        { num: "50,000+", label: "लाभान्वित पशुपालक" }
       ],
       schemes: [
         "पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)",
@@ -353,7 +436,12 @@
     }
 
     function populateEditors() {
-      const fields = ['formFee','upiId','orgTitleHi','orgTitleEn','orgSubtitle','ticker','aboutBody','phone','email','address'];
+      const fields = [
+        'formFee','upiId','orgTitleHi','orgTitleEn','orgSubtitle','ticker',
+        'slide1Badge','slide1Title','slide1Desc','slide1Img',
+        'slide2Badge','slide2Title','slide2Desc','slide2Img',
+        'aboutBody','phone','email','address','footerNote'
+      ];
       fields.forEach(f => {
         const el = document.getElementById('cfg_' + f);
         if (el) el.value = currentContent[f] || '';
@@ -398,10 +486,26 @@
           </div>
         </div>
       `).join('');
+
+      document.getElementById('statsEditor').innerHTML = (currentContent.stats || []).map((st, idx) => `
+        <div class="col-md-3 col-6">
+          <div class="border rounded p-2 bg-light">
+            <label class="small fw-bold">संख्या #${idx + 1}</label>
+            <input type="text" id="stat_num_${idx}" class="form-control mb-1" value="${st.num}">
+            <label class="small">शीर्षक</label>
+            <input type="text" id="stat_lbl_${idx}" class="form-control" value="${st.label}">
+          </div>
+        </div>
+      `).join('');
     }
 
     async function saveAllContent() {
-      const fields = ['formFee','upiId','orgTitleHi','orgTitleEn','orgSubtitle','ticker','aboutBody','phone','email','address'];
+      const fields = [
+        'formFee','upiId','orgTitleHi','orgTitleEn','orgSubtitle','ticker',
+        'slide1Badge','slide1Title','slide1Desc','slide1Img',
+        'slide2Badge','slide2Title','slide2Desc','slide2Img',
+        'aboutBody','phone','email','address','footerNote'
+      ];
       fields.forEach(f => {
         const el = document.getElementById('cfg_' + f);
         if (el) currentContent[f] = el.value;
@@ -427,6 +531,11 @@
         desc: document.getElementById(`act_desc_${idx}`).value
       }));
 
+      currentContent.stats = (currentContent.stats || []).map((st, idx) => ({
+        num: document.getElementById(`stat_num_${idx}`).value,
+        label: document.getElementById(`stat_lbl_${idx}`).value
+      }));
+
       const res = await fetch('/api/site-content', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -434,7 +543,7 @@
       });
       const data = await res.json();
       if (data.success) {
-        alert('सभी बदलाव सफलतापूर्वक सेव हो गए हैं!');
+        alert('सभी बदलाव (पद/योजनाएं, बैनर, मेन्यू, आंकड़े व कंटेंट) सफलतापूर्वक लाइव सेव हो गए हैं!');
       } else {
         alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
       }
@@ -450,7 +559,6 @@
       if (data.success) renderApplications(data.applications);
     }
 
-    // Delete Candidate Data
     async function deleteCandidate(appId, regNo, fullName) {
       if (!confirm(`क्या आप वाकई अभ्यर्थी "${fullName}" (${regNo}) का पूरा डेटा स्थायी रूप से डिलीट करना चाहते हैं?`)) {
         return;
@@ -469,7 +577,6 @@
       }
     }
 
-    // Open Admit Card Modal
     function openAdmitModal(id, regNo, fullName, existingDate, existingTime, existingCenter) {
       document.getElementById('modalAppId').value = id;
       document.getElementById('modalCandReg').innerText = regNo;
@@ -502,7 +609,7 @@
       const data = await res.json();
       if (data.success) {
         bootstrap.Modal.getInstance(document.getElementById('admitIssueModal')).hide();
-        alert("प्रवेश पत्र (Admit Card) जारी कर दिया गया है! अब अभ्यर्थी लॉगिन करके इसे डाउनलोड कर सकते हैं।");
+        alert("प्रवेश पत्र (Admit Card) जारी कर दिया गया है!");
         loadApplications();
       } else {
         alert(data.error || "त्रुटि हुई");
@@ -528,7 +635,6 @@
       const paidApps = apps.filter(a => a.payment_status === 'PAID');
       document.getElementById('paidCount').innerText = paidApps.length;
 
-      // 1. Paid Candidates Table
       const paidBody = document.getElementById('paidTableBody');
       if (!paidApps.length) {
         paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">अभी तक किसी अभ्यर्थी ने शुल्क भुगतान नहीं किया है।</td></tr>';
@@ -556,7 +662,6 @@
         `).join('');
       }
 
-      // 2. All Applications Table
       const tbody = document.getElementById('appsTableBody');
       if (!apps.length) {
         tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">अभी तक कोई आवेदन नहीं आया है।</td></tr>';
