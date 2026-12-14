@@ -33,9 +33,9 @@
     .bpnl-navbar { background: linear-gradient(180deg, #0e4b8f 0%, #093261 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
     .bpnl-navbar .nav-link {
       color: #ffffff !important; font-weight: 600; font-size: 14px;
-      padding: 11px 14px !important; border-right: 1px solid rgba(255,255,255,0.12);
+      padding: 11px 16px !important; border-right: 1px solid rgba(255,255,255,0.12); cursor: pointer;
     }
-    .bpnl-navbar .nav-link:hover, .bpnl-navbar .dropdown-item:hover { background-color: var(--bpnl-green); color: #fff !important; }
+    .bpnl-navbar .nav-link:hover { background-color: var(--bpnl-green); color: #fff !important; }
     .news-ticker { background: #ffffff; border-bottom: 2px solid var(--bpnl-orange); padding: 7px 0; }
     .ticker-tag { background: #c62828; color: #fff; font-weight: 700; font-size: 12.5px; padding: 4px 12px; border-radius: 2px; white-space: nowrap; }
     .hero-banner .carousel-item { height: 370px; background-size: cover; background-position: center; position: relative; }
@@ -66,6 +66,7 @@
     .connect-footer { background: #0b2442; color: #cfd8dc; padding: 40px 0 0; border-top: 4px solid var(--bpnl-orange); }
     .connect-footer h5 { color: #ffffff; font-weight: 700; border-left: 3px solid var(--bpnl-orange); padding-left: 10px; margin-bottom: 16px; }
     .copyright-bar { background: #061629; padding: 12px 0; margin-top: 30px; font-size: 13px; }
+    .page-content-body { white-space: pre-line; line-height: 1.8; font-size: 15.5px; color: #1e293b; }
   </style>
 </head>
 <body>
@@ -110,7 +111,7 @@
     </div>
   </header>
 
-  <!-- Navigation Menu -->
+  <!-- Navigation Menu (Dynamic Names & Content from Admin Panel) -->
   <nav class="navbar navbar-expand-lg bpnl-navbar p-0">
     <div class="container">
       <button class="navbar-toggler my-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
@@ -118,33 +119,12 @@
       </button>
       <div class="collapse navbar-collapse" id="mainMenu">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="/">मुख पृष्ठ</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">संगठन</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#aboutSection">निगम का परिचय</a></li>
-              <li><a class="dropdown-item" href="#activitiesSection">निगम के कार्य एवं उद्देश्य</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">निगम के केंद्र</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#activitiesSection">पशुपालक सेवा केंद्र</a></li>
-              <li><a class="dropdown-item" href="#activitiesSection">पशुपालन ज्ञान केंद्र</a></li>
-              <li><a class="dropdown-item" href="#activitiesSection">दुग्धधारा बिक्री केंद्र</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">प्रशिक्षण कार्यक्रम</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="/apply.html">पशु स्वास्थ्य कार्यकर्ता (AHW)</a></li>
-              <li><a class="dropdown-item" href="/apply.html">डेयरी फार्मिंग प्रशिक्षण</a></li>
-              <li><a class="dropdown-item" href="/apply.html">बकरी एवं मुर्गी पालन प्रशिक्षण</a></li>
-              <li><a class="dropdown-item" href="/apply.html">पैरावेट सह कृत्रिम गर्भाधान</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="#activitiesSection">योजनाएं एवं गतिविधियां</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क करें</a></li>
+          <li class="nav-item"><a class="nav-link" href="/" id="nav_home">मुख पृष्ठ</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('org')" id="nav_org">संगठन</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('centers')" id="nav_centers">निगम के केंद्र</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('training')" id="nav_training">प्रशिक्षण कार्यक्रम</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('schemes')" id="nav_schemes">योजनाएं एवं गतिविधियां</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('contact')" id="nav_contact">संपर्क करें</a></li>
         </ul>
       </div>
     </div>
@@ -270,6 +250,25 @@
     </div>
   </footer>
 
+  <!-- Dynamic Page Viewer Modal (Opens when clicking Menu Items) -->
+  <div class="modal fade" id="dynamicPageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header text-white" style="background: var(--bpnl-blue);">
+          <h5 class="modal-title fw-bold" id="dynPageTitle">पेज शीर्षक</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="dynPageContent" class="page-content-body"></div>
+        </div>
+        <div class="modal-footer bg-light">
+          <a href="/apply.html" class="btn btn-success btn-sm fw-bold">ऑनलाइन आवेदन करें</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">बंद करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const DEFAULT_CONTENT = {
@@ -288,6 +287,34 @@
       slide2Desc: "दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।",
       aboutHeading: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
       aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
+      navPages: {
+        home: { label: "मुख पृष्ठ" },
+        org: {
+          label: "संगठन",
+          title: "संगठन का परिचय एवं उद्देश्य",
+          body: "उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने तथा पशुपालकों को आधुनिक तकनीकी सहायता प्रदान करने वाला अग्रणी संस्थान है।\n\n• निगम के मुख्य उद्देश्य:\n1. ग्राम पंचायत स्तर पर पशुपालन एवं डेयरी व्यवसाय का विस्तार।\n2. शिक्षित बेरोजगार युवाओं को व्यावहारिक प्रशिक्षण एवं स्वरोजगार से जोड़ना।\n3. उच्च गुणवत्ता युक्त संतुलित पशु आहार एवं खनिज मिश्रण की उपलब्धता सुनिश्चित करना।"
+        },
+        centers: {
+          label: "निगम के केंद्र",
+          title: "निगम के प्रमुख सेवा एवं प्रशिक्षण केंद्र",
+          body: "उत्तर प्रदेश के समस्त 75 जनपदों एवं विकास खंडों में निगम द्वारा निम्नलिखित केंद्र संचालित किए जा रहे हैं:\n\n1. पशुपालक सेवा केंद्र: ग्राम स्तर पर प्राथमिक पशु देखभाल, टीकाकरण जागरूकता एवं परामर्श।\n2. पशुपालन ज्ञान केंद्र: पशुपालकों को उन्नत नस्ल सुधार व सरकारी योजनाओं की जानकारी।\n3. दुग्धधारा बिक्री केंद्र: शुद्ध दुग्ध उत्पादों एवं संतुलित पशु आहार का वितरण केंद्र।"
+        },
+        training: {
+          label: "प्रशिक्षण कार्यक्रम",
+          title: "कौशल विकास एवं प्रशिक्षण कार्यक्रम 2026-27",
+          body: "निगम द्वारा युवाओं के कौशल विकास हेतु निम्नलिखित प्रमाणित प्रशिक्षण कार्यक्रम संचालित हैं:\n\n• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW) - अवधि: 3 माह (योग्यता: 10वीं/12वीं)\n• डेयरी उद्यमिता विकास प्रशिक्षण - अवधि: 2 माह (योग्यता: 12वीं)\n• बकरी एवं मुर्गी पालन प्रबंधन प्रशिक्षण - अवधि: 1 माह (योग्यता: 10वीं)\n• पैरावेट सह कृत्रिम गर्भाधान जागरूकता प्रशिक्षण"
+        },
+        schemes: {
+          label: "योजनाएं एवं गतिविधियां",
+          title: "निगम की प्रमुख योजनाएं एवं गतिविधियां",
+          body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• ग्राम स्तर पर संतुलित पशु आहार एवं मिनरल मिक्चर वितरण योजना\n• पशुपालक सर्वेक्षण एवं डिजिटल डेटा संग्रहण कार्यक्रम\n• ब्लॉक एवं जनपद स्तर पर डीलरशिप एवं बिक्री केंद्र आवंटन योजना"
+        },
+        contact: {
+          label: "संपर्क करें",
+          title: "संपर्क विवरण एवं हेल्पलाइन डेस्क",
+          body: "प्रधान कार्यालय: उत्तर प्रदेश पशुपालन निगम लिमिटेड, लखनऊ, उत्तर प्रदेश\n\n• हेल्पलाइन नंबर: +91 95200 63490 (प्रातः 10:00 से सायं 5:00 बजे तक)\n• आधिकारिक ईमेल: info@uppnl.in\n• ऑनलाइन आवेदन एवं प्रवेश पत्र संबंधी सहायता के लिए अपने पंजीकरण नंबर के साथ संपर्क करें।"
+        }
+      },
       activities: [
         { icon: "fa-graduation-cap", title: "पशुपालक प्रशिक्षण कार्यक्रम", desc: "पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन में व्यावहारिक कौशल प्रशिक्षण।" },
         { icon: "fa-briefcase", title: "निगम में रोजगार के अवसर", desc: "ग्राम पंचायत, न्याय पंचायत एवं विकास खंड स्तर पर सर्वेक्षण एवं केंद्र संचालन हेतु नियुक्तियां।" },
@@ -305,7 +332,19 @@
       footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं पंजीकृत ईमेल आईडी (Inbox / Spam फ़ोल्डर) को नियमित रूप से जांचते रहें।"
     };
 
+    let activeSiteData = DEFAULT_CONTENT;
+
+    function openDynamicPage(key) {
+      const pageObj = (activeSiteData.navPages && activeSiteData.navPages[key]) || DEFAULT_CONTENT.navPages[key];
+      if (!pageObj) return;
+      document.getElementById('dynPageTitle').innerText = pageObj.title || pageObj.label;
+      document.getElementById('dynPageContent').innerText = pageObj.body || '';
+      const modal = new bootstrap.Modal(document.getElementById('dynamicPageModal'));
+      modal.show();
+    }
+
     function applySiteContent(c) {
+      activeSiteData = c;
       document.getElementById('orgTitleHi').innerText = c.orgTitleHi;
       document.getElementById('orgTitleEn').innerText = c.orgTitleEn;
       document.getElementById('orgSubtitle').innerText = c.orgSubtitle;
@@ -316,6 +355,15 @@
       document.getElementById('footerAddress').innerText = c.address;
       document.getElementById('footerNote').innerText = c.footerNote;
       document.getElementById('tickerText').innerText = c.ticker;
+
+      // मेन्यू बार के नाम अपडेट करें
+      const np = { ...DEFAULT_CONTENT.navPages, ...(c.navPages || {}) };
+      document.getElementById('nav_home').innerText = np.home?.label || "मुख पृष्ठ";
+      document.getElementById('nav_org').innerText = np.org?.label || "संगठन";
+      document.getElementById('nav_centers').innerText = np.centers?.label || "निगम के केंद्र";
+      document.getElementById('nav_training').innerText = np.training?.label || "प्रशिक्षण कार्यक्रम";
+      document.getElementById('nav_schemes').innerText = np.schemes?.label || "योजनाएं एवं गतिविधियां";
+      document.getElementById('nav_contact').innerText = np.contact?.label || "संपर्क करें";
 
       document.getElementById('slide1Badge').innerText = c.slide1Badge;
       document.getElementById('slide1Title').innerText = c.slide1Title;
