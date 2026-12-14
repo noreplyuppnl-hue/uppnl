@@ -2,12 +2,43 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Notices API
+    // 1. पूरी वेबसाइट का डायनामिक कंटेंट (CMS API)
+    if (url.pathname === "/api/site-content") {
+      if (request.method === "GET") {
+        try {
+          const row = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
+          return Response.json({
+            success: true,
+            content: row ? JSON.parse(row.content_json) : null
+          });
+        } catch (err) {
+          return Response.json({ success: false, error: err.message }, { status: 500 });
+        }
+      }
+
+      if (request.method === "POST") {
+        try {
+          const data = await request.json();
+          if (data.password !== "admin123") {
+            return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          }
+          const jsonStr = JSON.stringify(data.content);
+          await env.DB.prepare(
+            "INSERT INTO site_data (id, content_json) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET content_json = excluded.content_json"
+          ).bind(jsonStr).run();
+          return Response.json({ success: true });
+        } catch (err) {
+          return Response.json({ success: false, error: err.message }, { status: 500 });
+        }
+      }
+    }
+
+    // 2. Notices API
     if (url.pathname === "/api/notices") {
       if (request.method === "GET") {
         try {
           const { results } = await env.DB.prepare(
-            "SELECT * FROM notices ORDER BY id DESC LIMIT 20"
+            "SELECT * FROM notices ORDER BY id DESC LIMIT 30"
           ).all();
           return Response.json({ success: true, notices: results });
         } catch (err) {
@@ -35,7 +66,7 @@ export default {
       }
     }
 
-    // 2. Apply API
+    // 3. Apply API
     if (url.pathname === "/api/apply" && request.method === "POST") {
       try {
         const data = await request.json();
@@ -73,7 +104,7 @@ export default {
       }
     }
 
-    // 3. बाकी सभी पेज (index.html, admin.html) दिखाएं
+    // 4. बाकी सभी पेज दिखाएं
     return env.ASSETS.fetch(request);
   }
 };

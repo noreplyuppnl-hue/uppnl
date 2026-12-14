@@ -19,211 +19,53 @@
       background-color: var(--bg-soft);
       color: #212529;
     }
-    /* Top Info Bar */
-    .top-bar {
-      background: var(--bpnl-dark);
-      color: #fff;
-      font-size: 13px;
-      padding: 6px 0;
-    }
-    .top-bar a {
-      color: #ffd54f;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    /* Main Logo Header */
-    .brand-header {
-      background: #ffffff;
-      padding: 12px 0;
-      border-bottom: 2px solid #dee2e6;
-    }
+    .top-bar { background: var(--bpnl-dark); color: #fff; font-size: 13px; padding: 6px 0; }
+    .top-bar a { color: #ffd54f; text-decoration: none; cursor: pointer; }
+    .brand-header { background: #ffffff; padding: 12px 0; border-bottom: 2px solid #dee2e6; }
     .emblem-box {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
+      width: 72px; height: 72px; border-radius: 50%;
       background: radial-gradient(circle, #ff9800 0%, #e65100 100%);
-      border: 3px solid var(--bpnl-blue);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      flex-shrink: 0;
+      border: 3px solid var(--bpnl-blue); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0;
     }
-    .title-hi {
-      color: var(--bpnl-blue);
-      font-weight: 800;
-      font-size: 1.8rem;
-      margin: 0;
-      line-height: 1.2;
-    }
-    .title-en {
-      color: var(--bpnl-green);
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.6px;
-      margin: 2px 0 0;
-    }
-    /* Main Blue Navbar */
-    .bpnl-navbar {
-      background: linear-gradient(180deg, #0e4b8f 0%, #093261 100%);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
+    .title-hi { color: var(--bpnl-blue); font-weight: 800; font-size: 1.8rem; margin: 0; line-height: 1.2; }
+    .title-en { color: var(--bpnl-green); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.6px; margin: 2px 0 0; }
+    .bpnl-navbar { background: linear-gradient(180deg, #0e4b8f 0%, #093261 100%); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
     .bpnl-navbar .nav-link {
-      color: #ffffff !important;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 11px 14px !important;
-      border-right: 1px solid rgba(255,255,255,0.12);
-      cursor: pointer;
+      color: #ffffff !important; font-weight: 600; font-size: 14px;
+      padding: 11px 14px !important; border-right: 1px solid rgba(255,255,255,0.12); cursor: pointer;
     }
-    .bpnl-navbar .nav-link:hover, .bpnl-navbar .dropdown-item:hover {
-      background-color: var(--bpnl-green);
-      color: #fff !important;
-    }
-    /* Breaking Ticker */
-    .news-ticker {
-      background: #ffffff;
-      border-bottom: 2px solid var(--bpnl-orange);
-      padding: 7px 0;
-    }
-    .ticker-tag {
-      background: #c62828;
-      color: #fff;
-      font-weight: 700;
-      font-size: 12.5px;
-      padding: 4px 12px;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-    /* Hero Slider */
-    .hero-banner .carousel-item {
-      height: 370px;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
+    .bpnl-navbar .nav-link:hover, .bpnl-navbar .dropdown-item:hover { background-color: var(--bpnl-green); color: #fff !important; }
+    .news-ticker { background: #ffffff; border-bottom: 2px solid var(--bpnl-orange); padding: 7px 0; }
+    .ticker-tag { background: #c62828; color: #fff; font-weight: 700; font-size: 12.5px; padding: 4px 12px; border-radius: 2px; white-space: nowrap; }
+    .hero-banner .carousel-item { height: 370px; background-size: cover; background-position: center; position: relative; }
     .banner-caption {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(90deg, rgba(7, 39, 77, 0.88) 0%, rgba(7, 39, 77, 0.35) 100%);
-      display: flex;
-      align-items: center;
-      padding: 32px;
-      color: #fff;
+      display: flex; align-items: center; padding: 32px; color: #fff;
     }
-    /* Notice Board */
-    .notice-panel {
-      background: #fff;
-      border: 1px solid #cfd8dc;
-      border-top: 4px solid var(--bpnl-orange);
-      height: 370px;
-      display: flex;
-      flex-direction: column;
-    }
-    .notice-panel-head {
-      background: var(--bpnl-blue);
-      color: #fff;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 15.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .notice-panel-body {
-      padding: 12px 14px;
-      overflow-y: auto;
-      flex-grow: 1;
-    }
-    .notice-row {
-      padding: 9px 0;
-      border-bottom: 1px solid #eceff1;
-      font-size: 13.8px;
-      line-height: 1.5;
-    }
-    .notice-row a {
-      color: #1e293b;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .notice-row a:hover {
-      color: var(--bpnl-orange);
-    }
-    .new-pill {
-      background: #d32f2f;
-      color: #fff;
-      font-size: 10px;
-      padding: 2px 5px;
-      border-radius: 2px;
-      margin-left: 4px;
-    }
-    /* Section Headings */
-    .bpnl-heading {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .bpnl-heading h3 {
-      color: var(--bpnl-blue);
-      font-weight: 800;
-      display: inline-block;
-      border-bottom: 3px solid var(--bpnl-orange);
-      padding-bottom: 6px;
-    }
-    /* Activity Cards Grid */
+    .notice-panel { background: #fff; border: 1px solid #cfd8dc; border-top: 4px solid var(--bpnl-orange); height: 370px; display: flex; flex-direction: column; }
+    .notice-panel-head { background: var(--bpnl-blue); color: #fff; padding: 10px 14px; font-weight: 700; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; }
+    .notice-panel-body { padding: 12px 14px; overflow-y: auto; flex-grow: 1; }
+    .notice-row { padding: 9px 0; border-bottom: 1px solid #eceff1; font-size: 13.8px; line-height: 1.5; }
+    .notice-row a { color: #1e293b; text-decoration: none; font-weight: 600; }
+    .notice-row a:hover { color: var(--bpnl-orange); }
+    .new-pill { background: #d32f2f; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 2px; margin-left: 4px; }
+    .bpnl-heading { text-align: center; margin-bottom: 24px; }
+    .bpnl-heading h3 { color: var(--bpnl-blue); font-weight: 800; display: inline-block; border-bottom: 3px solid var(--bpnl-orange); padding-bottom: 6px; }
     .activity-card {
-      background: #fff;
-      border: 1px solid #dee2e6;
-      border-bottom: 4px solid var(--bpnl-blue);
-      border-radius: 4px;
-      padding: 22px 16px;
-      text-align: center;
-      height: 100%;
-      transition: all 0.25s ease;
+      background: #fff; border: 1px solid #dee2e6; border-bottom: 4px solid var(--bpnl-blue);
+      border-radius: 4px; padding: 22px 16px; text-align: center; height: 100%; transition: all 0.25s ease;
     }
-    .activity-card:hover {
-      transform: translateY(-5px);
-      border-bottom-color: var(--bpnl-orange);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.09);
-    }
+    .activity-card:hover { transform: translateY(-5px); border-bottom-color: var(--bpnl-orange); box-shadow: 0 8px 18px rgba(0,0,0,0.09); }
     .activity-icon {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #e8f0fe;
-      color: var(--bpnl-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
+      width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
+      background: #e8f0fe; color: var(--bpnl-blue); display: flex; align-items: center; justify-content: center; font-size: 26px;
     }
-    /* Stats Strip */
-    .stats-bar {
-      background: linear-gradient(90deg, var(--bpnl-blue), var(--bpnl-green));
-      color: #fff;
-      padding: 28px 0;
-    }
-    /* Connect With Us Footer */
-    .connect-footer {
-      background: #0b2442;
-      color: #cfd8dc;
-      padding: 40px 0 0;
-      border-top: 4px solid var(--bpnl-orange);
-    }
-    .connect-footer h5 {
-      color: #ffffff;
-      font-weight: 700;
-      border-left: 3px solid var(--bpnl-orange);
-      padding-left: 10px;
-      margin-bottom: 16px;
-    }
-    .copyright-bar {
-      background: #061629;
-      padding: 12px 0;
-      margin-top: 30px;
-      font-size: 13px;
-    }
+    .stats-bar { background: linear-gradient(90deg, var(--bpnl-blue), var(--bpnl-green)); color: #fff; padding: 28px 0; }
+    .connect-footer { background: #0b2442; color: #cfd8dc; padding: 40px 0 0; border-top: 4px solid var(--bpnl-orange); }
+    .connect-footer h5 { color: #ffffff; font-weight: 700; border-left: 3px solid var(--bpnl-orange); padding-left: 10px; margin-bottom: 16px; }
+    .copyright-bar { background: #061629; padding: 12px 0; margin-top: 30px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -232,8 +74,8 @@
   <div class="top-bar">
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
-        <i class="fa-solid fa-phone-volume me-1"></i> हेल्पलाइन: +91 95200 63490 &nbsp;|&nbsp;
-        <i class="fa-solid fa-envelope me-1"></i> info@uppnl.in
+        <i class="fa-solid fa-phone-volume me-1"></i> हेल्पलाइन: <span id="topPhone">+91 95200 63490</span> &nbsp;|&nbsp;
+        <i class="fa-solid fa-envelope me-1"></i> <span id="topEmail">info@uppnl.in</span>
       </div>
       <div>
         <a data-bs-toggle="modal" data-bs-target="#applyModal" class="me-3"><i class="fa-solid fa-file-pen me-1"></i>ऑनलाइन आवेदन</a>
@@ -246,13 +88,11 @@
   <header class="brand-header">
     <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
       <div class="d-flex align-items-center gap-3">
-        <div class="emblem-box shadow-sm">
-          <i class="fa-solid fa-cow"></i>
-        </div>
+        <div class="emblem-box shadow-sm"><i class="fa-solid fa-cow"></i></div>
         <div>
-          <h1 class="title-hi">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h1>
-          <p class="title-en">UTTAR PRADESH PASHUPALAN NIGAM LIMITED</p>
-          <small class="text-muted fw-semibold">ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान</small>
+          <h1 class="title-hi" id="orgTitleHi">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h1>
+          <p class="title-en" id="orgTitleEn">UTTAR PRADESH PASHUPALAN NIGAM LIMITED</p>
+          <small class="text-muted fw-semibold" id="orgSubtitle">ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान</small>
         </div>
       </div>
       <div class="d-flex gap-2">
@@ -279,8 +119,7 @@
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">संगठन</a>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="#aboutSection">निगम का परिचय</a></li>
-              <li><a class="dropdown-item" href="#aboutSection">निगम के कार्य एवं उद्देश्य</a></li>
-              <li><a class="dropdown-item" href="#activitiesSection">प्रबंधन तंत्र व विभाग</a></li>
+              <li><a class="dropdown-item" href="#activitiesSection">निगम के कार्य एवं उद्देश्य</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
@@ -291,22 +130,7 @@
               <li><a class="dropdown-item" href="#activitiesSection">दुग्धधारा बिक्री केंद्र</a></li>
             </ul>
           </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">प्रशिक्षण कार्यक्रम</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">पशु स्वास्थ्य कार्यकर्ता (AHW)</a></li>
-              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">डेयरी फार्मिंग प्रशिक्षण</a></li>
-              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">बकरी एवं मुर्गी पालन प्रशिक्षण</a></li>
-              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applyModal">पैरावेट सह कृत्रिम गर्भाधान</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">योजनाएं</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#activitiesSection">राष्ट्रीय पशुधन संवर्धन योजना</a></li>
-              <li><a class="dropdown-item" href="#activitiesSection">संतुलित पशु आहार वितरण</a></li>
-            </ul>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="#activitiesSection">प्रशिक्षण एवं गतिविधियां</a></li>
           <li class="nav-item"><a class="nav-link" data-bs-toggle="modal" data-bs-target="#applyModal">ऑनलाइन आवेदन</a></li>
           <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क करें</a></li>
         </ul>
@@ -318,7 +142,7 @@
   <div class="news-ticker">
     <div class="container d-flex align-items-center gap-3">
       <span class="ticker-tag"><i class="fa-solid fa-bullhorn me-1"></i> विज्ञप्ति / सूचना</span>
-      <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" class="fw-semibold small text-dark">
+      <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" class="fw-semibold small text-dark" id="tickerText">
         उत्तर प्रदेश पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत पशुपालक सेवा केंद्र संचालन, पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण एवं सर्वेक्षण पदों हेतु ऑनलाइन आवेदन प्रारंभ हैं।
       </marquee>
     </div>
@@ -329,13 +153,13 @@
     <div class="row g-3">
       <div class="col-lg-8">
         <div id="bpnlSlider" class="carousel slide hero-banner shadow-sm" data-bs-ride="carousel">
-          <div class="carousel-inner">
+          <div class="carousel-inner" id="sliderContainer">
             <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80');">
               <div class="banner-caption">
                 <div style="max-width: 560px;">
-                  <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold">ग्रामीण विकास एवं पशुपालन</span>
-                  <h2 class="fw-bold mb-2">पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण</h2>
-                  <p class="small mb-3">ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।</p>
+                  <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold" id="slide1Badge">ग्रामीण विकास एवं पशुपालन</span>
+                  <h2 class="fw-bold mb-2" id="slide1Title">पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण</h2>
+                  <p class="small mb-3" id="slide1Desc">ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।</p>
                   <button type="button" class="btn btn-warning fw-bold px-4" data-bs-toggle="modal" data-bs-target="#applyModal">अभी ऑनलाइन आवेदन करें</button>
                 </div>
               </div>
@@ -343,9 +167,9 @@
             <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80');">
               <div class="banner-caption">
                 <div style="max-width: 560px;">
-                  <span class="badge bg-success mb-2 px-3 py-1 fw-bold">उन्नत पशु आहार एवं सेवा</span>
-                  <h2 class="fw-bold mb-2">उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा</h2>
-                  <p class="small mb-3">दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।</p>
+                  <span class="badge bg-success mb-2 px-3 py-1 fw-bold" id="slide2Badge">उन्नत पशु आहार एवं सेवा</span>
+                  <h2 class="fw-bold mb-2" id="slide2Title">उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा</h2>
+                  <p class="small mb-3" id="slide2Desc">दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।</p>
                   <a href="#activitiesSection" class="btn btn-light text-primary fw-bold px-4">निगम की गतिविधियां देखें</a>
                 </div>
               </div>
@@ -377,10 +201,10 @@
     <!-- About Corporation -->
     <section id="aboutSection" class="card shadow-sm border-0 p-4 mt-4">
       <div class="bpnl-heading">
-        <h3>उत्तर प्रदेश पशुपालन निगम लिमिटेड</h3>
+        <h3 id="aboutHeading">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h3>
       </div>
-      <p class="text-secondary lh-lg text-center mx-auto mb-0" style="max-width: 920px;">
-        देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। <strong>उत्तर प्रदेश पशुपालन निगम लिमिटेड</strong> ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।
+      <p class="text-secondary lh-lg text-center mx-auto mb-0" style="max-width: 920px;" id="aboutBody">
+        देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।
       </p>
     </section>
 
@@ -389,49 +213,8 @@
       <div class="bpnl-heading">
         <h3>निगम की मुख्य गतिविधियां एवं सेवाएं</h3>
       </div>
-      <div class="row g-3">
-        <div class="col-md-4 col-sm-6">
-          <div class="activity-card shadow-sm">
-            <div class="activity-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-            <h5 class="fw-bold text-primary">पशुपालक प्रशिक्षण कार्यक्रम</h5>
-            <p class="text-muted small mb-0">पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन में व्यावहारिक कौशल प्रशिक्षण।</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6">
-          <div class="activity-card shadow-sm">
-            <div class="activity-icon"><i class="fa-solid fa-briefcase"></i></div>
-            <h5 class="fw-bold text-primary">निगम में रोजगार के अवसर</h5>
-            <p class="text-muted small mb-0">ग्राम पंचायत, न्याय पंचायत एवं विकास खंड स्तर पर सर्वेक्षण एवं केंद्र संचालन हेतु नियुक्तियां।</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6">
-          <div class="activity-card shadow-sm">
-            <div class="activity-icon"><i class="fa-solid fa-house-medical"></i></div>
-            <h5 class="fw-bold text-primary">पशुपालक सेवा केंद्र</h5>
-            <p class="text-muted small mb-0">पशुपालकों के द्वार पर प्राथमिक पशु चिकित्सा सलाह, टीकाकरण जागरूकता एवं परामर्श सुविधा।</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6">
-          <div class="activity-card shadow-sm">
-            <div class="activity-icon"><i class="fa-solid fa-wheat-awn"></i></div>
-            <h5 class="fw-bold text-primary">निगम के उत्पाद एवं पशु आहार</h5>
-            <p class="text-muted small mb-0">दुग्ध उत्पादन वृद्धि हेतु पोषक तत्वों से भरपूर संतुलित पशु आहार एवं मिनरल सप्लीमेंट।</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6">
-          <div class="activity-card shadow-sm">
-            <div class="activity-icon"><i class="fa-solid fa-book-open-reader"></i></div>
-            <h5 class="fw-bold text-primary">पशुपालन ज्ञान केंद्र</h5>
-            <p class="text-muted small mb-0">आधुनिक पशुपालन तकनीकों, पशु रोग बचाव और सरकारी योजनाओं की विस्तृत जानकारी।</p>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-6">
-          <div class="activity-card shadow-sm">
-            <div class="activity-icon"><i class="fa-solid fa-handshake"></i></div>
-            <h5 class="fw-bold text-primary">डीलरशिप एवं बिक्री केंद्र</h5>
-            <p class="text-muted small mb-0">प्रत्येक जनपद एवं ब्लॉक स्तर पर दुग्धधारा बिक्री केंद्र एवं पशु आहार वितरण डीलरशिप।</p>
-          </div>
-        </div>
+      <div class="row g-3" id="activitiesGrid">
+        <!-- JS द्वारा डायनामिक कार्ड लोड होंगे -->
       </div>
     </section>
   </div>
@@ -439,23 +222,8 @@
   <!-- Stats Strip -->
   <section class="stats-bar mt-4">
     <div class="container">
-      <div class="row text-center g-3">
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold mb-0">75</h2>
-          <small>जनपद कार्यक्षेत्र</small>
-        </div>
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold mb-0">825+</h2>
-          <small>विकास खंड नेटवर्क</small>
-        </div>
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold mb-0">15,000+</h2>
-          <small>प्रशिक्षित कार्यकर्ता</small>
-        </div>
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold mb-0">50,000+</h2>
-          <small>लाभान्वित पशुपालक</small>
-        </div>
+      <div class="row text-center g-3" id="statsGrid">
+        <!-- JS द्वारा डायनामिक आंकड़े लोड होंगे -->
       </div>
     </div>
   </section>
@@ -466,9 +234,9 @@
       <div class="row g-4">
         <div class="col-md-4">
           <h5>Connect With Us</h5>
-          <p class="small mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i>प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश</p>
-          <p class="small mb-2"><i class="fa-solid fa-phone text-warning me-2"></i>Call Us Now: +91 95200 63490</p>
-          <p class="small mb-0"><i class="fa-solid fa-envelope text-warning me-2"></i>Send Mail Us: info@uppnl.in</p>
+          <p class="small mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i><span id="footerAddress">प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश</span></p>
+          <p class="small mb-2"><i class="fa-solid fa-phone text-warning me-2"></i>Call Us Now: <span id="footerPhone">+91 95200 63490</span></p>
+          <p class="small mb-0"><i class="fa-solid fa-envelope text-warning me-2"></i>Send Mail Us: <span id="footerEmail">info@uppnl.in</span></p>
         </div>
         <div class="col-md-4">
           <h5>महत्वपूर्ण विभाग एवं केंद्र</h5>
@@ -481,7 +249,7 @@
         </div>
         <div class="col-md-4">
           <h5>अभ्यर्थियों हेतु निर्देश</h5>
-          <p class="small">
+          <p class="small" id="footerNote">
             विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं पंजीकृत ईमेल आईडी (Inbox / Spam फ़ोल्डर) को नियमित रूप से जांचते रहें।
           </p>
         </div>
@@ -494,12 +262,12 @@
     </div>
   </footer>
 
-  <!-- Online Application Popup Modal (Hidden from Front Page until Clicked) -->
+  <!-- Online Application Popup Modal -->
   <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content border-0 shadow">
         <div class="modal-header text-white" style="background: var(--bpnl-blue);">
-          <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-signature me-2 text-warning"></i>ऑनलाइन आवेदन / पंजीकरण प्रपत्र 2026-27</h5>
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-signature me-2 text-warning"></i>ऑनलाइन आवेदन / पंजीकरण प्रपत्र</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
@@ -524,12 +292,8 @@
               </div>
               <div class="col-md-4">
                 <label class="form-label fw-semibold">योजना / प्रशिक्षण / पद चुनें *</label>
-                <select name="scheme_name" class="form-select" required>
+                <select name="scheme_name" id="schemeSelect" class="form-select" required>
                   <option value="">-- चयन करें --</option>
-                  <option value="पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)</option>
-                  <option value="पशुपालक सेवा केंद्र संचालक">पशुपालक सेवा केंद्र संचालक</option>
-                  <option value="डेयरी उद्यमिता विकास प्रशिक्षण">डेयरी उद्यमिता विकास प्रशिक्षण</option>
-                  <option value="पशु आहार सर्वेक्षण एवं वितरण">पशु आहार सर्वेक्षण एवं वितरण</option>
                 </select>
               </div>
               <div class="col-md-6">
@@ -555,7 +319,103 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // D1 डेटाबेस से नोटिस लोड करें
+    const DEFAULT_CONTENT = {
+      orgTitleHi: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
+      orgTitleEn: "UTTAR PRADESH PASHUPALAN NIGAM LIMITED",
+      orgSubtitle: "ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान",
+      phone: "+91 95200 63490",
+      email: "info@uppnl.in",
+      address: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश",
+      ticker: "उत्तर प्रदेश पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत पशुपालक सेवा केंद्र संचालन, पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण एवं सर्वेक्षण पदों हेतु ऑनलाइन आवेदन प्रारंभ हैं।",
+      slide1Badge: "ग्रामीण विकास एवं पशुपालन",
+      slide1Title: "पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण",
+      slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को लघु पशुचिकित्सा एवं डेयरी प्रबंधन प्रशिक्षण।",
+      slide2Badge: "उन्नत पशु आहार एवं सेवा",
+      slide2Title: "उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा",
+      slide2Desc: "दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।",
+      aboutHeading: "उत्तर प्रदेश पशुपालन निगम लिमिटेड",
+      aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। उत्तर प्रदेश पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने, उन्नत नस्ल सुधार, संतुलित पशु आहार उपलब्ध कराने तथा बेरोजगार युवाओं को प्रशिक्षण देकर ग्राम पंचायत स्तर पर रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
+      activities: [
+        { icon: "fa-graduation-cap", title: "पशुपालक प्रशिक्षण कार्यक्रम", desc: "पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन में व्यावहारिक कौशल प्रशिक्षण।" },
+        { icon: "fa-briefcase", title: "निगम में रोजगार के अवसर", desc: "ग्राम पंचायत, न्याय पंचायत एवं विकास खंड स्तर पर सर्वेक्षण एवं केंद्र संचालन हेतु नियुक्तियां।" },
+        { icon: "fa-house-medical", title: "पशुपालक सेवा केंद्र", desc: "पशुपालकों के द्वार पर प्राथमिक पशु चिकित्सा सलाह, टीकाकरण जागरूकता एवं परामर्श सुविधा।" },
+        { icon: "fa-wheat-awn", title: "निगम के उत्पाद एवं पशु आहार", desc: "दुग्ध उत्पादन वृद्धि हेतु पोषक तत्वों से भरपूर संतुलित पशु आहार एवं मिनरल सप्लीमेंट।" },
+        { icon: "fa-book-open-reader", title: "पशुपालन ज्ञान केंद्र", desc: "आधुनिक पशुपालन तकनीकों, पशु रोग बचाव और सरकारी योजनाओं की विस्तृत जानकारी।" },
+        { icon: "fa-handshake", title: "डीलरशिप एवं बिक्री केंद्र", desc: "प्रत्येक जनपद एवं ब्लॉक स्तर पर दुग्धधारा बिक्री केंद्र एवं पशु आहार वितरण डीलरशिप।" }
+      ],
+      stats: [
+        { num: "75", label: "जनपद कार्यक्षेत्र" },
+        { num: "825+", label: "विकास खंड नेटवर्क" },
+        { num: "15,000+", label: "प्रशिक्षित कार्यकर्ता" },
+        { num: "50,000+", label: "लाभान्वित पशुपालक" }
+      ],
+      schemes: [
+        "पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)",
+        "पशुपालक सेवा केंद्र संचालक",
+        "डेयरी उद्यमिता विकास प्रशिक्षण",
+        "पशु आहार सर्वेक्षण एवं वितरण"
+      ],
+      footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं पंजीकृत ईमेल आईडी (Inbox / Spam फ़ोल्डर) को नियमित रूप से जांचते रहें।"
+    };
+
+    function applySiteContent(c) {
+      document.getElementById('orgTitleHi').innerText = c.orgTitleHi;
+      document.getElementById('orgTitleEn').innerText = c.orgTitleEn;
+      document.getElementById('orgSubtitle').innerText = c.orgSubtitle;
+      document.getElementById('topPhone').innerText = c.phone;
+      document.getElementById('topEmail').innerText = c.email;
+      document.getElementById('footerPhone').innerText = c.phone;
+      document.getElementById('footerEmail').innerText = c.email;
+      document.getElementById('footerAddress').innerText = c.address;
+      document.getElementById('footerNote').innerText = c.footerNote;
+      document.getElementById('tickerText').innerText = c.ticker;
+
+      document.getElementById('slide1Badge').innerText = c.slide1Badge;
+      document.getElementById('slide1Title').innerText = c.slide1Title;
+      document.getElementById('slide1Desc').innerText = c.slide1Desc;
+      document.getElementById('slide2Badge').innerText = c.slide2Badge;
+      document.getElementById('slide2Title').innerText = c.slide2Title;
+      document.getElementById('slide2Desc').innerText = c.slide2Desc;
+
+      document.getElementById('aboutHeading').innerText = c.aboutHeading;
+      document.getElementById('aboutBody').innerText = c.aboutBody;
+
+      // गतिविधियां कार्ड रेंडर करें
+      document.getElementById('activitiesGrid').innerHTML = (c.activities || []).map(item => `
+        <div class="col-md-4 col-sm-6">
+          <div class="activity-card shadow-sm">
+            <div class="activity-icon"><i class="fa-solid ${item.icon || 'fa-star'}"></i></div>
+            <h5 class="fw-bold text-primary">${item.title}</h5>
+            <p class="text-muted small mb-0">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // आंकड़े (Stats) रेंडर करें
+      document.getElementById('statsGrid').innerHTML = (c.stats || []).map(s => `
+        <div class="col-md-3 col-6">
+          <h2 class="fw-bold mb-0">${s.num}</h2>
+          <small>${s.label}</small>
+        </div>
+      `).join('');
+
+      // आवेदन फॉर्म ड्रॉपडाउन रेंडर करें
+      const select = document.getElementById('schemeSelect');
+      select.innerHTML = '<option value="">-- चयन करें --</option>' +
+        (c.schemes || []).map(sch => `<option value="${sch}">${sch}</option>`).join('');
+    }
+
+    async function loadSiteContent() {
+      applySiteContent(DEFAULT_CONTENT);
+      try {
+        const res = await fetch('/api/site-content');
+        const data = await res.json();
+        if (data.success && data.content) {
+          applySiteContent({ ...DEFAULT_CONTENT, ...data.content });
+        }
+      } catch (e) {}
+    }
+
     async function loadNotices() {
       const board = document.getElementById('noticeBoard');
       try {
@@ -574,7 +434,6 @@
           board.innerHTML = `
             <div class="notice-row"><a href="#" data-bs-toggle="modal" data-bs-target="#applyModal"><i class="fa-solid fa-caret-right text-danger me-1"></i> विज्ञापन संख्या 01/UPPNL/2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>
             <div class="notice-row"><a href="#" data-bs-toggle="modal" data-bs-target="#applyModal"><i class="fa-solid fa-caret-right text-danger me-1"></i> सभी अभ्यर्थी आवेदन के समय सही मोबाइल नंबर एवं ईमेल आईडी दर्ज करें।</a></div>
-            <div class="notice-row"><a href="#activitiesSection"><i class="fa-solid fa-caret-right text-danger me-1"></i> जनपद एवं विकास खंड स्तर पर पशु आहार बिक्री केंद्र डीलरशिप दिशा-निर्देश।</a></div>
           `;
         }
       } catch (e) {
@@ -582,7 +441,6 @@
       }
     }
 
-    // ऑनलाइन आवेदन सबमिट करें
     document.getElementById('applyForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -614,6 +472,7 @@
       }
     });
 
+    loadSiteContent();
     loadNotices();
   </script>
 </body>
