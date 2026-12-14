@@ -3,134 +3,397 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</title>
+  <title>उत्तर प्रदेश पशुपालन निगम लिमिटेड | UPPNL</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <style>
-    body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    .top-bar { background: #14532d; color: #fff; font-size: 14px; padding: 6px 0; }
-    .header-banner { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-bottom: 4px solid #ea580c; padding: 18px 0; }
-    .org-title { color: #14532d; font-weight: 800; font-size: 1.9rem; margin-bottom: 2px; }
-    .org-subtitle { color: #9a3412; font-weight: 600; font-size: 1rem; margin: 0; }
-    .navbar-custom { background-color: #166534; }
-    .navbar-custom .nav-link { color: #ffffff !important; font-weight: 500; padding: 10px 18px; }
-    .navbar-custom .nav-link:hover { background-color: #14532d; }
-    .hero-box { background: linear-gradient(rgba(20, 83, 45, 0.88), rgba(20, 83, 45, 0.88)), url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80') center/cover; color: #fff; padding: 48px 25px; border-radius: 8px; }
-    .notice-card { border-top: 4px solid #ea580c; height: 100%; }
-    .notice-list { max-height: 290px; overflow-y: auto; }
-    .notice-item { border-bottom: 1px dashed #cbd5e1; padding: 10px 0; font-size: 15px; }
-    .badge-new { background: #dc2626; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
-    .scheme-card { border-left: 4px solid #166534; transition: transform 0.2s; }
-    .scheme-card:hover { transform: translateY(-3px); }
-    .footer-area { background: #14532d; color: #e2e8f0; padding: 25px 0; margin-top: 40px; }
+    :root {
+      --primary-navy: #0c2b5e;
+      --primary-saffron: #e65100;
+      --accent-gold: #f59e0b;
+      --light-bg: #f3f5f9;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-bg);
+      color: #1e293b;
+    }
+    /* Top Strip */
+    .top-strip {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      font-size: 13.5px;
+      padding: 6px 0;
+      border-bottom: 2px solid var(--primary-saffron);
+    }
+    .top-strip a {
+      color: #fde68a;
+      text-decoration: none;
+    }
+    /* Header */
+    .main-header {
+      background: #ffffff;
+      padding: 14px 0;
+      border-bottom: 3px solid var(--primary-saffron);
+    }
+    .logo-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-saffron), #fb8c00);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      border: 3px solid var(--primary-navy);
+      flex-shrink: 0;
+    }
+    .org-name-hi {
+      color: var(--primary-navy);
+      font-weight: 800;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .org-name-en {
+      color: var(--primary-saffron);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      margin: 2px 0;
+    }
+    .org-reg {
+      color: #475569;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    /* Navbar */
+    .main-nav {
+      background: linear-gradient(90deg, var(--primary-saffron) 0%, #d84315 100%);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .main-nav .nav-link {
+      color: #ffffff !important;
+      font-weight: 600;
+      padding: 11px 16px !important;
+      font-size: 15px;
+      border-right: 1px solid rgba(255,255,255,0.18);
+    }
+    .main-nav .nav-link:hover {
+      background-color: var(--primary-navy);
+    }
+    /* News Ticker */
+    .ticker-wrap {
+      background: #fff8e1;
+      border-bottom: 1px solid #ffe082;
+      padding: 7px 0;
+    }
+    .ticker-label {
+      background: #c62828;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    /* Hero Banner */
+    .hero-carousel .carousel-item {
+      height: 360px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 43, 94, 0.90) 0%, rgba(12, 43, 94, 0.55) 100%);
+      display: flex;
+      align-items: center;
+      padding: 30px;
+      color: #fff;
+    }
+    /* Notice Board */
+    .notice-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid var(--primary-navy);
+      border-radius: 4px;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+    }
+    .notice-header {
+      background: var(--primary-navy);
+      color: #ffffff;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .notice-body {
+      padding: 12px 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+    .notice-item {
+      padding: 9px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 14.5px;
+    }
+    .notice-item a {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .notice-item a:hover {
+      color: var(--primary-saffron);
+    }
+    .badge-new {
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 5px;
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.4; }
+    }
+    /* Section Headings */
+    .sec-title {
+      color: var(--primary-navy);
+      font-weight: 800;
+      border-left: 5px solid var(--primary-saffron);
+      padding-left: 12px;
+      margin-bottom: 18px;
+    }
+    /* Cards */
+    .info-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--primary-saffron);
+      border-radius: 5px;
+      transition: 0.25s;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .apply-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid var(--primary-navy);
+      border-radius: 6px;
+    }
+    /* Footer */
+    .main-footer {
+      background: var(--primary-navy);
+      color: #cbd5e1;
+      border-top: 4px solid var(--primary-saffron);
+      padding-top: 35px;
+      margin-top: 45px;
+    }
+    .footer-bottom {
+      background: #071c3f;
+      padding: 12px 0;
+      margin-top: 25px;
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container d-flex justify-content-between flex-wrap">
-      <span>ग्रामीण विकास एवं पशुपालन सशक्तिकरण पोर्टल</span>
-      <span>हेल्पलाइन: +91 95200 63490 | ईमेल: info@uppnl.in</span>
+  <!-- Top Strip -->
+  <div class="top-strip">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <i class="fa-solid fa-phone me-1"></i> हेल्पलाइन: +91 95200 63490 &nbsp;|&nbsp;
+        <i class="fa-solid fa-envelope me-1"></i> info@uppnl.in
+      </div>
+      <div>
+        <a href="#applySection" class="me-3"><i class="fa-solid fa-file-signature me-1"></i>ऑनलाइन आवेदन 2026</a>
+        <a href="/admin.html"><i class="fa-solid fa-user-shield me-1"></i>विभागीय / एडमिन लॉगिन</a>
+      </div>
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="header-banner">
-    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
-      <div>
-        <h1 class="org-title">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h1>
-        <p class="org-subtitle">(पंजीकृत स्वायत्त प्रशिक्षण एवं विकास संस्थान)</p>
-      </div>
-      <div>
-        <a href="#applySection" class="btn btn-warning fw-bold px-4 py-2">ऑनलाइन आवेदन करें</a>
-        <a href="/admin.html" class="btn btn-outline-success fw-semibold ms-2">एडमिन लॉगिन</a>
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="logo-circle shadow-sm">
+            <i class="fa-solid fa-cow"></i>
+          </div>
+          <div>
+            <h1 class="org-name-hi">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h1>
+            <p class="org-name-en">UTTAR PRADESH PASHUPALAN NIGAM LIMITED</p>
+            <p class="org-reg">(पंजीकृत स्वायत्त प्रशिक्षण एवं विकास संस्थान)</p>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="#applySection" class="btn text-white fw-bold px-4 py-2" style="background: var(--primary-saffron);">
+            <i class="fa-solid fa-pen-to-square me-1"></i> ऑनलाइन आवेदन करें
+          </a>
+          <a href="/admin.html" class="btn btn-outline-primary fw-bold px-3 py-2">
+            <i class="fa-solid fa-lock me-1"></i> एडमिन लॉगिन
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-custom">
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg main-nav p-0">
     <div class="container">
-      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <button class="navbar-toggler my-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#uppnlNav">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="mainNav">
+      <div class="collapse navbar-collapse" id="uppnlNav">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="#">मुख्य पृष्ठ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-house me-1"></i> मुख्य पृष्ठ</a></li>
           <li class="nav-item"><a class="nav-link" href="#aboutSection">निगम परिचय</a></li>
+          <li class="nav-item"><a class="nav-link" href="#objectivesSection">उद्देश्य एवं कार्य</a></li>
           <li class="nav-item"><a class="nav-link" href="#schemesSection">प्रमुख योजनाएं एवं पद</a></li>
-          <li class="nav-item"><a class="nav-link" href="#applySection">ऑनलाइन आवेदन</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क करें</a></li>
+          <li class="nav-item"><a class="nav-link" href="#applySection">ऑनलाइन पंजीकरण</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contactSection">संपर्क सूत्र</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content -->
+  <!-- Scrolling News Ticker -->
+  <div class="ticker-wrap">
+    <div class="container d-flex align-items-center gap-3">
+      <span class="ticker-label"><i class="fa-solid fa-bullhorn me-1"></i> ताज़ा अपडेट</span>
+      <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" class="fw-semibold text-dark">
+        उत्तर प्रदेश पशुपालन निगम लिमिटेड के अंतर्गत वर्ष 2026-27 हेतु पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण, डेयरी उद्यमिता विकास एवं ग्रामीण सर्वेक्षण कार्यक्रमों के लिए ऑनलाइन आवेदन आमंत्रित हैं।
+      </marquee>
+    </div>
+  </div>
+
+  <!-- Hero Slider + Live Notice Board -->
   <div class="container mt-4">
-    <div class="row g-4">
-      <!-- Left Hero -->
+    <div class="row g-3">
+      <!-- Left Slider -->
       <div class="col-lg-8">
-        <div class="hero-box shadow-sm h-100 d-flex flex-column justify-content-center">
-          <span class="badge bg-warning text-dark align-self-start mb-2 px-3 py-1">आधिकारिक पोर्टल 2026</span>
-          <h2 class="fw-bold mb-3">ग्रामीण स्तर पर पशुपालन, डेयरी विकास एवं स्वरोजगार प्रशिक्षण</h2>
-          <p class="mb-4">उत्तर प्रदेश पशुपालन निगम लिमिटेड द्वारा पशुपालकों एवं युवाओं को आत्मनिर्भर बनाने हेतु ग्राम पंचायत एवं न्याय पंचायत स्तर पर प्रशिक्षण एवं सर्वेक्षण कार्यक्रम संचालित किए जा रहे हैं।</p>
-          <div>
-            <a href="#applySection" class="btn btn-light text-success fw-bold px-4">अभी पंजीकरण करें</a>
+        <div id="heroSlider" class="carousel slide hero-carousel shadow-sm rounded overflow-hidden" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80');">
+              <div class="hero-overlay">
+                <div style="max-width: 600px;">
+                  <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold">ग्रामीण सशक्तिकरण अभियान</span>
+                  <h2 class="fw-bold mb-2">आत्मनिर्भर पशुपालक, समृद्ध उत्तर प्रदेश</h2>
+                  <p class="mb-3">प्रदेश के प्रत्येक ग्राम पंचायत स्तर पर उन्नत पशुपालन, पशु पोषण एवं कृत्रिम गर्भाधान जागरूकता हेतु प्रशिक्षित कार्यकर्ताओं की नियुक्ति।</p>
+                  <a href="#applySection" class="btn btn-warning fw-bold px-4">अभी आवेदन करें</a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80');">
+              <div class="hero-overlay">
+                <div style="max-width: 600px;">
+                  <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold">स्वरोजगार एवं कौशल विकास</span>
+                  <h2 class="fw-bold mb-2">डेयरी उद्यमिता एवं पशु स्वास्थ्य प्रशिक्षण</h2>
+                  <p class="mb-3">युवाओं को स्वरोजगार से जोड़ने के लिए व्यावहारिक प्रशिक्षण और प्रमाण पत्र कार्यक्रम।</p>
+                  <a href="#schemesSection" class="btn btn-light text-primary fw-bold px-4">योजनाएं देखें</a>
+                </div>
+              </div>
+            </div>
           </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
         </div>
       </div>
 
-      <!-- Right Notice Board -->
+      <!-- Right Dynamic Notice Board -->
       <div class="col-lg-4">
-        <div class="card shadow-sm notice-card">
-          <div class="card-header bg-white fw-bold text-danger fs-5">
-            नवीनतम सूचनाएं एवं विज्ञप्ति
+        <div class="notice-box shadow-sm">
+          <div class="notice-header">
+            <span><i class="fa-solid fa-bell me-2 text-warning"></i>नवीनतम सूचनाएं / विज्ञप्ति</span>
+            <span class="badge bg-danger">LIVE</span>
           </div>
-          <div class="card-body notice-list" id="noticeBoard">
-            <p class="text-muted">सूचनाएं लोड हो रही हैं...</p>
+          <div class="notice-body" id="noticeBoard">
+            <p class="text-muted small">सूचनाएं लोड हो रही हैं...</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- About Section -->
-    <section id="aboutSection" class="card shadow-sm mt-4 p-4">
-      <h4 class="text-success fw-bold border-bottom pb-2">निगम का परिचय</h4>
-      <p class="mb-0 mt-2 text-secondary">
-        <strong>उत्तर प्रदेश पशुपालन निगम लिमिटेड</strong> प्रदेश के ग्रामीण क्षेत्रों में उन्नत पशुपालन, पशु आहार प्रबंधन, कृत्रिम गर्भाधान जागरूकता तथा दुग्ध उत्पादन वृद्धि के लिए समर्पित संस्थान है। निगम के माध्यम से प्रशिक्षित कार्यकर्ताओं की नियुक्ति एवं पशुपालकों को तकनीकी सहायता प्रदान की जाती है।
-      </p>
-    </section>
+    <!-- About & Objectives -->
+    <div class="row g-4 mt-2" id="aboutSection">
+      <div class="col-lg-8">
+        <div class="card shadow-sm p-4 h-100 border-0">
+          <h4 class="sec-title">उत्तर प्रदेश पशुपालन निगम लिमिटेड का परिचय</h4>
+          <p class="text-secondary lh-lg">
+            <strong>उत्तर प्रदेश पशुपालन निगम लिमिटेड</strong> प्रदेश के ग्रामीण एवं अर्ध-शहरी क्षेत्रों में पशुपालन व्यवसाय को आधुनिक तकनीक से जोड़ने, दुग्ध उत्पादन बढ़ाने तथा शिक्षित बेरोजगार युवाओं को प्रशिक्षण के माध्यम से स्वरोजगार प्रदान करने के उद्देश्य से कार्यरत एक स्वायत्त संस्थान है।
+          </p>
+          <p class="text-secondary lh-lg mb-0">
+            निगम द्वारा न्याय पंचायत एवं विकास खंड स्तर पर पशु स्वास्थ्य कार्यकर्ताओं, सर्वेक्षण प्रतिनिधियों एवं डेयरी प्रशिक्षकों के माध्यम से पशुपालकों को संतुलित पशु आहार, प्राथमिक उपचार और सरकारी योजनाओं की जानकारी उपलब्ध कराई जाती है।
+          </p>
+        </div>
+      </div>
+      <div class="col-lg-4" id="objectivesSection">
+        <div class="card shadow-sm p-4 h-100 border-0" style="background: #eef2ff;">
+          <h5 class="fw-bold text-primary border-bottom pb-2"><i class="fa-solid fa-bullseye me-2"></i>मुख्य उद्देश्य</h5>
+          <ul class="list-unstyled mt-2 mb-0 lh-lg small fw-semibold text-dark">
+            <li><i class="fa-solid fa-check-circle text-success me-2"></i>ग्राम स्तर पर पशु स्वास्थ्य जागरूकता</li>
+            <li><i class="fa-solid fa-check-circle text-success me-2"></i>उन्नत नस्ल सुधार एवं कृत्रिम गर्भाधान</li>
+            <li><i class="fa-solid fa-check-circle text-success me-2"></i>संतुलित पशु आहार एवं मिनरल मिक्चर वितरण</li>
+            <li><i class="fa-solid fa-check-circle text-success me-2"></i>युवाओं हेतु कौशल प्रशिक्षण एवं प्रमाणन</li>
+            <li><i class="fa-solid fa-check-circle text-success me-2"></i>पशुपालक डेटाबेस एवं सर्वेक्षण संचालन</li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
-    <!-- Schemes Section -->
+    <!-- Schemes & Posts Section -->
     <section id="schemesSection" class="mt-4">
-      <h4 class="text-success fw-bold mb-3">प्रमुख योजनाएं एवं प्रशिक्षण कार्यक्रम</h4>
+      <h4 class="sec-title">प्रमुख योजनाएं एवं प्रशिक्षण पद</h4>
       <div class="row g-3">
         <div class="col-md-4">
-          <div class="card shadow-sm scheme-card p-3 h-100">
-            <h5 class="fw-bold text-dark">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण</h5>
-            <p class="text-muted small mb-0">ग्राम स्तर पर प्राथमिक पशु चिकित्सा एवं टीकाकरण जागरूकता हेतु 3 माह का प्रमाणित प्रशिक्षण।</p>
+          <div class="info-card p-4 h-100 shadow-sm">
+            <div class="text-warning fs-3 mb-2"><i class="fa-solid fa-user-doctor"></i></div>
+            <h5 class="fw-bold text-primary">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण</h5>
+            <p class="text-muted small">ग्राम पंचायत स्तर पर प्राथमिक पशु देखभाल, टीकाकरण जागरूकता एवं पशुपालक सहायता हेतु प्रमाणित प्रशिक्षण कार्यक्रम।</p>
+            <span class="badge bg-success">योग्यता: 10वीं / 12वीं पास</span>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="card shadow-sm scheme-card p-3 h-100">
-            <h5 class="fw-bold text-dark">डेयरी उद्यमिता विकास योजना</h5>
-            <p class="text-muted small mb-0">स्वयं का डेयरी फार्म स्थापित करने वाले युवाओं के लिए तकनीकी मार्गदर्शन एवं पशु प्रबंधन प्रशिक्षण।</p>
+          <div class="info-card p-4 h-100 shadow-sm">
+            <div class="text-warning fs-3 mb-2"><i class="fa-solid fa-Cow"></i><i class="fa-solid fa-jug-detergent"></i></div>
+            <h5 class="fw-bold text-primary">डेयरी उद्यमिता विकास योजना</h5>
+            <p class="text-muted small">लघु एवं मध्यम डेयरी फार्म स्थापना, दुग्ध संग्रहण केंद्र संचालन तथा पशु प्रबंधन के लिए तकनीकी प्रशिक्षण।</p>
+            <span class="badge bg-success">योग्यता: 12वीं / स्नातक</span>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="card shadow-sm scheme-card p-3 h-100">
-            <h5 class="fw-bold text-dark">पशु आहार एवं पोषण सर्वेक्षण</h5>
-            <p class="text-muted small mb-0">विकास खंड एवं ग्राम स्तर पर पशुपालक डेटा संकलन और संतुलित पशु आहार वितरण कार्यक्रम।</p>
+          <div class="info-card p-4 h-100 shadow-sm">
+            <div class="text-warning fs-3 mb-2"><i class="fa-solid fa-clipboard-list"></i></div>
+            <h5 class="fw-bold text-primary">पशु आहार एवं पोषण सर्वेक्षण</h5>
+            <p class="text-muted small">विकास खंड स्तर पर पशुपालकों का सर्वेक्षण, पशु गणना सहयोग एवं उत्तम पशु आहार वितरण समन्वय।</p>
+            <span class="badge bg-success">योग्यता: 10वीं पास</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Application Form Section -->
-    <section id="applySection" class="card shadow-sm mt-4 p-4 border-top border-4 border-success">
-      <h4 class="text-success fw-bold border-bottom pb-2 mb-3">ऑनलाइन आवेदन / पंजीकरण फॉर्म</h4>
-      
+    <!-- Online Application Form Section -->
+    <section id="applySection" class="apply-box shadow-sm p-4 mt-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap border-bottom pb-2 mb-3">
+        <h4 class="sec-title mb-0">ऑनलाइन आवेदन / पंजीकरण प्रपत्र 2026</h4>
+        <span class="text-danger small fw-bold">* सभी तारांकित फ़ील्ड अनिवार्य हैं</span>
+      </div>
+
       <div id="successAlert" class="alert alert-success d-none" role="alert"></div>
 
       <form id="applyForm">
@@ -154,7 +417,7 @@
           <div class="col-md-4">
             <label class="form-label fw-semibold">योजना / पद चुनें *</label>
             <select name="scheme_name" class="form-select" required>
-              <option value="">-- चयन करें --</option>
+              <option value="">-- योजना / पद का चयन करें --</option>
               <option value="पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण</option>
               <option value="डेयरी उद्यमिता विकास योजना">डेयरी उद्यमिता विकास योजना</option>
               <option value="पशु आहार एवं पोषण सर्वेक्षण">पशु आहार एवं पोषण सर्वेक्षण</option>
@@ -162,14 +425,16 @@
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">जनपद (जिला) *</label>
-            <input type="text" name="district" class="form-control" required placeholder="अपने जिले का नाम लिखें">
+            <input type="text" name="district" class="form-control" required placeholder="अपने जनपद का नाम लिखें">
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">राज्य *</label>
             <input type="text" name="state" class="form-control" value="उत्तर प्रदेश" required>
           </div>
           <div class="col-12 mt-3">
-            <button type="submit" id="submitBtn" class="btn btn-success px-5 py-2 fw-bold">आवेदन सबमिट करें</button>
+            <button type="submit" id="submitBtn" class="btn text-white px-5 py-2 fw-bold" style="background: var(--primary-navy);">
+              आवेदन सबमिट करें
+            </button>
           </div>
         </div>
       </form>
@@ -177,17 +442,40 @@
   </div>
 
   <!-- Footer -->
-  <footer id="contactSection" class="footer-area">
-    <div class="container text-center">
-      <h5 class="fw-bold text-white">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h5>
-      <p class="small mb-1">मुख्यालय: लखनऊ, उत्तर प्रदेश | हेल्पलाइन: +91 95200 63490</p>
-      <p class="small text-white-50 mb-0">© 2026 उत्तर प्रदेश पशुपालन निगम लिमिटेड. सर्वाधिकार सुरक्षित.</p>
+  <footer id="contactSection" class="main-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="text-white fw-bold">उत्तर प्रदेश पशुपालन निगम लिमिटेड</h5>
+          <p class="small">ग्रामीण पशुपालन विकास, पशु पोषण जागरूकता एवं कौशल प्रशिक्षण हेतु समर्पित स्वायत्त संस्थान।</p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-warning fw-bold">महत्वपूर्ण लिंक</h6>
+          <ul class="list-unstyled small lh-lg">
+            <li><a href="#aboutSection" class="text-light text-decoration-none">› निगम परिचय</a></li>
+            <li><a href="#schemesSection" class="text-light text-decoration-none">› योजनाएं एवं प्रशिक्षण</a></li>
+            <li><a href="#applySection" class="text-light text-decoration-none">› ऑनलाइन आवेदन करें</a></li>
+            <li><a href="/admin.html" class="text-light text-decoration-none">› एडमिन पैनल लॉगिन</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-warning fw-bold">संपर्क विवरण</h6>
+          <p class="small mb-1"><i class="fa-solid fa-location-dot me-2"></i>लखनऊ, उत्तर प्रदेश</p>
+          <p class="small mb-1"><i class="fa-solid fa-phone me-2"></i>+91 95200 63490</p>
+          <p class="small mb-0"><i class="fa-solid fa-envelope me-2"></i>info@uppnl.in</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      <div class="container">
+        © 2026 उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL). सर्वाधिकार सुरक्षित.
+      </div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // नोटिस लोड करें
+    // D1 डेटाबेस से नोटिस लोड करें
     async function loadNotices() {
       const board = document.getElementById('noticeBoard');
       try {
@@ -196,16 +484,17 @@
         if (data.success && data.notices.length > 0) {
           board.innerHTML = data.notices.map(n => `
             <div class="notice-item">
-              <a href="${n.link || '#'}" class="text-decoration-none text-dark fw-semibold">
-                ➤ ${n.title}
+              <a href="${n.link || '#'}">
+                <i class="fa-solid fa-angles-right text-danger me-1"></i> ${n.title}
               </a>
               ${n.is_new ? '<span class="badge-new">NEW</span>' : ''}
             </div>
           `).join('');
         } else {
           board.innerHTML = `
-            <div class="notice-item">➤ वर्ष 2026-27 हेतु ऑनलाइन प्रशिक्षण आवेदन प्रारंभ हैं। <span class="badge-new">NEW</span></div>
-            <div class="notice-item">➤ सभी आवेदक सही मोबाइल नंबर एवं जनपद का विवरण दर्ज करें।</div>
+            <div class="notice-item"><a href="#applySection"><i class="fa-solid fa-angles-right text-danger me-1"></i> वर्ष 2026-27 हेतु ऑनलाइन प्रशिक्षण आवेदन प्रारंभ हैं।</a> <span class="badge-new">NEW</span></div>
+            <div class="notice-item"><a href="#schemesSection"><i class="fa-solid fa-angles-right text-danger me-1"></i> पशु स्वास्थ्य कार्यकर्ता एवं डेयरी उद्यमिता योजना दिशा-निर्देश।</a></div>
+            <div class="notice-item"><a href="#applySection"><i class="fa-solid fa-angles-right text-danger me-1"></i> आवेदन के पश्चात अपना पंजीकरण नंबर सुरक्षित रखें।</a></div>
           `;
         }
       } catch (e) {
