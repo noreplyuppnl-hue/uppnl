@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ऑनलाइन परीक्षा पोर्टल (CBT) | UPPNL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f1f5f9; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; }
+    .cbt-header { background: #0b3d75; color: #fff; padding: 10px 18px; border-bottom: 3px solid #e65100; }
+    .timer-badge { background: #c62828; color: #fff; font-size: 18px; font-weight: 800; padding: 5px 14px; border-radius: 4px; font-family: monospace; }
+    .question-area { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; min-height: 440px; display: flex; flex-direction: column; justify-content: space-between; }
+    .option-card {
+      border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 12px 15px; margin-bottom: 10px;
+      cursor: pointer; transition: 0.15s; display: flex; align-items: center; gap: 12px; background: #fff;
+    }
+    .option-card:hover { background: #f8fafc; border-color: #0b3d75; }
+    .option-card.selected { background: #e0f2fe; border-color: #0284c7; font-weight: 600; }
+    .palette-panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .q-btn {
+      width: 38px; height: 38px; border-radius: 4px; font-weight: 700; font-size: 13px;
+      border: 1px solid #94a3b8; background: #fff; color: #1e293b; cursor: pointer;
+    }
+    .q-btn.current { outline: 3px solid #0284c7; }
+    .q-btn.answered { background: #16a34a; color: #fff; border-color: #15803d; border-radius: 14px 14px 2px 2px; }
+    .q-btn.not-answered { background: #dc2626; color: #fff; border-color: #b91c1c; border-radius: 2px 2px 14px 14px; }
+    .q-btn.marked { background: #7c3aed; color: #fff; border-color: #6d28d9; border-radius: 50%; }
+    .cam-box { border: 2px solid #dc2626; border-radius: 6px; overflow: hidden; background: #000; position: relative; }
+    .rec-dot { position: absolute; top: 6px; left: 8px; background: rgba(220,38,38,0.9); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 3px; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- PRE-EXAM INSTRUCTIONS & CAMERA CHECK SCREEN -->
+  <div id="preExamScreen" class="container my-4" style="max-width: 820px;">
+    <div class="card shadow border-0">
+      <div class="card-header text-white py-3" style="background: #0b3d75;">
+        <h5 class="fw-bold mb-0"><i class="fa-solid fa-laptop-code text-warning me-2"></i>उत्तर प्रदेश पशुपालन निगम लिमिटेड — ऑनलाइन परीक्षा निर्देश</h5>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-7">
+            <h6 class="fw-bold text-primary" id="preExamTitle">ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27</h6>
+            <p class="small mb-2"><strong>अभ्यर्थी:</strong> <span id="preCandName">-</span> (<span id="preCandReg" class="text-danger fw-bold">-</span>)</p>
+            <ul class="small lh-lg text-dark ps-3">
+              <li>कुल प्रश्न: <strong id="preTotalQ">0</strong> | कुल समय: <strong id="preDuration">30</strong> मिनट</li>
+              <li>सही उत्तर के लिए <strong class="text-success">+<span id="prePosMark">1</span></strong> अंक तथा गलत उत्तर के लिए <strong class="text-danger">-<span id="preNegMark">0</span></strong> अंक निर्धारित हैं।</li>
+              <li><strong>लाइव कैमरा अनिवार्य:</strong> परीक्षा के दौरान आपका फ्रंट कैमरा लगातार चालू रहेगा और आपकी गतिविधि एडमिन पैनल पर रिकॉर्ड होगी।</li>
+              <li>परीक्षा के बीच में टैब बदलने या विंडो बंद करने पर चेतावनी दर्ज की जाएगी।</li>
+            </ul>
+          </div>
+          <div class="col-md-5 text-center">
+            <div class="cam-box mx-auto mb-2" style="width: 220px; height: 165px;">
+              <span class="rec-dot"><i class="fa-solid fa-circle me-1"></i>CAMERA CHECK</span>
+              <video id="previewVideo" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover;"></video>
+            </div>
+            <button type="button" id="enableCamBtn" onclick="initCamera()" class="btn btn-outline-primary btn-sm fw-bold w-100">
+              <i class="fa-solid fa-video me-1"></i> कैमरा चालू करें (Allow Camera)
+            </button>
+            <small id="camStatusText" class="d-block text-danger fw-semibold mt-1" style="font-size: 11.5px;">परीक्षा शुरू करने के लिए कैमरा चालू करना अनिवार्य है</small>
+          </div>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="/login.html" class="btn btn-secondary btn-sm">वापस डैशबोर्ड पर जाएं</a>
+          <button type="button" id="startExamBtn" onclick="startExamNow()" class="btn btn-success fw-bold px-4 py-2" disabled>
+            <i class="fa-solid fa-play me-1"></i> मैं सहमत हूँ, परीक्षा शुरू करें
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CBT TESTBOOK-STYLE INTERFACE -->
+  <div id="cbtMainScreen" class="d-none">
+    <div class="cbt-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <div class="fw-bold fs-6" id="cbtExamName">UPPNL ऑनलाइन परीक्षा</div>
+        <small class="text-warning">अभ्यर्थी: <span id="cbtCandName"></span> | Reg: <span id="cbtCandReg"></span></small>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-warning text-dark">Tab Warnings: <span id="tabWarnCount">0</span></span>
+        <div>
+          <small class="d-block text-end" style="font-size:11px;">शेष समय (Time Left)</small>
+          <span class="timer-badge" id="timerDisplay">30:00</span>
+        </div>
+        <button onclick="submitExam(false)" class="btn btn-danger fw-bold px-3">Final Submit</button>
+      </div>
+    </div>
+
+    <div class="container-fluid my-3">
+      <div class="row g-3">
+        <!-- Left Question Area -->
+        <div class="col-lg-9">
+          <div class="question-area p-3 shadow-sm">
+            <div>
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <span class="fw-bold text-primary fs-6">प्रश्न संख्या (Question No.) <span id="qNumLabel">1</span></span>
+                <span class="badge bg-light text-dark border">अंक: +<span id="qPosLabel">1</span> | ऋणात्मक: -<span id="qNegLabel">0</span></span>
+              </div>
+              <h5 class="fw-semibold lh-base mb-4" id="qTextDisplay">प्रश्न लोड हो रहा है...</h5>
+              <div id="optionsContainer"></div>
+            </div>
+
+            <div class="border-top pt-3 mt-4 d-flex justify-content-between flex-wrap gap-2">
+              <div class="d-flex gap-2">
+                <button type="button" onclick="markForReviewAndNext()" class="btn btn-outline-primary fw-semibold btn-sm px-3">
+                  Mark for Review & Next
+                </button>
+                <button type="button" onclick="clearResponse()" class="btn btn-outline-secondary fw-semibold btn-sm px-3">
+                  Clear Response
+                </button>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" onclick="prevQuestion()" class="btn btn-secondary btn-sm px-3">« Previous</button>
+                <button type="button" onclick="saveAndNext()" class="btn btn-success fw-bold px-4">Save & Next »</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Live Camera + Candidate + Question Palette -->
+        <div class="col-lg-3">
+          <div class="palette-panel p-3 shadow-sm">
+            <!-- Live Camera Feed -->
+            <div class="d-flex align-items-center gap-2 border-bottom pb-2 mb-2">
+              <div class="cam-box" style="width: 115px; height: 85px; flex-shrink:0;">
+                <span class="rec-dot">LIVE</span>
+                <video id="liveExamVideo" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover;"></video>
+              </div>
+              <div class="small">
+                <div class="fw-bold text-dark" id="sideCandName"></div>
+                <div class="text-muted" style="font-size:11px;">कैमरा निगरानी सक्रिय है</div>
+                <span class="badge bg-success mt-1" style="font-size:10px;">Proctoring ON</span>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="row g-1 small mb-2 pb-2 border-bottom" style="font-size: 11.5px;">
+              <div class="col-6"><span class="badge bg-success me-1" id="cntAnswered">0</span> Answered</div>
+              <div class="col-6"><span class="badge bg-danger me-1" id="cntNotAnswered">0</span> Not Answered</div>
+              <div class="col-6"><span class="badge bg-light text-dark border me-1" id="cntNotVisited">0</span> Not Visited</div>
+              <div class="col-6"><span class="badge me-1" style="background:#7c3aed;" id="cntMarked">0</span> Marked</div>
+            </div>
+
+            <div class="fw-bold small text-primary mb-2">Question Palette:</div>
+            <div class="d-flex flex-wrap gap-2" id="paletteGrid" style="max-height: 240px; overflow-y: auto;"></div>
+
+            <button onclick="submitExam(false)" class="btn btn-primary w-100 fw-bold mt-3">
+              <i class="fa-solid fa-paper-plane me-1"></i> परीक्षा सबमिट करें
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="snapCanvas" width="240" height="180" class="d-none"></canvas>
+
+  <script>
+    const regNo = sessionStorage.getItem("uppnl_exam_reg");
+    const dob = sessionStorage.getItem("uppnl_exam_dob");
+    if (!regNo || !dob) {
+      alert("कृपया पहले Candidate Login से लॉगिन करें।");
+      window.location.href = "/login.html";
+    }
+
+    let mediaStream = null;
+    let questions = [];
+    let examConfig = { title: "UPPNL ऑनलाइन परीक्षा", duration: 30, posMark: 1, negMark: 0 };
+    let candidateInfo = {};
+    let currentIndex = 0;
+    let answers = {};      // { qId: 'A' | 'B' | 'C' | 'D' }
+    let statusMap = {};    // { qId: 'not-visited' | 'not-answered' | 'answered' | 'marked' }
+    let proctorLogs = [];
+    let tabWarnings = 0;
+    let timerInterval = null;
+    let snapInterval = null;
+    let remainingSeconds = 1800;
+    let isSubmitted = false;
+
+    async function loadExamSetup() {
+      try {
+        const res = await fetch('/api/exam/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reg_no: regNo, dob: dob })
+        });
+        const data = await res.json();
+        if (!data.success) {
+          alert(data.error || "परीक्षा की अनुमति नहीं मिली है।");
+          window.location.href = "/login.html";
+          return;
+        }
+        questions = data.questions || [];
+        examConfig = data.config || examConfig;
+        candidateInfo = data.candidate || {};
+
+        if (!questions.length) {
+          alert("एडमिन द्वारा अभी प्रश्न अपलोड नहीं किए गए हैं।");
+          window.location.href = "/login.html";
+          return;
+        }
+
+        document.getElementById('preExamTitle').innerText = examConfig.title;
+        document.getElementById('preCandName').innerText = candidateInfo.full_name;
+        document.getElementById('preCandReg').innerText = candidateInfo.reg_no;
+        document.getElementById('preTotalQ').innerText = questions.length;
+        document.getElementById('preDuration').innerText = examConfig.duration;
+        document.getElementById('prePosMark').innerText = examConfig.posMark;
+        document.getElementById('preNegMark').innerText = examConfig.negMark;
+
+        questions.forEach(q => { statusMap[q.id] = 'not-visited'; });
+      } catch (e) {
+        alert("नेटवर्क त्रुटि");
+      }
+    }
+
+    async function initCamera() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 320, height: 240 }, audio: false });
+        document.getElementById('previewVideo').srcObject = mediaStream;
+        document.getElementById('camStatusText').className = "d-block text-success fw-bold mt-1";
+        document.getElementById('camStatusText').innerText = "✓ कैमरा सक्रिय है! अब आप परीक्षा शुरू कर सकते हैं।";
+        document.getElementById('startExamBtn').disabled = false;
+      } catch (err) {
+        alert("कैमरा एक्सेस नहीं मिल पाया! कृपया ब्राउज़र सेटिंग से Camera Permission Allow करें।");
+      }
+    }
+
+    function captureSnapshot(eventNote) {
+      if (!mediaStream) return;
+      try {
+        const video = document.getElementById('liveExamVideo');
+        const canvas = document.getElementById('snapCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imgData = canvas.toDataURL('image/jpeg', 0.45);
+        proctorLogs.push({
+          time: new Date().toLocaleTimeString('en-IN'),
+          note: eventNote,
+          img: imgData
+        });
+        if (proctorLogs.length > 12) proctorLogs.shift(); // Keep latest 12 snapshots
+      } catch (e) {}
+    }
+
+    function startExamNow() {
+      if (!mediaStream) return alert("पहले कैमरा चालू करें।");
+      document.getElementById('preExamScreen').classList.add('d-none');
+      document.getElementById('cbtMainScreen').classList.remove('d-none');
+
+      document.getElementById('liveExamVideo').srcObject = mediaStream;
+      document.getElementById('cbtExamName').innerText = examConfig.title;
+      document.getElementById('cbtCandName').innerText = candidateInfo.full_name;
+      document.getElementById('cbtCandReg').innerText = candidateInfo.reg_no;
+      document.getElementById('sideCandName').innerText = candidateInfo.full_name;
+      document.getElementById('qPosLabel').innerText = examConfig.posMark;
+      document.getElementById('qNegLabel').innerText = examConfig.negMark;
+
+      remainingSeconds = Number(examConfig.duration || 30) * 60;
+      startTimer();
+
+      setTimeout(() => captureSnapshot("Exam Started"), 1500);
+      snapInterval = setInterval(() => captureSnapshot("Auto Monitor"), 25000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && !isSubmitted) {
+          tabWarnings++;
+          document.getElementById('tabWarnCount').innerText = tabWarnings;
+          captureSnapshot(`Tab Switched Warning #${tabWarnings}`);
+          alert(`चेतावनी #${tabWarnings}: परीक्षा के दौरान टैब बदलना वर्जित है! आपकी गतिविधि रिकॉर्ड की जा रही है।`);
+        }
+      });
+
+      renderQuestion(0);
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        document.getElementById('timerDisplay').innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = questions[idx];
+      if (statusMap[q.id] === 'not-visited') {
+        statusMap[q.id] = 'not-answered';
+      }
+
+      document.getElementById('qNumLabel').innerText = idx + 1;
+      document.getElementById('qTextDisplay').innerText = q.q_text;
+
+      const opts = [
+        { key: 'A', text: q.opt_a },
+        { key: 'B', text: q.opt_b },
+        { key: 'C', text: q.opt_c },
+        { key: 'D', text: q.opt_d }
+      ];
+
+      document.getElementById('optionsContainer').innerHTML = opts.map(o => `
+        <div class="option-card ${answers[q.id] === o.key ? 'selected' : ''}" onclick="selectOption(${q.id}, '${o.key}')">
+          <input type="radio" name="qopt" ${answers[q.id] === o.key ? 'checked' : ''} style="transform:scale(1.2);">
+          <span><strong>(${o.key})</strong> ${o.text}</span>
+        </div>
+      `).join('');
+
+      updatePalette();
+    }
+
+    function selectOption(qId, optKey) {
+      answers[qId] = optKey;
+      renderQuestion(currentIndex);
+    }
+
+    function clearResponse() {
+      const q = questions[currentIndex];
+      delete answers[q.id];
+      statusMap[q.id] = 'not-answered';
+      renderQuestion(currentIndex);
+    }
+
+    function saveAndNext() {
+      const q = questions[currentIndex];
+      statusMap[q.id] = answers[q.id] ? 'answered' : 'not-answered';
+      if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
+      else updatePalette();
+    }
+
+    function markForReviewAndNext() {
+      const q = questions[currentIndex];
+      statusMap[q.id] = 'marked';
+      if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
+      else updatePalette();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    }
+
+    function updatePalette() {
+      let ans = 0, notAns = 0, notVis = 0, mark = 0;
+      document.getElementById('paletteGrid').innerHTML = questions.map((q, i) => {
+        const st = statusMap[q.id];
+        if (st === 'answered') ans++;
+        else if (st === 'not-answered') notAns++;
+        else if (st === 'marked') mark++;
+        else notVis++;
+
+        return `<button type="button" onclick="renderQuestion(${i})" class="q-btn ${st} ${i === currentIndex ? 'current' : ''}">${i + 1}</button>`;
+      }).join('');
+
+      document.getElementById('cntAnswered').innerText = ans;
+      document.getElementById('cntNotAnswered').innerText = notAns;
+      document.getElementById('cntNotVisited').innerText = notVis;
+      document.getElementById('cntMarked').innerText = mark;
+    }
+
+    async function submitExam(isAuto) {
+      if (isSubmitted) return;
+      if (!isAuto && !confirm("क्या आप वाकई अपनी परीक्षा फाइनल सबमिट करना चाहते हैं?")) return;
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      clearInterval(snapInterval);
+      captureSnapshot("Exam Submitted");
+
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+      }
+
+      try {
+        const res = await fetch('/api/exam/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reg_no: regNo,
+            dob: dob,
+            answers: answers,
+            tab_warnings: tabWarnings,
+            proctor_logs: proctorLogs
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert("आपकी परीक्षा सफलतापूर्वक सबमिट हो गई है! एडमिन द्वारा रिजल्ट जारी होने पर आप अपने डैशबोर्ड से स्कोर देख सकेंगे।");
+          window.location.href = "/login.html";
+        } else {
+          alert(data.error || "सबमिट करने में त्रुटि हुई");
+        }
+      } catch (e) {
+        alert("नेटवर्क त्रुटि");
+      }
+    }
+
+    loadExamSetup();
+  </script>
+</body>
+</html>
