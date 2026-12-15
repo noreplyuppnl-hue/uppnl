@@ -42,6 +42,7 @@
   </header>
 
   <div class="container">
+    <!-- 5 STEP TABS -->
     <div class="step-bar">
       <div class="step-pill active" id="tab1">भाग-1: पद व संपर्क</div>
       <div class="step-pill" id="tab2">भाग-2: व्यक्तिगत विवरण</div>
@@ -52,12 +53,12 @@
 
     <div class="info-banner">
       <i class="fa-solid fa-circle-info me-1 text-primary"></i>
-      <strong>महत्वपूर्ण निर्देश:</strong> सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पंजीकरण सबमिट करने के पश्चात <strong>कैंडिडेट लॉगिन</strong> से आवेदन शुल्क का भुगतान करें।
+      <strong>महत्वपूर्ण निर्देश:</strong> सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पंजीकरण पूर्ण होते ही आपके रजिस्टर्ड मोबाइल नंबर पर SMS भेज दिया जाएगा।
     </div>
 
     <form id="registrationForm" onsubmit="return false;">
 
-      <!-- भाग-1 -->
+      <!-- ==================== भाग-1: आवेदन पद एवं संपर्क विवरण ==================== -->
       <div id="stepPanel1" class="step-panel">
         <div class="section-card">
           <div class="section-head">भाग-1: आवेदन पद एवं संपर्क विवरण (Post &amp; Contact Details)</div>
@@ -77,7 +78,7 @@
                 <input type="text" id="aadhaar" class="form-control" maxlength="12" pattern="\d{12}" placeholder="12 अंकों का आधार नंबर दर्ज करें" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label">सक्रिय मोबाइल नंबर (10 अंक) <span class="req">*</span></label>
+                <label class="form-label">सक्रिय मोबाइल नंबर (10 अंक - SMS हेतु) <span class="req">*</span></label>
                 <input type="tel" id="mobile" class="form-control" maxlength="10" pattern="\d{10}" placeholder="अपना 10 अंकों का मोबाइल नंबर लिखें" required>
               </div>
               <div class="col-md-6">
@@ -95,7 +96,7 @@
         </div>
       </div>
 
-      <!-- भाग-2 -->
+      <!-- ==================== भाग-2: अभ्यर्थी का व्यक्तिगत विवरण ==================== -->
       <div id="stepPanel2" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-2: अभ्यर्थी का व्यक्तिगत विवरण (Personal Details)</div>
@@ -167,7 +168,7 @@
         </div>
       </div>
 
-      <!-- भाग-3 -->
+      <!-- ==================== भाग-3: निवास एवं पत्राचार पता ==================== -->
       <div id="stepPanel3" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-3: निवास एवं पत्राचार पता (Address &amp; Domicile Details)</div>
@@ -216,7 +217,7 @@
         </div>
       </div>
 
-      <!-- भाग-4 -->
+      <!-- ==================== भाग-4: शैक्षणिक योग्यता विवरण ==================== -->
       <div id="stepPanel4" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-4: शैक्षणिक योग्यता विवरण (Educational Qualification)</div>
@@ -280,7 +281,7 @@
         </div>
       </div>
 
-      <!-- भाग-5 -->
+      <!-- ==================== भाग-5: फ़ोटो, हस्ताक्षर एवं सबमिट ==================== -->
       <div id="stepPanel5" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-5: नवीनतम फ़ोटो, हस्ताक्षर अपलोड एवं अंतिम सबमिट</div>
@@ -341,13 +342,16 @@
           <h5 class="modal-title fw-bold"><i class="fa-solid fa-circle-check me-2"></i>पंजीकरण सफलतापूर्वक पूर्ण हुआ!</h5>
         </div>
         <div class="modal-body text-center p-4">
-          <p class="mb-2">आपका ऑनलाइन पंजीकरण सफलतापूर्वक दर्ज कर लिया गया है। कृपया अपनी पंजीकरण संख्या सुरक्षित नोट कर लें:</p>
+          <p class="mb-2" id="smsStatusAlert">आपका ऑनलाइन पंजीकरण सफलतापूर्वक दर्ज कर लिया गया है और आपके मोबाइल नंबर पर SMS भेज दिया गया है।</p>
           <div class="p-3 bg-light border rounded my-3">
             <div class="small text-muted">पंजीकरण संख्या (Registration Number)</div>
             <h3 class="fw-bold text-primary mb-0" id="modalRegNo">UP202600110</h3>
           </div>
           <p class="small text-danger fw-semibold mb-3">अगला चरण: कृपया कैंडिडेट लॉगिन पर जाकर आवेदन शुल्क (₹<span id="modalFee">1000</span>) जमा करें।</p>
-          <a href="/login.html" class="btn btn-primary fw-bold w-100 py-2">अभी कैंडिडेट लॉगिन करें और शुल्क जमा करें →</a>
+          <a href="/login.html" class="btn btn-primary fw-bold w-100 py-2 mb-2">अभी कैंडिडेट लॉगिन करें और शुल्क जमा करें →</a>
+          <a id="waShareBtn" href="#" target="_blank" class="btn btn-outline-success btn-sm fw-bold w-100">
+            <i class="fa-brands fa-whatsapp me-1"></i> विवरण अपने WhatsApp पर सेव करें
+          </a>
         </div>
       </div>
     </div>
@@ -477,15 +481,19 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> सबमिट हो रहा है...';
 
+      const mob = document.getElementById("mobile").value.trim();
+      const candName = document.getElementById("full_name").value.trim().toUpperCase();
+      const dobVal = document.getElementById("dob").value.trim();
+
       const payload = {
         scheme_name: document.getElementById("scheme_name").value.trim(),
         aadhaar: document.getElementById("aadhaar").value.trim(),
-        mobile: document.getElementById("mobile").value.trim(),
+        mobile: mob,
         email: document.getElementById("email").value.trim(),
-        full_name: document.getElementById("full_name").value.trim().toUpperCase(),
+        full_name: candName,
         father_name: document.getElementById("father_name").value.trim().toUpperCase(),
         mother_name: document.getElementById("mother_name").value.trim().toUpperCase(),
-        dob: document.getElementById("dob").value.trim(),
+        dob: dobVal,
         gender: document.getElementById("gender").value,
         category: document.getElementById("category").value,
         sub_category: document.getElementById("sub_category").value,
@@ -519,6 +527,12 @@
         if (data.success) {
           document.getElementById("modalRegNo").textContent = data.reg_no;
           document.getElementById("modalFee").textContent = data.fee_amount || "1000";
+          document.getElementById("smsStatusAlert").textContent =
+            `आपका पंजीकरण पूर्ण हो गया है तथा मोबाइल नंबर ${mob} पर पंजीकरण संदेश (SMS) भेज दिया गया है।`;
+
+          const waText = `भारतीय पशुपालन निगम लिमिटेड - पंजीकरण विवरण%0Aनाम: ${candName}%0Aरजिस्ट्रेशन नंबर: ${data.reg_no}%0Aजन्म तिथि: ${dobVal}%0Aआवेदन शुल्क: ₹${data.fee_amount}%0Aलॉगिन लिंक: ${window.location.origin}/login.html`;
+          document.getElementById("waShareBtn").href = `https://wa.me/91${mob}?text=${waText}`;
+
           const modal = new bootstrap.Modal(document.getElementById("successModal"));
           modal.show();
         } else {
