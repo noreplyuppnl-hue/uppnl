@@ -3,201 +3,384 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>मास्टर एडमिन पैनल (CMS) - भारतीय पशुपालन निगम लिमिटेड</title>
+  <title>मास्टर एडमिन पैनल (Full CMS) - भारतीय पशुपालन निगम लिमिटेड</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <style>
-    body { background: #f1f5f9; font-family: 'Segoe UI', sans-serif; }
-    .admin-header { background: #0b3d75; color: #fff; padding: 14px 0; border-bottom: 4px solid #f97316; }
+    body { background: #f1f5f9; font-family: 'Segoe UI', Tahoma, sans-serif; color: #1e293b; }
+    .admin-header { background: linear-gradient(90deg, #072f5f 0%, #0b4a8f 100%); color: #fff; padding: 14px 0; border-bottom: 4px solid #f97316; position: sticky; top: 0; z-index: 1020; }
+    .nav-pills .nav-link { font-weight: 700; color: #334155; background: #fff; border: 1px solid #cbd5e1; margin-right: 6px; margin-bottom: 6px; border-radius: 8px; }
+    .nav-pills .nav-link.active { background: #0b4a8f; color: #fff; border-color: #0b4a8f; }
     .card-box { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .section-title { color: #0284c7; font-weight: 700; font-size: 18px; }
+    .section-title { color: #0b4a8f; font-weight: 700; font-size: 17px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 16px; }
+    .logo-preview-box { width: 72px; height: 72px; border: 1px dashed #94a3b8; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8fafc; }
+    .logo-preview-box img { width: 100%; height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
 
   <!-- ADMIN LOGIN SCREEN -->
   <div id="adminLoginBox" class="container py-5">
-    <div class="card shadow mx-auto p-4 border-0" style="max-width: 400px;">
-      <h5 class="fw-bold text-center text-primary mb-3"><i class="fa-solid fa-user-shield me-2"></i>मास्टर एडमिन लॉगिन</h5>
-      <input type="password" id="adminPassInput" class="form-control mb-3" placeholder="एडमिन पासवर्ड दर्ज करें (admin123)">
-      <button type="button" onclick="loginAdmin()" class="btn btn-primary w-100 fw-bold">लॉगिन करें</button>
+    <div class="card shadow-lg mx-auto p-4 border-0" style="max-width: 410px;">
+      <div class="text-center mb-3">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white mb-2" style="width:54px;height:54px;font-size:22px;">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h5 class="fw-bold text-primary mb-0">मास्टर एडमिन पैनल (CMS)</h5>
+        <small class="text-muted">पूरी वेबसाइट, पेमेंट, नोटिस, एडमिट कार्ड और परीक्षा नियंत्रण</small>
+      </div>
+      <input type="password" id="adminPassInput" class="form-control mb-3" placeholder="एडमिन पासवर्ड दर्ज करें (admin123)" onkeydown="if(event.key==='Enter') loginAdmin()">
+      <button type="button" onclick="loginAdmin()" class="btn btn-primary w-100 fw-bold py-2">लॉगिन करें</button>
     </div>
   </div>
 
   <!-- MAIN ADMIN DASHBOARD -->
   <div id="adminDashboard" class="d-none">
-    <header class="admin-header mb-4">
-      <div class="container d-flex justify-content-between align-items-center">
-        <h5 class="fw-bold mb-0"><i class="fa-solid fa-sliders me-2"></i>मास्टर एडमिन पैनल (CMS) - BPNL</h5>
+    <header class="admin-header mb-3">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-sliders fs-5 text-warning"></i>
+          <h5 class="fw-bold mb-0">मास्टर एडमिन पैनल (Full Website CMS)</h5>
+        </div>
         <div class="d-flex gap-2">
+          <button type="button" onclick="saveAllSettings()" class="btn btn-success btn-sm fw-bold px-3">
+            <i class="fa-solid fa-floppy-disk me-1"></i> सभी सेटिंग सेव करें
+          </button>
           <a href="/" target="_blank" class="btn btn-light btn-sm fw-bold">वेबसाइट देखें</a>
           <button type="button" onclick="logoutAdmin()" class="btn btn-danger btn-sm fw-bold">लॉगआउट</button>
         </div>
       </div>
     </header>
 
-    <div class="container">
+    <div class="container pb-5">
 
-      <!-- 1. PAYTM BUSINESS (3 ACCOUNTS), FEE & SCHEMES -->
-      <div class="card-box">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div class="section-title"><i class="fa-solid fa-wallet me-2"></i>Paytm Business (3 Accounts), आवेदन शुल्क और पद प्रबंधन</div>
-          <button type="button" onclick="saveSettings()" class="btn btn-success fw-bold px-4">सभी सेटिंग सेव करें</button>
-        </div>
+      <!-- NAVIGATION TABS -->
+      <ul class="nav nav-pills mb-3" id="cmsTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabWebsite" type="button">
+            <i class="fa-solid fa-globe me-1"></i> 1. वेबसाइट डिज़ाइन, लोगो व सामग्री
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabNotices" type="button">
+            <i class="fa-solid fa-bullhorn me-1"></i> 2. नोटिस व लेटेस्ट अपडेट
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabPaytm" type="button">
+            <i class="fa-solid fa-wallet me-1"></i> 3. Paytm Business, शुल्क व पद
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabExam" type="button">
+            <i class="fa-solid fa-laptop-code me-1"></i> 4. ऑनलाइन परीक्षा व प्रश्न बैंक
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabCandidates" type="button">
+            <i class="fa-solid fa-users me-1"></i> 5. अभ्यर्थी, एडमिट कार्ड व रिजल्ट
+          </button>
+        </li>
+      </ul>
 
-        <div class="row g-3 mb-4">
-          <div class="col-md-4">
-            <label class="form-label fw-bold small">आवेदन शुल्क राशि (₹)</label>
-            <input type="number" id="formFee" class="form-control" value="1000">
-          </div>
-          <div class="col-md-4">
-            <label class="form-label fw-bold small text-primary">Paytm Business Account Mode</label>
-            <select id="ptmMode" class="form-select border-primary">
-              <option value="rotate">Auto Rotate (1 → 2 → 3 तीनों में बराबर)</option>
-              <option value="1">केवल Paytm Account 1</option>
-              <option value="2">केवल Paytm Account 2</option>
-              <option value="3">केवल Paytm Account 3</option>
-            </select>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label fw-bold small">Backup Paytm UPI ID</label>
-            <input type="text" id="backupUpi" class="form-control" value="9520063490@ptsbi">
-          </div>
-        </div>
+      <div class="tab-content">
 
-        <div class="row g-3 mb-4">
-          <!-- Account 1 -->
-          <div class="col-md-4">
-            <div class="border border-primary rounded p-3 h-100">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold text-primary">Paytm Account 1</span>
-                <span class="badge bg-primary" id="totAcc1">₹0</span>
+        <!-- ==================== TAB 1: FULL WEBSITE CONTENT & BRANDING ==================== -->
+        <div class="tab-pane fade show active" id="tabWebsite">
+          <div class="card-box">
+            <div class="section-title"><i class="fa-solid fa-building-columns me-2"></i>संस्थान की पहचान, लोगो (Logo) और संपर्क सूत्र</div>
+            <div class="row g-3 align-items-center mb-3">
+              <div class="col-md-5">
+                <label class="form-label fw-bold small">संस्थान का मुख्य नाम (Hindi Title)</label>
+                <input type="text" id="orgName" class="form-control" value="भारतीय पशुपालन निगम लिमिटेड">
               </div>
-              <input type="text" id="ptm1Label" class="form-control form-control-sm mb-2" placeholder="Account 1 Name">
-              <input type="text" id="ptm1Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
-              <input type="password" id="ptm1Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
-              <input type="text" id="ptm1Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+              <div class="col-md-4">
+                <label class="form-label fw-bold small">उप-शीर्षक / टैगलाइन (Sub-Title)</label>
+                <input type="text" id="orgSubtitle" class="form-control" value="पशुपालन, डेयरी विकास एवं स्वरोजगार प्रशिक्षण पोर्टल">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">संक्षिप्त नाम (Short Code)</label>
+                <input type="text" id="orgShort" class="form-control" value="BPNL">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold small">वेबसाइट लोगो अपलोड करें या URL डालें</label>
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="logo-preview-box" id="logoPreviewBox"><span class="small text-muted">Logo</span></div>
+                  <div class="flex-grow-1">
+                    <input type="file" accept="image/*" class="form-control form-control-sm mb-1" onchange="handleLogoUpload(this)">
+                    <input type="text" id="logoUrl" class="form-control form-control-sm" placeholder="या Logo Image URL / Base64">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold small">होमपेज मुख्य बैनर इमेज अपलोड / URL</label>
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="logo-preview-box" id="bannerPreviewBox"><span class="small text-muted">Banner</span></div>
+                  <div class="flex-grow-1">
+                    <input type="file" accept="image/*" class="form-control form-control-sm mb-1" onchange="handleBannerUpload(this)">
+                    <input type="text" id="bannerUrl" class="form-control form-control-sm" placeholder="या Banner Image URL / Base64">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">हेल्पलाइन मोबाइल नंबर</label>
+                <input type="text" id="helplinePhone" class="form-control" value="+91 95200 63490">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">सहायता समय (Timing)</label>
+                <input type="text" id="helplineTime" class="form-control" value="प्रातः 10:00 से सायं 06:00 तक">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">आधिकारिक ईमेल आईडी</label>
+                <input type="email" id="contactEmail" class="form-control" value="info@uppnl.in">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">मुख्यालय पता (Address)</label>
+                <input type="text" id="officeAddress" class="form-control" value="लखनऊ, उत्तर प्रदेश">
+              </div>
             </div>
           </div>
 
-          <!-- Account 2 -->
-          <div class="col-md-4">
-            <div class="border border-success rounded p-3 h-100">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold text-success">Paytm Account 2</span>
-                <span class="badge bg-success" id="totAcc2">₹0</span>
+          <div class="card-box">
+            <div class="section-title"><i class="fa-solid fa-file-lines me-2"></i>होमपेज अनुभाग, स्क्रॉलिंग पट्टी (Marquee) और महत्वपूर्ण तिथियां</div>
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label class="form-label fw-bold small text-danger">चलती हुई सूचना पट्टी (Top Marquee Ticker Text)</label>
+                <input type="text" id="marqueeText" class="form-control" value="ऑनलाइन पंजीकरण एवं आवेदन प्रक्रिया 2026-27 प्रारंभ हो चुकी है। अंतिम तिथि से पूर्व अपना आवेदन पूर्ण करें।">
               </div>
-              <input type="text" id="ptm2Label" class="form-control form-control-sm mb-2" placeholder="Account 2 Name">
-              <input type="text" id="ptm2Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
-              <input type="password" id="ptm2Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
-              <input type="text" id="ptm2Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
-            </div>
-          </div>
-
-          <!-- Account 3 -->
-          <div class="col-md-4">
-            <div class="border border-warning rounded p-3 h-100">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold text-warning">Paytm Account 3</span>
-                <span class="badge bg-warning text-dark" id="totAcc3">₹0</span>
+              <div class="col-md-6">
+                <label class="form-label fw-bold small">निगम के बारे में (About Us विवरण)</label>
+                <textarea id="aboutText" class="form-control" rows="4">भारतीय पशुपालन निगम लिमिटेड ग्रामीण एवं शहरी क्षेत्रों में पशुपालन, डेयरी उद्यमिता, कृत्रिम गर्भाधान एवं पशु स्वास्थ्य सेवाओं के विस्तार हेतु युवाओं को प्रशिक्षण एवं स्वरोजगार के अवसर प्रदान करता है।</textarea>
               </div>
-              <input type="text" id="ptm3Label" class="form-control form-control-sm mb-2" placeholder="Account 3 Name">
-              <input type="text" id="ptm3Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
-              <input type="password" id="ptm3Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
-              <input type="text" id="ptm3Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+              <div class="col-md-6">
+                <label class="form-label fw-bold small">पात्रता एवं चयन प्रक्रिया (Eligibility &amp; Selection)</label>
+                <textarea id="eligibilityText" class="form-control" rows="4">न्यूनतम शैक्षणिक योग्यता हाईस्कूल (10वीं) / इंटरमीडिएट (12वीं) उत्तीर्ण। आयु सीमा 18 से 40 वर्ष। चयन ऑनलाइन CBT परीक्षा एवं दस्तावेज़ सत्यापन के आधार पर किया जाएगा।</textarea>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">आवेदन प्रारंभ तिथि</label>
+                <input type="text" id="dateStart" class="form-control" value="01 दिसंबर 2026">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">आवेदन अंतिम तिथि</label>
+                <input type="text" id="dateEnd" class="form-control" value="31 जनवरी 2027">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">प्रवेश पत्र (Admit Card) तिथि</label>
+                <input type="text" id="dateAdmit" class="form-control" value="परीक्षा से 7 दिन पूर्व">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">संभावित परीक्षा तिथि</label>
+                <input type="text" id="dateExam" class="form-control" value="फरवरी 2027">
+              </div>
+              <div class="col-md-12">
+                <label class="form-label fw-bold small">फुटर कॉपीराइट टेक्स्ट (Footer Text)</label>
+                <input type="text" id="footerText" class="form-control" value="© 2026-27 भारतीय पशुपालन निगम लिमिटेड। सर्वाधिकार सुरक्षित।">
+              </div>
             </div>
+            <button type="button" onclick="saveAllSettings()" class="btn btn-success fw-bold px-4 mt-3">
+              <i class="fa-solid fa-check me-1"></i> वेबसाइट बदलाव सेव करें
+            </button>
           </div>
         </div>
 
-        <div class="row g-3 mb-3">
-          <div class="col-md-4">
-            <label class="form-label fw-bold small">संस्थान का नाम (Website Title)</label>
-            <input type="text" id="orgName" class="form-control" value="भारतीय पशुपालन निगम लिमिटेड">
-          </div>
-          <div class="col-md-4">
-            <label class="form-label fw-bold small">ऑनलाइन परीक्षा का शीर्षक</label>
-            <input type="text" id="examTitle" class="form-control" value="BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27">
-          </div>
-          <div class="col-md-2">
-            <label class="form-label fw-bold small">परीक्षा समय (मिनट)</label>
-            <input type="number" id="examDuration" class="form-control" value="30">
-          </div>
-          <div class="col-md-2">
-            <label class="form-label fw-bold small">सही अंक (+)</label>
-            <input type="number" id="examPosMark" class="form-control" value="1">
+        <!-- ==================== TAB 2: NOTICES & UPDATES ==================== -->
+        <div class="tab-pane fade" id="tabNotices">
+          <div class="card-box">
+            <div class="section-title"><i class="fa-solid fa-bullhorn me-2"></i>नया नोटिस / विज्ञप्ति जोड़ें (Homepage Notice Board)</div>
+            <div class="row g-2 align-items-end mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold small">नोटिस शीर्षक (Notice Title)</label>
+                <input type="text" id="noticeTitle" class="form-control" placeholder="जैसे: पशुपालन प्रशिक्षण योजना 2026-27 हेतु ऑनलाइन आवेदन सूचना">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-bold small">लिंक (URL)</label>
+                <input type="text" id="noticeLink" class="form-control" value="/apply.html">
+              </div>
+              <div class="col-md-1">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="noticeIsNew" checked>
+                  <label class="form-check-label small fw-bold" for="noticeIsNew">NEW</label>
+                </div>
+              </div>
+              <div class="col-md-2">
+                <button type="button" onclick="addNotice()" class="btn btn-primary w-100 fw-bold">+ जोड़ें</button>
+              </div>
+            </div>
+            <div id="noticesListBox" class="table-responsive"></div>
           </div>
         </div>
 
-        <div class="mb-3">
-          <label class="form-label fw-bold text-success small">आवेदित पद / योजनाएं (हर लाइन में एक)</label>
-          <textarea id="schemesList" class="form-control" rows="4">पशुपालक सेवा केंद्र संचालक
+        <!-- ==================== TAB 3: PAYTM BUSINESS, FEE & SCHEMES ==================== -->
+        <div class="tab-pane fade" id="tabPaytm">
+          <div class="card-box">
+            <div class="section-title"><i class="fa-solid fa-wallet me-2"></i>Paytm Business (3 Accounts), आवेदन शुल्क और पद प्रबंधन</div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label fw-bold small">आवेदन शुल्क राशि (₹)</label>
+                <input type="number" id="formFee" class="form-control" value="1000">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-bold small text-primary">Paytm Business Account Mode</label>
+                <select id="ptmMode" class="form-select border-primary">
+                  <option value="rotate">Auto Rotate (1 → 2 → 3 तीनों में बराबर)</option>
+                  <option value="1">केवल Paytm Account 1</option>
+                  <option value="2">केवल Paytm Account 2</option>
+                  <option value="3">केवल Paytm Account 3</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-bold small">Backup Paytm UPI ID</label>
+                <input type="text" id="backupUpi" class="form-control" value="9520063490@ptsbi">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="border border-primary rounded p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold text-primary">Paytm Account 1</span>
+                    <span class="badge bg-primary" id="totAcc1">₹0</span>
+                  </div>
+                  <input type="text" id="ptm1Label" class="form-control form-control-sm mb-2" placeholder="Account 1 Name">
+                  <input type="text" id="ptm1Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
+                  <input type="password" id="ptm1Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
+                  <input type="text" id="ptm1Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="border border-success rounded p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold text-success">Paytm Account 2</span>
+                    <span class="badge bg-success" id="totAcc2">₹0</span>
+                  </div>
+                  <input type="text" id="ptm2Label" class="form-control form-control-sm mb-2" placeholder="Account 2 Name">
+                  <input type="text" id="ptm2Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
+                  <input type="password" id="ptm2Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
+                  <input type="text" id="ptm2Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="border border-warning rounded p-3 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold text-warning">Paytm Account 3</span>
+                    <span class="badge bg-warning text-dark" id="totAcc3">₹0</span>
+                  </div>
+                  <input type="text" id="ptm3Label" class="form-control form-control-sm mb-2" placeholder="Account 3 Name">
+                  <input type="text" id="ptm3Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
+                  <input type="password" id="ptm3Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
+                  <input type="text" id="ptm3Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold text-success small">आवेदित पद / योजनाएं (हर लाइन में एक)</label>
+              <textarea id="schemesList" class="form-control" rows="4">पशुपालक सेवा केंद्र संचालक
 डेयरी उद्यमिता विकास प्रशिक्षण
 पशु आहार सर्वेक्षण एवं वितरण</textarea>
-        </div>
+            </div>
 
-        <button type="button" onclick="saveSettings()" class="btn btn-success w-100 fw-bold py-2">सेव करें</button>
-      </div>
-
-      <!-- 2. EXAM QUESTIONS MANAGEMENT -->
-      <div class="card-box">
-        <div class="section-title mb-3"><i class="fa-solid fa-file-circle-question me-2"></i>ऑनलाइन परीक्षा प्रश्न बैंक (Exam Questions)</div>
-        <div class="row g-2 mb-3">
-          <div class="col-md-12">
-            <input type="text" id="qText" class="form-control" placeholder="प्रश्न लिखें (Question Text)">
-          </div>
-          <div class="col-md-3"><input type="text" id="optA" class="form-control form-control-sm" placeholder="विकल्प A"></div>
-          <div class="col-md-3"><input type="text" id="optB" class="form-control form-control-sm" placeholder="विकल्प B"></div>
-          <div class="col-md-3"><input type="text" id="optC" class="form-control form-control-sm" placeholder="विकल्प C"></div>
-          <div class="col-md-3"><input type="text" id="optD" class="form-control form-control-sm" placeholder="विकल्प D"></div>
-          <div class="col-md-3">
-            <select id="correctOpt" class="form-select form-select-sm">
-              <option value="A">सही उत्तर: A</option>
-              <option value="B">सही उत्तर: B</option>
-              <option value="C">सही उत्तर: C</option>
-              <option value="D">सही उत्तर: D</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <button type="button" onclick="addQuestion()" class="btn btn-primary btn-sm w-100 fw-bold">+ प्रश्न जोड़ें</button>
+            <button type="button" onclick="saveAllSettings()" class="btn btn-success w-100 fw-bold py-2">Paytm व पद सेटिंग सेव करें</button>
           </div>
         </div>
-        <div id="questionsListBox" class="table-responsive"></div>
-      </div>
 
-      <!-- 3. CANDIDATE APPLICATIONS & TEST CONTROL -->
-      <div class="card-box">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <div class="section-title"><i class="fa-solid fa-users me-2"></i>पंजीकृत अभ्यर्थी, Paytm भुगतान, एडमिट कार्ड व परीक्षा नियंत्रण</div>
-          <button type="button" onclick="loadApplications()" class="btn btn-outline-primary btn-sm fw-bold">रिफ्रेश करें</button>
-        </div>
-        <div class="table-responsive">
-          <table class="table table-bordered table-hover align-middle small">
-            <thead class="table-dark">
-              <tr>
-                <th>Reg No / DOB</th>
-                <th>नाम / पिता / पद</th>
-                <th>Paytm शुल्क / UTR</th>
-                <th>एडमिट कार्ड</th>
-                <th>ऑनलाइन परीक्षा / परिणाम</th>
-                <th>एक्शन</th>
-              </tr>
-            </thead>
-            <tbody id="appsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
+        <!-- ==================== TAB 4: EXAM SETTINGS & QUESTION BANK ==================== -->
+        <div class="tab-pane fade" id="tabExam">
+          <div class="card-box">
+            <div class="section-title"><i class="fa-solid fa-clock me-2"></i>ऑनलाइन परीक्षा (CBT) नियम व समय सेटिंग्स</div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold small">ऑनलाइन परीक्षा का शीर्षक</label>
+                <input type="text" id="examTitle" class="form-control" value="BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27">
+              </div>
+              <div class="col-md-2">
+                <label class="form-label fw-bold small">समय (मिनट)</label>
+                <input type="number" id="examDuration" class="form-control" value="30">
+              </div>
+              <div class="col-md-2">
+                <label class="form-label fw-bold small">सही उत्तर अंक (+)</label>
+                <input type="number" step="0.25" id="examPosMark" class="form-control" value="1">
+              </div>
+              <div class="col-md-2">
+                <label class="form-label fw-bold small">गलत उत्तर कटौती (-)</label>
+                <input type="number" step="0.25" id="examNegMark" class="form-control" value="0">
+              </div>
+            </div>
+            <button type="button" onclick="saveAllSettings()" class="btn btn-success btn-sm fw-bold px-4">परीक्षा सेटिंग सेव करें</button>
+          </div>
 
+          <div class="card-box">
+            <div class="section-title"><i class="fa-solid fa-file-circle-question me-2"></i>प्रश्न बैंक प्रबंधन (Add / Delete Exam Questions)</div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-12">
+                <input type="text" id="qText" class="form-control" placeholder="प्रश्न लिखें (Question Text)">
+              </div>
+              <div class="col-md-3"><input type="text" id="optA" class="form-control form-control-sm" placeholder="विकल्प A"></div>
+              <div class="col-md-3"><input type="text" id="optB" class="form-control form-control-sm" placeholder="विकल्प B"></div>
+              <div class="col-md-3"><input type="text" id="optC" class="form-control form-control-sm" placeholder="विकल्प C"></div>
+              <div class="col-md-3"><input type="text" id="optD" class="form-control form-control-sm" placeholder="विकल्प D"></div>
+              <div class="col-md-3">
+                <select id="correctOpt" class="form-select form-select-sm">
+                  <option value="A">सही उत्तर: A</option>
+                  <option value="B">सही उत्तर: B</option>
+                  <option value="C">सही उत्तर: C</option>
+                  <option value="D">सही उत्तर: D</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <button type="button" onclick="addQuestion()" class="btn btn-primary btn-sm w-100 fw-bold">+ नया प्रश्न जोड़ें</button>
+              </div>
+            </div>
+            <div id="questionsListBox" class="table-responsive"></div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 5: CANDIDATES, ADMIT CARD & RESULTS ==================== -->
+        <div class="tab-pane fade" id="tabCandidates">
+          <div class="card-box">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div class="section-title mb-0 border-0"><i class="fa-solid fa-users me-2"></i>पंजीकृत अभ्यर्थी, Paytm भुगतान, एडमिट कार्ड व परीक्षा नियंत्रण</div>
+              <div class="d-flex gap-2">
+                <input type="text" id="candSearchInput" onkeyup="filterCandidates()" class="form-control form-control-sm" placeholder="नाम या Reg No खोजें...">
+                <button type="button" onclick="loadApplications()" class="btn btn-outline-primary btn-sm fw-bold">रिफ्रेश</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-dark">
+                  <tr>
+                    <th>फ़ोटो / Reg No</th>
+                    <th>नाम / पिता / मोबाइल / पद</th>
+                    <th>Paytm शुल्क / UTR</th>
+                    <th>एडमिट कार्ड</th>
+                    <th>ऑनलाइन परीक्षा / परिणाम</th>
+                    <th>एक्शन</th>
+                  </tr>
+                </thead>
+                <tbody id="appsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     let adminPass = sessionStorage.getItem("uppnl_admin_pass") || "";
     let cachedContent = {};
+    let allApplications = [];
 
     window.addEventListener("DOMContentLoaded", () => {
-      if (adminPass) {
-        showDashboard();
-      }
+      if (adminPass) showDashboard();
     });
 
     function loginAdmin() {
@@ -217,8 +400,43 @@
       document.getElementById("adminLoginBox").classList.add("d-none");
       document.getElementById("adminDashboard").classList.remove("d-none");
       await loadSettings();
+      await loadNotices();
       await loadQuestions();
       await loadApplications();
+    }
+
+    function handleLogoUpload(input) {
+      compressAndSet(input, "logoUrl", "logoPreviewBox", 180, 180);
+    }
+
+    function handleBannerUpload(input) {
+      compressAndSet(input, "bannerUrl", "bannerPreviewBox", 900, 340);
+    }
+
+    function compressAndSet(input, targetInputId, previewBoxId, maxW, maxH) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxW || h > maxH) {
+            const r = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * r);
+            h = Math.round(h * r);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/png", 0.85);
+          document.getElementById(targetInputId).value = dataUrl;
+          document.getElementById(previewBoxId).innerHTML = `<img src="${dataUrl}" alt="Preview">`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     async function loadSettings() {
@@ -227,13 +445,32 @@
       if (data.success && data.content) {
         const c = data.content;
         cachedContent = c;
+
+        document.getElementById("orgName").value = c.orgName || "भारतीय पशुपालन निगम लिमिटेड";
+        document.getElementById("orgSubtitle").value = c.orgSubtitle || "पशुपालन, डेयरी विकास एवं स्वरोजगार प्रशिक्षण पोर्टल";
+        document.getElementById("orgShort").value = c.orgShort || "BPNL";
+        document.getElementById("logoUrl").value = c.logoUrl || "";
+        if (c.logoUrl) document.getElementById("logoPreviewBox").innerHTML = `<img src="${c.logoUrl}" alt="Logo">`;
+        document.getElementById("bannerUrl").value = c.bannerUrl || "";
+        if (c.bannerUrl) document.getElementById("bannerPreviewBox").innerHTML = `<img src="${c.bannerUrl}" alt="Banner">`;
+
+        document.getElementById("helplinePhone").value = c.helplinePhone || "+91 95200 63490";
+        document.getElementById("helplineTime").value = c.helplineTime || "प्रातः 10:00 से सायं 06:00 तक";
+        document.getElementById("contactEmail").value = c.contactEmail || "info@uppnl.in";
+        document.getElementById("officeAddress").value = c.officeAddress || "लखनऊ, उत्तर प्रदेश";
+
+        document.getElementById("marqueeText").value = c.marqueeText || "";
+        document.getElementById("aboutText").value = c.aboutText || "";
+        document.getElementById("eligibilityText").value = c.eligibilityText || "";
+        document.getElementById("dateStart").value = c.dateStart || "01 दिसंबर 2026";
+        document.getElementById("dateEnd").value = c.dateEnd || "31 जनवरी 2027";
+        document.getElementById("dateAdmit").value = c.dateAdmit || "परीक्षा से 7 दिन पूर्व";
+        document.getElementById("dateExam").value = c.dateExam || "फरवरी 2027";
+        document.getElementById("footerText").value = c.footerText || "© 2026-27 भारतीय पशुपालन निगम लिमिटेड। सर्वाधिकार सुरक्षित।";
+
         document.getElementById("formFee").value = c.formFee || "1000";
         document.getElementById("ptmMode").value = c.ptm_mode || "rotate";
         document.getElementById("backupUpi").value = c.backupUpi || "9520063490@ptsbi";
-        document.getElementById("orgName").value = c.orgName || "भारतीय पशुपालन निगम लिमिटेड";
-        document.getElementById("examTitle").value = c.examTitle || "BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27";
-        document.getElementById("examDuration").value = c.examDuration || "30";
-        document.getElementById("examPosMark").value = c.examPosMark || "1";
 
         document.getElementById("ptm1Label").value = c.ptm1_label || "Account 1";
         document.getElementById("ptm1Mid").value = c.ptm1_mid || "";
@@ -250,13 +487,18 @@
         document.getElementById("ptm3Key").value = c.ptm3_key || "";
         document.getElementById("ptm3Upi").value = c.ptm3_upi || "";
 
+        document.getElementById("examTitle").value = c.examTitle || "BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27";
+        document.getElementById("examDuration").value = c.examDuration || "30";
+        document.getElementById("examPosMark").value = c.examPosMark || "1";
+        document.getElementById("examNegMark").value = c.examNegMark || "0";
+
         if (Array.isArray(c.schemes) && c.schemes.length > 0) {
           document.getElementById("schemesList").value = c.schemes.join("\n");
         }
       }
     }
 
-    async function saveSettings() {
+    async function saveAllSettings() {
       const schemesArr = document.getElementById("schemesList").value
         .split("\n")
         .map((s) => s.trim())
@@ -264,13 +506,26 @@
 
       const updated = {
         ...cachedContent,
+        orgName: document.getElementById("orgName").value.trim(),
+        orgSubtitle: document.getElementById("orgSubtitle").value.trim(),
+        orgShort: document.getElementById("orgShort").value.trim(),
+        logoUrl: document.getElementById("logoUrl").value.trim(),
+        bannerUrl: document.getElementById("bannerUrl").value.trim(),
+        helplinePhone: document.getElementById("helplinePhone").value.trim(),
+        helplineTime: document.getElementById("helplineTime").value.trim(),
+        contactEmail: document.getElementById("contactEmail").value.trim(),
+        officeAddress: document.getElementById("officeAddress").value.trim(),
+        marqueeText: document.getElementById("marqueeText").value.trim(),
+        aboutText: document.getElementById("aboutText").value.trim(),
+        eligibilityText: document.getElementById("eligibilityText").value.trim(),
+        dateStart: document.getElementById("dateStart").value.trim(),
+        dateEnd: document.getElementById("dateEnd").value.trim(),
+        dateAdmit: document.getElementById("dateAdmit").value.trim(),
+        dateExam: document.getElementById("dateExam").value.trim(),
+        footerText: document.getElementById("footerText").value.trim(),
         formFee: document.getElementById("formFee").value.trim(),
         ptm_mode: document.getElementById("ptmMode").value,
         backupUpi: document.getElementById("backupUpi").value.trim(),
-        orgName: document.getElementById("orgName").value.trim(),
-        examTitle: document.getElementById("examTitle").value.trim(),
-        examDuration: document.getElementById("examDuration").value.trim(),
-        examPosMark: document.getElementById("examPosMark").value.trim(),
         ptm1_label: document.getElementById("ptm1Label").value.trim(),
         ptm1_mid: document.getElementById("ptm1Mid").value.trim(),
         ptm1_key: document.getElementById("ptm1Key").value.trim(),
@@ -283,6 +538,10 @@
         ptm3_mid: document.getElementById("ptm3Mid").value.trim(),
         ptm3_key: document.getElementById("ptm3Key").value.trim(),
         ptm3_upi: document.getElementById("ptm3Upi").value.trim(),
+        examTitle: document.getElementById("examTitle").value.trim(),
+        examDuration: document.getElementById("examDuration").value.trim(),
+        examPosMark: document.getElementById("examPosMark").value.trim(),
+        examNegMark: document.getElementById("examNegMark").value.trim(),
         schemes: schemesArr
       };
 
@@ -294,12 +553,63 @@
       const data = await res.json();
       if (data.success) {
         cachedContent = updated;
-        alert("सभी Paytm Business और पोर्टल सेटिंग्स सफलतापूर्वक सेव हो गई हैं!");
+        alert("पूरी वेबसाइट, Paytm Business और परीक्षा की सभी सेटिंग्स सेव हो गई हैं!");
       } else {
         alert(data.error || "सेव करने में त्रुटि");
       }
     }
 
+    // ==================== NOTICES FUNCTIONS ====================
+    async function loadNotices() {
+      const res = await fetch("/api/notices");
+      const data = await res.json();
+      const box = document.getElementById("noticesListBox");
+      if (!data.success) return;
+      const list = data.notices || [];
+      box.innerHTML = `<table class="table table-sm table-bordered small">
+        <thead class="table-light"><tr><th>#</th><th>नोटिस शीर्षक</th><th>लिंक</th><th>Badge</th><th>हटाएं</th></tr></thead>
+        <tbody>${list.map((n, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${n.title}</td>
+            <td>${n.link}</td>
+            <td>${Number(n.is_new) === 1 ? '<span class="badge bg-danger">NEW</span>' : '-'}</td>
+            <td><button class="btn btn-danger btn-sm py-0" onclick="deleteNotice(${n.id})">हटाएं</button></td>
+          </tr>
+        `).join("")}</tbody>
+      </table>`;
+    }
+
+    async function addNotice() {
+      const title = document.getElementById("noticeTitle").value.trim();
+      const link = document.getElementById("noticeLink").value.trim() || "/apply.html";
+      const is_new = document.getElementById("noticeIsNew").checked;
+      if (!title) return alert("नोटिस शीर्षक लिखें");
+
+      const res = await fetch("/api/notices", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, title, link, is_new })
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById("noticeTitle").value = "";
+        loadNotices();
+      } else {
+        alert(data.error || "नोटिस जोड़ने में त्रुटि");
+      }
+    }
+
+    async function deleteNotice(id) {
+      await fetch("/api/notices", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "delete", id })
+      });
+      loadNotices();
+    }
+
+    // ==================== QUESTIONS FUNCTIONS ====================
     async function loadQuestions() {
       const res = await fetch("/api/exam/questions", {
         method: "POST",
@@ -361,6 +671,7 @@
       loadQuestions();
     }
 
+    // ==================== CANDIDATES FUNCTIONS ====================
     async function loadApplications() {
       const res = await fetch("/api/apply", {
         method: "POST",
@@ -370,24 +681,45 @@
       const data = await res.json();
       if (!data.success) return;
 
-      const apps = data.applications || [];
+      allApplications = data.applications || [];
       let sum1 = 0, sum2 = 0, sum3 = 0;
 
-      const tbody = document.getElementById("appsTableBody");
-      tbody.innerHTML = apps.map((a) => {
+      allApplications.forEach((a) => {
         if (a.payment_status === "PAID") {
           const amt = Number(a.fee_amount || 0);
           if (a.payment_account === "Account 1") sum1 += amt;
           else if (a.payment_account === "Account 2") sum2 += amt;
           else if (a.payment_account === "Account 3") sum3 += amt;
         }
+      });
 
+      document.getElementById("totAcc1").textContent = "₹" + sum1;
+      document.getElementById("totAcc2").textContent = "₹" + sum2;
+      document.getElementById("totAcc3").textContent = "₹" + sum3;
+
+      renderApplicationsTable(allApplications);
+    }
+
+    function filterCandidates() {
+      const q = document.getElementById("candSearchInput").value.trim().toLowerCase();
+      if (!q) return renderApplicationsTable(allApplications);
+      const filtered = allApplications.filter((a) =>
+        (a.reg_no || "").toLowerCase().includes(q) ||
+        (a.full_name || "").toLowerCase().includes(q) ||
+        (a.mobile || "").includes(q)
+      );
+      renderApplicationsTable(filtered);
+    }
+
+    function renderApplicationsTable(apps) {
+      const tbody = document.getElementById("appsTableBody");
+      tbody.innerHTML = apps.map((a) => {
         const paidBadge = a.payment_status === "PAID"
           ? `<span class="badge bg-success">PAID (₹${a.fee_amount})</span><div class="text-muted">${a.payment_account || ""} | UTR: ${a.transaction_id || "-"}</div>`
           : `<span class="badge bg-danger">UNPAID</span> <button class="btn btn-outline-success btn-sm py-0 mt-1" onclick="appAction('mark_paid', ${a.id})">Mark Paid</button>`;
 
         const admitHtml = Number(a.admit_issued) === 1
-          ? `<span class="badge bg-primary">Issued</span> <button class="btn btn-outline-secondary btn-sm py-0" onclick="appAction('revoke_admit', ${a.id})">Revoke</button>`
+          ? `<span class="badge bg-primary">Issued (${a.exam_date || ""})</span> <button class="btn btn-outline-secondary btn-sm py-0" onclick="appAction('revoke_admit', ${a.id})">Revoke</button>`
           : `<button class="btn btn-outline-primary btn-sm py-0" onclick="issueAdmit(${a.id})">Issue Admit</button>`;
 
         const testAllowed = Number(a.test_allowed) === 1;
@@ -395,8 +727,11 @@
         const resRel = Number(a.result_released) === 1;
 
         return `<tr>
-          <td><strong>${a.reg_no}</strong><br><span class="text-muted">${a.dob}</span></td>
-          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}<br><span class="text-primary">${a.scheme_name}</span></td>
+          <td>
+            ${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:48px;object-fit:cover;border-radius:4px;" class="mb-1 d-block">` : ''}
+            <strong>${a.reg_no}</strong><br><span class="text-muted">${a.dob}</span>
+          </td>
+          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name} | मो.: ${a.mobile}<br><span class="text-primary fw-semibold">${a.scheme_name}</span></td>
           <td>${paidBadge}</td>
           <td>${admitHtml}</td>
           <td>
@@ -413,10 +748,6 @@
           <td><button class="btn btn-danger btn-sm py-0" onclick="deleteApp(${a.id})">Delete</button></td>
         </tr>`;
       }).join("");
-
-      document.getElementById("totAcc1").textContent = "₹" + sum1;
-      document.getElementById("totAcc2").textContent = "₹" + sum2;
-      document.getElementById("totAcc3").textContent = "₹" + sum3;
     }
 
     async function appAction(action, id) {
