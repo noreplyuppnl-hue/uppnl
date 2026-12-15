@@ -157,7 +157,6 @@ export default {
           return Response.json({ success: true });
         }
 
-        // Calculate Category-wise Fee
         let cfg = {};
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();

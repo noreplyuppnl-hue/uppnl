@@ -13,7 +13,7 @@
     .top-bar a { color: #ffd54f; text-decoration: none; }
     .brand-header { background: #ffffff; padding: 12px 0; border-bottom: 2px solid #dee2e6; }
     .emblem-box { width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle, #ff9800 0%, #e65100 100%); border: 3px solid var(--bpnl-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; overflow: hidden; }
-    .emblem-box.has-logo { width: auto; max-width: 170px; height: 76px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1; padding: 4px 8px; }
+    .emblem-box.has-logo { width: auto; max-width: 175px; height: 76px; border-radius: 8px; background: #ffffff; border: 1.5px solid #cbd5e1; padding: 4px 8px; }
     .emblem-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .title-hi { color: var(--bpnl-blue); font-weight: 800; font-size: 1.8rem; margin: 0; line-height: 1.2; }
     .title-en { color: var(--bpnl-green); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.6px; margin: 2px 0 0; }
@@ -64,3 +64,253 @@
         <div class="emblem-box shadow-sm" id="siteLogoBox"><i class="fa-solid fa-cow"></i></div>
         <div>
           <h1 class="title-hi" id="orgTitleHi">भारतीय पशुपालन निगम लिमिटेड</h1>
+          <p class="title-en" id="orgTitleEn">BHARATIYA PASHUPALAN NIGAM LIMITED</p>
+          <small class="text-muted fw-semibold" id="orgSubtitle">ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान</small>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/apply.html" class="btn btn-success fw-bold px-3"><i class="fa-solid fa-user-plus me-1"></i> ऑनलाइन आवेदन करें</a>
+        <a href="/login.html" class="btn btn-primary fw-bold px-3"><i class="fa-solid fa-right-to-bracket me-1"></i> कैंडिडेट लॉगिन</a>
+        <a href="/admin.html" class="btn btn-outline-dark fw-bold"><i class="fa-solid fa-user-shield me-1"></i> एडमिन</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg bpnl-navbar p-0">
+    <div class="container">
+      <button class="navbar-toggler my-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/" id="nav_home">मुख पृष्ठ</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('org')" id="nav_org">संगठन</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('centers')" id="nav_centers">निगम के केंद्र</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('training')" id="nav_training">प्रशिक्षण कार्यक्रम</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('schemes')" id="nav_schemes">योजनाएं एवं गतिविधियां</a></li>
+          <li class="nav-item"><a class="nav-link" onclick="openDynamicPage('contact')" id="nav_contact">संपर्क करें</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="news-ticker">
+    <div class="container d-flex align-items-center gap-3">
+      <span class="ticker-tag"><i class="fa-solid fa-bullhorn me-1"></i> विज्ञप्ति / सूचना</span>
+      <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" class="fw-semibold small text-dark" id="tickerText">
+        भारतीय पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत ऑनलाइन आवेदन प्रारंभ हैं।
+      </marquee>
+    </div>
+  </div>
+
+  <div class="container mt-3">
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div id="bpnlSlider" class="carousel slide hero-banner shadow-sm" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active" id="slide1Box" style="background-image: url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80');">
+              <div class="banner-caption">
+                <div style="max-width: 560px;">
+                  <span class="badge bg-warning text-dark mb-2 px-3 py-1 fw-bold" id="slide1Badge">ग्रामीण विकास एवं पशुपालन</span>
+                  <h2 class="fw-bold mb-2" id="slide1Title">पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण</h2>
+                  <p class="small mb-3" id="slide1Desc">ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को प्रशिक्षण।</p>
+                  <a href="/apply.html" class="btn btn-warning fw-bold px-4">अभी ऑनलाइन आवेदन करें</a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item" id="slide2Box" style="background-image: url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80');">
+              <div class="banner-caption">
+                <div style="max-width: 560px;">
+                  <span class="badge bg-success mb-2 px-3 py-1 fw-bold" id="slide2Badge">उन्नत पशु आहार एवं सेवा</span>
+                  <h2 class="fw-bold mb-2" id="slide2Title">उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा</h2>
+                  <p class="small mb-3" id="slide2Desc">दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।</p>
+                  <a href="/apply.html" class="btn btn-light text-primary fw-bold px-4">पंजीकरण फॉर्म खोलें</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#bpnlSlider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#bpnlSlider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="notice-panel shadow-sm">
+          <div class="notice-panel-head"><span><i class="fa-solid fa-newspaper me-2 text-warning"></i>नवीनतम सूचनाएं / परिणाम</span><span class="badge bg-danger">NEW</span></div>
+          <div class="notice-panel-body" id="noticeBoard"><p class="text-muted small">सूचनाएं लोड हो रही हैं...</p></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="aboutSection" class="card shadow-sm border-0 p-4 mt-4">
+      <div class="bpnl-heading"><h3 id="aboutHeading">भारतीय पशुपालन निगम लिमिटेड</h3></div>
+      <p class="text-secondary lh-lg text-center mx-auto mb-0" style="max-width: 920px;" id="aboutBody">
+        देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। भारतीय पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।
+      </p>
+    </section>
+
+    <section id="activitiesSection" class="mt-4">
+      <div class="bpnl-heading"><h3>निगम की मुख्य गतिविधियां एवं सेवाएं</h3></div>
+      <div class="row g-3" id="activitiesGrid"></div>
+    </section>
+  </div>
+
+  <section class="stats-bar mt-4"><div class="container"><div class="row text-center g-3" id="statsGrid"></div></div></section>
+
+  <footer id="contactSection" class="connect-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>Connect With Us</h5>
+          <p class="small mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i><span id="footerAddress">प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश</span></p>
+          <p class="small mb-2"><i class="fa-solid fa-phone text-warning me-2"></i>Call Us Now: <span id="footerPhone">+91 95200 63490</span></p>
+          <p class="small mb-0"><i class="fa-solid fa-envelope text-warning me-2"></i>Send Mail Us: <span id="footerEmail">info@bpnl.in</span></p>
+        </div>
+        <div class="col-md-4">
+          <h5>महत्वपूर्ण विभाग एवं लिंक</h5>
+          <ul class="list-unstyled small lh-lg">
+            <li><a href="/apply.html" class="text-light text-decoration-none">› ऑनलाइन पंजीकरण / आवेदन 2026-27</a></li>
+            <li><a href="/login.html" class="text-light text-decoration-none">› कैंडिडेट लॉगिन (फीस, टेस्ट, एडमिट कार्ड व रिजल्ट)</a></li>
+            <li><a href="#activitiesSection" class="text-light text-decoration-none">› पशुपालक सेवा एवं ज्ञान केंद्र</a></li>
+            <li><a href="/admin.html" class="text-light text-decoration-none">› विभागीय एडमिन पैनल</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>अभ्यर्थियों हेतु निर्देश</h5>
+          <p class="small" id="footerNote">विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं ईमेल को नियमित रूप से जांचते रहें।</p>
+        </div>
+      </div>
+    </div>
+    <div class="copyright-bar text-center"><div class="container">© 2026 भारतीय पशुपालन निगम लिमिटेड (BPNL). All Rights Reserved.</div></div>
+  </footer>
+
+  <!-- Dynamic Page Viewer Modal -->
+  <div class="modal fade" id="dynamicPageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header text-white" style="background: var(--bpnl-blue);">
+          <h5 class="modal-title fw-bold" id="dynPageTitle">पेज शीर्षक</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4"><div id="dynPageContent" class="page-content-body"></div></div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">बंद करें</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const DEFAULT_CONTENT = {
+      logoUrl: "",
+      orgTitleHi: "भारतीय पशुपालन निगम लिमिटेड", orgTitleEn: "BHARATIYA PASHUPALAN NIGAM LIMITED", orgSubtitle: "ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान",
+      phone: "+91 95200 63490", email: "info@bpnl.in", address: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश",
+      ticker: "भारतीय पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत ऑनलाइन आवेदन प्रारंभ हैं।",
+      slide1Badge: "ग्रामीण विकास एवं पशुपालन", slide1Title: "पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण", slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को प्रशिक्षण।", slide1Img: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80",
+      slide2Badge: "उन्नत पशु आहार एवं सेवा", slide2Title: "उच्च गुणवत्ता युक्त पशु आहार एवं परामर्श सेवा", slide2Desc: "दुग्ध उत्पादन में वृद्धि एवं पशु स्वास्थ्य सुधार हेतु वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।", slide2Img: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80",
+      aboutHeading: "भारतीय पशुपालन निगम लिमिटेड", aboutBody: "देश की 80% से अधिक ग्रामीण आबादी पशुपालन एवं कृषि पर निर्भर है। भारतीय पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
+      navPages: {
+        home: { label: "मुख पृष्ठ" },
+        org: { label: "संगठन", title: "संगठन का परिचय एवं उद्देश्य", body: "भारतीय पशुपालन निगम लिमिटेड (BPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने वाला संस्थान है।" },
+        centers: { label: "निगम के केंद्र", title: "निगम के प्रमुख केंद्र", body: "1. पशुपालक सेवा केंद्र\n2. पशुपालन ज्ञान केंद्र\n3. दुग्धधारा बिक्री केंद्र" },
+        training: { label: "प्रशिक्षण कार्यक्रम", title: "प्रशिक्षण कार्यक्रम 2026-27", body: "• पशु स्वास्थ्य कार्यकर्ता (AHW)\n• डेयरी उद्यमिता विकास प्रशिक्षण" },
+        schemes: { label: "योजनाएं एवं गतिविधियां", title: "निगम की योजनाएं", body: "• राष्ट्रीय पशुधन संवर्धन अभियान\n• संतुलित पशु आहार वितरण" },
+        contact: { label: "संपर्क करें", title: "संपर्क विवरण", body: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश\nहेल्पलाइन: +91 95200 63490" }
+      },
+      activities: [
+        { icon: "fa-graduation-cap", title: "पशुपालक प्रशिक्षण कार्यक्रम", desc: "पशु स्वास्थ्य कार्यकर्ता (AHW), डेयरी फार्मिंग, बकरी पालन एवं मुर्गी पालन प्रशिक्षण।" },
+        { icon: "fa-briefcase", title: "निगम में रोजगार के अवसर", desc: "ग्राम पंचायत, न्याय पंचायत एवं विकास खंड स्तर पर सर्वेक्षण एवं केंद्र संचालन नियुक्तियां।" },
+        { icon: "fa-house-medical", title: "पशुपालक सेवा केंद्र", desc: "पशुपालकों के द्वार पर प्राथमिक पशु चिकित्सा सलाह एवं परामर्श सुविधा।" },
+        { icon: "fa-wheat-awn", title: "निगम के उत्पाद एवं पशु आहार", desc: "दुग्ध उत्पादन वृद्धि हेतु संतुलित पशु आहार एवं मिनरल सप्लीमेंट।" },
+        { icon: "fa-book-open-reader", title: "पशुपालन ज्ञान केंद्र", desc: "आधुनिक पशुपालन तकनीकों और सरकारी योजनाओं की विस्तृत जानकारी।" },
+        { icon: "fa-handshake", title: "डीलरशिप एवं बिक्री केंद्र", desc: "प्रत्येक जनपद एवं ब्लॉक स्तर पर दुग्धधारा बिक्री केंद्र डीलरशिप।" }
+      ],
+      stats: [{ num: "75", label: "जनपद कार्यक्षेत्र" }, { num: "825+", label: "विकास खंड नेटवर्क" }, { num: "15,000+", label: "प्रशिक्षित कार्यकर्ता" }, { num: "50,000+", label: "लाभान्वित पशुपालक" }],
+      footerNote: "विज्ञापन के अंतर्गत आवेदन करने वाले सभी अभ्यर्थी अपने पंजीकरण नंबर एवं ईमेल को नियमित जांचते रहें।"
+    };
+
+    let activeSiteData = DEFAULT_CONTENT;
+    function openDynamicPage(key) {
+      const pageObj = (activeSiteData.navPages && activeSiteData.navPages[key]) || DEFAULT_CONTENT.navPages[key];
+      if (!pageObj) return;
+      document.getElementById('dynPageTitle').innerText = pageObj.title || pageObj.label;
+      document.getElementById('dynPageContent').innerText = pageObj.body || '';
+      new bootstrap.Modal(document.getElementById('dynamicPageModal')).show();
+    }
+
+    function applySiteContent(c) {
+      activeSiteData = c;
+      const logoBox = document.getElementById('siteLogoBox');
+      if (c.logoUrl && c.logoUrl.trim()) {
+        logoBox.classList.add('has-logo');
+        logoBox.innerHTML = `<img src="${c.logoUrl.trim()}" alt="Logo">`;
+      } else {
+        logoBox.classList.remove('has-logo');
+        logoBox.innerHTML = `<i class="fa-solid fa-cow"></i>`;
+      }
+
+      document.getElementById('orgTitleHi').innerText = c.orgTitleHi;
+      document.getElementById('orgTitleEn').innerText = c.orgTitleEn;
+      document.getElementById('orgSubtitle').innerText = c.orgSubtitle;
+      document.getElementById('topPhone').innerText = c.phone;
+      document.getElementById('topEmail').innerText = c.email;
+      document.getElementById('footerPhone').innerText = c.phone;
+      document.getElementById('footerEmail').innerText = c.email;
+      document.getElementById('footerAddress').innerText = c.address;
+      document.getElementById('footerNote').innerText = c.footerNote;
+      document.getElementById('tickerText').innerText = c.ticker;
+
+      const np = { ...DEFAULT_CONTENT.navPages, ...(c.navPages || {}) };
+      document.getElementById('nav_home').innerText = np.home?.label || "मुख पृष्ठ";
+      document.getElementById('nav_org').innerText = np.org?.label || "संगठन";
+      document.getElementById('nav_centers').innerText = np.centers?.label || "निगम के केंद्र";
+      document.getElementById('nav_training').innerText = np.training?.label || "प्रशिक्षण कार्यक्रम";
+      document.getElementById('nav_schemes').innerText = np.schemes?.label || "योजनाएं एवं गतिविधियां";
+      document.getElementById('nav_contact').innerText = np.contact?.label || "संपर्क करें";
+
+      document.getElementById('slide1Badge').innerText = c.slide1Badge;
+      document.getElementById('slide1Title').innerText = c.slide1Title;
+      document.getElementById('slide1Desc').innerText = c.slide1Desc;
+      if (c.slide1Img) document.getElementById('slide1Box').style.backgroundImage = `url('${c.slide1Img}')`;
+
+      document.getElementById('slide2Badge').innerText = c.slide2Badge;
+      document.getElementById('slide2Title').innerText = c.slide2Title;
+      document.getElementById('slide2Desc').innerText = c.slide2Desc;
+      if (c.slide2Img) document.getElementById('slide2Box').style.backgroundImage = `url('${c.slide2Img}')`;
+
+      document.getElementById('aboutHeading').innerText = c.aboutHeading;
+      document.getElementById('aboutBody').innerText = c.aboutBody;
+
+      document.getElementById('activitiesGrid').innerHTML = (c.activities || []).map(item => `
+        <div class="col-md-4 col-sm-6"><div class="activity-card shadow-sm"><div class="activity-icon"><i class="fa-solid ${item.icon || 'fa-star'}"></i></div><h5 class="fw-bold text-primary">${item.title}</h5><p class="text-muted small mb-0">${item.desc}</p></div></div>
+      `).join('');
+
+      document.getElementById('statsGrid').innerHTML = (c.stats || []).map(s => `
+        <div class="col-md-3 col-6"><h2 class="fw-bold mb-0">${s.num}</h2><small>${s.label}</small></div>
+      `).join('');
+    }
+
+    async function loadSiteContent() {
+      applySiteContent(DEFAULT_CONTENT);
+      try {
+        const res = await fetch('/api/site-content');
+        const data = await res.json();
+        if (data.success && data.content) applySiteContent({ ...DEFAULT_CONTENT, ...data.content });
+      } catch (e) {}
+    }
+
+    async function loadNotices() {
+      const board = document.getElementById('noticeBoard');
+      try {
+        const res = await fetch('/api/notices');
+        const data = await res.json();
+        if (data.success && data.notices.length > 0) {
+          board.innerHTML = data.notices.map(n => `<div class="notice-row"><a href="${n.link && n.link !== '#' ? n.link : '/apply.html'}"><i class="fa-solid fa-caret-right text-danger me-1"></i> ${n.title}</a> ${n.is_new ? '<span class="new-pill">NEW</span>' : ''}</div>`).join('');
+        } else {
+          board.innerHTML = `<div class="notice-row"><a href="/apply.html"><i class="fa-solid fa-caret-right text-danger me-1"></i> वर्ष 2026-27 के अंतर्गत पशुपालक सेवा केंद्र एवं प्रशिक्षण हेतु ऑनलाइन आवेदन प्रारंभ हैं।</a> <span class="new-pill">NEW</span></div>`;
+        }
+      } catch (e) { board.innerHTML = '<p class="text-muted small">सूचनाएं उपलब्ध नहीं हैं।</p>'; }
+    }
+
+    loadSiteContent();
+    loadNotices();
+  </script>
+</body>
+</html>
