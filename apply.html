@@ -3,424 +3,530 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ऑनलाइन पंजीकरण एवं आवेदन प्रपत्र | उत्तर प्रदेश पशुपालन निगम लिमिटेड</title>
+  <title>ऑनलाइन पंजीकरण एवं आवेदन प्रपत्र | उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <style>
-    :root {
-      --bpnl-blue: #0b3d75;
-      --bpnl-dark: #07274d;
-      --bpnl-green: #1e7e34;
-      --bpnl-orange: #e65100;
-    }
-    body { background-color: #eef2f7; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; }
-    .top-header { background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue)); color: #fff; padding: 14px 0; border-bottom: 4px solid var(--bpnl-orange); }
-    .step-badge { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; font-weight: 700; color: var(--bpnl-blue); text-align: center; }
-    .form-section-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; margin-bottom: 22px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .section-head { background: #e8f0fe; color: var(--bpnl-blue); font-weight: 700; font-size: 16px; padding: 10px 16px; border-bottom: 2px solid var(--bpnl-blue); border-left: 5px solid var(--bpnl-orange); }
-    .req { color: #dc2626; font-weight: bold; }
-    .preview-box { width: 135px; height: 165px; border: 2px dashed #94a3b8; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; }
-    .preview-sign { width: 190px; height: 65px; border: 2px dashed #94a3b8; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; }
-    .preview-box img, .preview-sign img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; }
-      .receipt-box { border: 2px solid #000 !important; box-shadow: none !important; }
-    }
+    body { background-color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; }
+    .top-header { background: linear-gradient(90deg, #072f5f 0%, #0b4a8f 100%); color: #fff; border-bottom: 4px solid #f97316; padding: 14px 0; }
+    .step-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 16px; }
+    @media (max-width: 768px) { .step-bar { grid-template-columns: repeat(2, 1fr); } }
+    .step-pill { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 11px 12px; text-align: center; font-weight: 700; font-size: 13.5px; color: #334155; transition: all 0.2s; }
+    .step-pill.active { background: #0b4a8f; color: #fff; border-color: #0b4a8f; box-shadow: 0 4px 10px rgba(11, 74, 143, 0.22); }
+    .step-pill.done { background: #dcfce7; color: #15803d; border-color: #22c55e; }
+    .info-banner { background: #fef9c3; border: 1px solid #fde047; color: #713f12; border-radius: 8px; padding: 10px 16px; font-size: 13.5px; margin-bottom: 18px; }
+    .section-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .section-head { background: #e0f2fe; border-left: 5px solid #ea580c; padding: 10px 16px; font-weight: 700; font-size: 15px; color: #0c4a6e; }
+    .section-body { padding: 18px 20px; }
+    .form-label { font-weight: 600; font-size: 13.5px; color: #1e293b; margin-bottom: 5px; }
+    .req { color: #dc2626; font-weight: 700; }
+    .step-nav-bar { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 20px; margin-bottom: 30px; }
+    .preview-box { width: 150px; height: 170px; border: 2px dashed #94a3b8; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8fafc; margin: 10px auto; }
+    .preview-box.sign-box { width: 220px; height: 85px; }
+    .preview-box img { width: 100%; height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
 
-  <header class="top-header no-print">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div>
-        <h4 class="fw-bold mb-0">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
-        <small class="text-warning fw-semibold">ऑनलाइन एकल पंजीकरण एवं आवेदन प्रपत्र (Online Registration Form 2026-27)</small>
+        <h4 class="fw-bold mb-0" id="portalOrgTitle">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
+        <div class="small" style="color: #fde047;">ऑनलाइन एकल पंजीकरण एवं आवेदन प्रपत्र (Online Registration Form 2026-27)</div>
       </div>
       <div class="d-flex gap-2">
-        <a href="/login.html" class="btn btn-warning btn-sm fw-bold">
-          <i class="fa-solid fa-right-to-bracket me-1"></i> कैंडिडेट लॉगिन
-        </a>
-        <a href="/" class="btn btn-outline-light btn-sm fw-bold">
-          <i class="fa-solid fa-house me-1"></i> मुख्य पृष्ठ
-        </a>
+        <a href="/login.html" class="btn btn-warning btn-sm fw-bold px-3"><i class="fa-solid fa-right-to-bracket me-1"></i> कैंडिडेट लॉगिन</a>
+        <a href="/" class="btn btn-light btn-sm fw-bold px-3"><i class="fa-solid fa-house me-1"></i> मुख्य पृष्ठ</a>
       </div>
     </div>
   </header>
 
-  <div class="container my-4">
-    <div class="row g-2 mb-3 no-print">
-      <div class="col-md-3 col-6"><div class="step-badge">1. व्यक्तिगत व संपर्क विवरण</div></div>
-      <div class="col-md-3 col-6"><div class="step-badge">2. निवास एवं पत्राचार पता</div></div>
-      <div class="col-md-3 col-6"><div class="step-badge">3. शैक्षणिक योग्यता विवरण</div></div>
-      <div class="col-md-3 col-6"><div class="step-badge">4. फ़ोटो, हस्ताक्षर एवं सबमिट</div></div>
+  <div class="container">
+    <!-- 4 STEP INDICATOR TABS -->
+    <div class="step-bar">
+      <div class="step-pill active" id="tab1">1. व्यक्तिगत व संपर्क विवरण</div>
+      <div class="step-pill" id="tab2">2. निवास एवं पत्राचार पता</div>
+      <div class="step-pill" id="tab3">3. शैक्षणिक योग्यता विवरण</div>
+      <div class="step-pill" id="tab4">4. फ़ोटो, हस्ताक्षर एवं सबमिट</div>
     </div>
 
-    <div class="alert alert-warning border-warning small no-print">
-      <strong><i class="fa-solid fa-circle-info me-1"></i> महत्वपूर्ण निर्देश:</strong>
-      सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पंजीकरण सबमिट करने के पश्चात <strong>कैंडिडेट लॉगिन</strong> से आवेदन शुल्क का भुगतान करें।
+    <div class="info-banner">
+      <i class="fa-solid fa-circle-info me-1 text-primary"></i>
+      <strong>महत्वपूर्ण निर्देश:</strong> सभी प्रविष्टियां हाईस्कूल (10वीं) के प्रमाण पत्र के अनुसार भरें। <span class="req">*</span> चिह्नित सभी फ़ील्ड अनिवार्य हैं। पंजीकरण सबमिट करने के पश्चात <strong>कैंडिडेट लॉगिन</strong> से आवेदन शुल्क का भुगतान करें।
     </div>
 
-    <form id="fullRegistrationForm" class="no-print">
-      <!-- SECTION 1 -->
-      <div class="form-section-card">
-        <div class="section-head">भाग-1: आवेदन पद एवं संपर्क विवरण (Post & Contact Details)</div>
-        <div class="p-3">
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">आवेदित पद / प्रशिक्षण योजना चुनें <span class="req">*</span></label>
-              <select name="scheme_name" id="schemeSelect" class="form-select" required>
-                <option value="">-- पद / योजना का चयन करें --</option>
-                <option value="पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)">पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)</option>
-                <option value="पशुपालक सेवा केंद्र संचालक">पशुपालक सेवा केंद्र संचालक</option>
-                <option value="डेयरी उद्यमिता विकास प्रशिक्षण">डेयरी उद्यमिता विकास प्रशिक्षण</option>
-                <option value="पशु आहार सर्वेक्षण एवं वितरण">पशु आहार सर्वेक्षण एवं वितरण</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">आधार कार्ड संख्या (12 अंक) <span class="req">*</span></label>
-              <input type="text" name="aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12" placeholder="12 अंकों का आधार नंबर दर्ज करें">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">सक्रिय मोबाइल नंबर (10 अंक) <span class="req">*</span></label>
-              <input type="tel" name="mobile" class="form-control" required pattern="[0-9]{10}" maxlength="10" placeholder="अपना 10 अंकों का मोबाइल नंबर लिखें">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">वैध ईमेल आईडी (Email ID) <span class="req">*</span></label>
-              <input type="email" name="email" class="form-control" required placeholder="example@gmail.com">
-            </div>
-          </div>
-        </div>
-      </div>
+    <form id="registrationForm" onsubmit="return false;">
 
-      <!-- SECTION 2 -->
-      <div class="form-section-card">
-        <div class="section-head">भाग-2: अभ्यर्थी का व्यक्तिगत विवरण (Personal Details)</div>
-        <div class="p-3">
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">अभ्यर्थी का पूरा नाम (हाईस्कूल अनुसार) <span class="req">*</span></label>
-              <input type="text" name="full_name" class="form-control text-uppercase" required placeholder="FULL NAME">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">पिता / पति का नाम <span class="req">*</span></label>
-              <input type="text" name="father_name" class="form-control text-uppercase" required placeholder="FATHER'S / HUSBAND'S NAME">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">माता का नाम <span class="req">*</span></label>
-              <input type="text" name="mother_name" class="form-control text-uppercase" required placeholder="MOTHER'S NAME">
-            </div>
-
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">जन्मतिथि (Date of Birth) <span class="req">*</span></label>
-              <input type="date" name="dob" class="form-control" required>
-            </div>
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">लिंग (Gender) <span class="req">*</span></label>
-              <select name="gender" class="form-select" required>
-                <option value="">-- चुनें --</option>
-                <option value="Male">पुरुष (Male)</option>
-                <option value="Female">महिला (Female)</option>
-                <option value="Transgender">अन्य (Transgender)</option>
-              </select>
-            </div>
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">वैवाहिक स्थिति (Marital Status) <span class="req">*</span></label>
-              <select name="marital_status" class="form-select" required>
-                <option value="Unmarried">अविवाहित (Unmarried)</option>
-                <option value="Married">विवाहित (Married)</option>
-              </select>
-            </div>
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">श्रेणी / वर्ग (Category) <span class="req">*</span></label>
-              <select name="category" class="form-select" required>
-                <option value="">-- वर्ग चुनें --</option>
-                <option value="GENERAL">सामान्य (GENERAL)</option>
-                <option value="EWS">आर्थिक रूप से कमजोर (EWS)</option>
-                <option value="OBC">अन्य पिछड़ा वर्ग (OBC)</option>
-                <option value="SC">अनुसूचित जाति (SC)</option>
-                <option value="ST">अनुसूचित जनजाति (ST)</option>
-              </select>
-            </div>
-
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">विशेष उप-श्रेणी (Sub-Category)</label>
-              <select name="sub_category" class="form-select">
-                <option value="None">लागू नहीं (None)</option>
-                <option value="PH / PwD">दिव्यांगजन (PwD)</option>
-                <option value="Ex-Serviceman">भूतपूर्व सैनिक (Ex-Serviceman)</option>
-                <option value="DFF">स्वतंत्रता संग्राम सेनानी आश्रित (DFF)</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">राष्ट्रीयता (Nationality) <span class="req">*</span></label>
-              <input type="text" class="form-control bg-light" value="भारतीय (Indian)" readonly>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 3 -->
-      <div class="form-section-card">
-        <div class="section-head">भाग-3: मूल निवास एवं पत्राचार का पता (Domicile & Address Details)</div>
-        <div class="p-3">
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">मूल निवास राज्य (Domicile State) <span class="req">*</span></label>
-              <select name="domicile_state" class="form-select" required>
-                <option value="उत्तर प्रदेश" selected>उत्तर प्रदेश (Uttar Pradesh)</option>
-                <option value="उत्तराखंड">उत्तराखंड (Uttarakhand)</option>
-                <option value="बिहार">बिहार (Bihar)</option>
-                <option value="मध्य प्रदेश">मध्य प्रदेश (Madhya Pradesh)</option>
-                <option value="राजस्थान">राजस्थान (Rajasthan)</option>
-                <option value="दिल्ली">दिल्ली (Delhi)</option>
-                <option value="अन्य राज्य">अन्य राज्य (Other State)</option>
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">गृह जनपद (Home District) <span class="req">*</span></label>
-              <input type="text" name="district" class="form-control" required placeholder="अपने जिले का नाम लिखें">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold">तहसील / विकास खंड (Block) <span class="req">*</span></label>
-              <input type="text" name="block_tehsil" class="form-control" required placeholder="तहसील या ब्लॉक का नाम लिखें">
-            </div>
-            <div class="col-md-9">
-              <label class="form-label fw-semibold">पूरा स्थायी पता (ग्राम / मोहल्ला / पोस्ट ऑफिस) <span class="req">*</span></label>
-              <input type="text" name="address" class="form-control" required placeholder="मकान नं., ग्राम/मोहल्ला, पोस्ट ऑफिस लिखें">
-            </div>
-            <div class="col-md-3">
-              <label class="form-label fw-semibold">पिनकोड (Pin Code) <span class="req">*</span></label>
-              <input type="text" name="pincode" class="form-control" required pattern="[0-9]{6}" maxlength="6" placeholder="6 अंकों का पिनकोड">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 4 -->
-      <div class="form-section-card">
-        <div class="section-head">भाग-4: शैक्षणिक योग्यता विवरण (Academic Qualification Details)</div>
-        <div class="p-3 table-responsive">
-          <table class="table table-bordered align-middle mb-0">
-            <thead class="table-primary text-center small">
-              <tr>
-                <th>परीक्षा का नाम</th>
-                <th>बोर्ड / विश्वविद्यालय का नाम <span class="req">*</span></th>
-                <th style="width: 130px;">उत्तीर्ण वर्ष <span class="req">*</span></th>
-                <th style="width: 170px;">अनुक्रमांक (Roll No.) <span class="req">*</span></th>
-                <th style="width: 130px;">प्रतिशत (%) <span class="req">*</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="fw-bold">10वीं (हाईस्कूल) <span class="req">*</span></td>
-                <td><input type="text" name="edu_10_board" class="form-control form-control-sm" required placeholder="जैसे: UP Board"></td>
-                <td><input type="number" name="edu_10_year" class="form-control form-control-sm" required min="1980" max="2026" placeholder="2018"></td>
-                <td><input type="text" name="edu_10_roll" class="form-control form-control-sm" required placeholder="Roll Number"></td>
-                <td><input type="text" name="edu_10_percent" class="form-control form-control-sm" required placeholder="72.5%"></td>
-              </tr>
-              <tr>
-                <td class="fw-bold">12वीं (इंटरमीडिएट)</td>
-                <td><input type="text" name="edu_12_board" class="form-control form-control-sm" placeholder="बोर्ड का नाम (यदि लागू हो)"></td>
-                <td><input type="number" name="edu_12_year" class="form-control form-control-sm" min="1980" max="2026" placeholder="2020"></td>
-                <td><input type="text" name="edu_12_roll" class="form-control form-control-sm" placeholder="Roll Number"></td>
-                <td><input type="text" name="edu_12_percent" class="form-control form-control-sm" placeholder="68.0%"></td>
-              </tr>
-              <tr>
-                <td class="fw-bold">स्नातक / अन्य योग्यता</td>
-                <td colspan="4">
-                  <input type="text" name="edu_grad_details" class="form-control form-control-sm" placeholder="डिग्री/डिप्लोमा का नाम, विश्वविद्यालय, उत्तीर्ण वर्ष एवं प्रतिशत लिखें (वैकल्पिक)">
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- SECTION 5 -->
-      <div class="form-section-card">
-        <div class="section-head">भाग-5: अभ्यर्थी का फ़ोटो एवं हस्ताक्षर अपलोड (Photo & Signature Upload)</div>
-        <div class="p-3">
-          <div class="row g-4 text-center">
-            <div class="col-md-6">
-              <label class="form-label fw-bold">पासपोर्ट साइज रंगीन फ़ोटो अपलोड करें <span class="req">*</span></label>
-              <div class="preview-box mb-2" id="photoPreview">
-                <span class="text-muted small">फ़ोटो प्रीव्यू</span>
+      <!-- ==================== STEP 1: व्यक्तिगत व संपर्क विवरण ==================== -->
+      <div id="stepPanel1" class="step-panel">
+        <div class="section-card">
+          <div class="section-head">भाग-1: आवेदन पद एवं संपर्क विवरण (Post &amp; Contact Details)</div>
+          <div class="section-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">आवेदित पद / प्रशिक्षण योजना चुनें <span class="req">*</span></label>
+                <select id="scheme_name" class="form-select" required>
+                  <option value="">-- पद / योजना का चयन करें --</option>
+                  <option value="पशुपालन विकास अधिकारी (PDO)">पशुपालन विकास अधिकारी (PDO)</option>
+                  <option value="पशुधन प्रसार कार्यकर्ता (LEW)">पशुधन प्रसार कार्यकर्ता (LEW)</option>
+                  <option value="कृत्रिम गर्भाधान एवं पशु स्वास्थ्य सहायक">कृत्रिम गर्भाधान एवं पशु स्वास्थ्य सहायक</option>
+                  <option value="डेयरी एवं पशुपालन प्रशिक्षण योजना 2026-27">डेयरी एवं पशुपालन प्रशिक्षण योजना 2026-27</option>
+                </select>
               </div>
-              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/jpg" class="form-control form-control-sm mx-auto" style="max-width: 280px;" required>
-              <small class="text-muted d-block mt-1">JPG / PNG फ़ोटो चुनें</small>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-bold">अभ्यर्थी के स्पष्ट हस्ताक्षर अपलोड करें <span class="req">*</span></label>
-              <div class="preview-sign mb-2" id="signPreview">
-                <span class="text-muted small">हस्ताक्षर प्रीव्यू</span>
+              <div class="col-md-6">
+                <label class="form-label">आधार कार्ड संख्या (12 अंक) <span class="req">*</span></label>
+                <input type="text" id="aadhaar" class="form-control" maxlength="12" pattern="\d{12}" placeholder="12 अंकों का आधार नंबर दर्ज करें" required>
               </div>
-              <input type="file" id="signInput" accept="image/jpeg,image/png,image/jpg" class="form-control form-control-sm mx-auto" style="max-width: 280px;" required>
-              <small class="text-muted d-block mt-1">सफ़ेद कागज पर काली/नीली स्याही से</small>
+              <div class="col-md-6">
+                <label class="form-label">सक्रिय मोबाइल नंबर (10 अंक) <span class="req">*</span></label>
+                <input type="tel" id="mobile" class="form-control" maxlength="10" pattern="\d{10}" placeholder="अपना 10 अंकों का मोबाइल नंबर लिखें" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">वैध ईमेल आईडी (Email ID) <span class="req">*</span></label>
+                <input type="email" id="email" class="form-control" placeholder="example@gmail.com" required>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- SECTION 6 -->
-      <div class="form-section-card">
-        <div class="section-head">भाग-6: घोषणा (Declaration)</div>
-        <div class="p-3">
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="declareCheck" required>
-            <label class="form-check-label small fw-semibold" for="declareCheck">
-              मैं एतद्द्वारा घोषणा करता/करती हूँ कि उपरोक्त आवेदन पत्र में मेरे द्वारा भरी गई समस्त सूचनाएं एवं शैक्षणिक विवरण मेरी जानकारी एवं विश्वास में सत्य हैं। यदि किसी भी स्तर पर कोई सूचना असत्य पाई जाती है, तो मेरा अभ्यर्थन/पंजीकरण स्वतः निरस्त समझा जाए।
-            </label>
-          </div>
-          <div class="text-center mt-4">
-            <button type="submit" id="submitBtn" class="btn btn-success btn-lg px-5 fw-bold shadow-sm">
-              <i class="fa-solid fa-check-circle me-2"></i> अंतिम रूप से सबमिट करें (Final Submit)
-            </button>
+        <div class="section-card">
+          <div class="section-head">भाग-2: अभ्यर्थी का व्यक्तिगत विवरण (Personal Details)</div>
+          <div class="section-body">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">अभ्यर्थी का पूरा नाम (हाईस्कूल अनुसार) <span class="req">*</span></label>
+                <input type="text" id="full_name" class="form-control text-uppercase" placeholder="FULL NAME" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">पिता / पति का नाम <span class="req">*</span></label>
+                <input type="text" id="father_name" class="form-control text-uppercase" placeholder="FATHER'S / HUSBAND'S NAME" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">माता का नाम <span class="req">*</span></label>
+                <input type="text" id="mother_name" class="form-control text-uppercase" placeholder="MOTHER'S NAME" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">जन्म तिथि (Date of Birth) <span class="req">*</span></label>
+                <input type="date" id="dob" class="form-control" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">लिंग (Gender) <span class="req">*</span></label>
+                <select id="gender" class="form-select" required>
+                  <option value="">-- चुनें --</option>
+                  <option value="Male">पुरुष (Male)</option>
+                  <option value="Female">महिला (Female)</option>
+                  <option value="Other">अन्य (Other)</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">श्रेणी (Category) <span class="req">*</span></label>
+                <select id="category" class="form-select" required>
+                  <option value="">-- श्रेणी चुनें --</option>
+                  <option value="GEN">सामान्य (General / UR)</option>
+                  <option value="OBC">अन्य पिछड़ा वर्ग (OBC)</option>
+                  <option value="SC">अनुसूचित जाति (SC)</option>
+                  <option value="ST">अनुसूचित जनजाति (ST)</option>
+                  <option value="EWS">आर्थिक रूप से कमजोर (EWS)</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">वैवाहिक स्थिति (Marital Status) <span class="req">*</span></label>
+                <select id="marital_status" class="form-select" required>
+                  <option value="Unmarried">अविवाहित (Unmarried)</option>
+                  <option value="Married">विवाहित (Married)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">उप-श्रेणी (Sub-Category)</label>
+                <select id="sub_category" class="form-select">
+                  <option value="None">कोई नहीं (None)</option>
+                  <option value="PH / Divyang">दिव्यांगजन (PH)</option>
+                  <option value="Ex-Serviceman">भूतपूर्व सैनिक (Ex-Serviceman)</option>
+                  <option value="Freedom Fighter">स्वतंत्रता संग्राम सेनानी आश्रित</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </form>
 
-    <!-- ACKNOWLEDGEMENT RECEIPT -->
-    <div id="receiptSection" class="d-none">
-      <div class="alert alert-success text-center no-print">
-        <h5 class="fw-bold mb-1"><i class="fa-solid fa-circle-check me-1"></i> आपका ऑनलाइन पंजीकरण सफलतापूर्वक पूर्ण हो गया है!</h5>
-        <p class="mb-3 small">आवेदन शुल्क जमा करने एवं प्रवेश पत्र (Admit Card) डाउनलोड करने के लिए नीचे दिए गए <strong>फीस भुगतान / कैंडिडेट लॉगिन</strong> बटन पर क्लिक करें।</p>
-        <div class="d-flex justify-content-center flex-wrap gap-2">
-          <a href="/login.html" class="btn btn-success fw-bold px-4">
-            <i class="fa-solid fa-credit-card me-1"></i> फीस भुगतान / कैंडिडेट लॉगिन
-          </a>
-          <button onclick="window.print()" class="btn btn-primary fw-bold px-4">
-            <i class="fa-solid fa-print me-1"></i> प्रिंट / PDF डाउनलोड करें
+        <div class="step-nav-bar">
+          <span class="text-muted small fw-semibold">चरण 1 / 4: व्यक्तिगत व संपर्क विवरण</span>
+          <button type="button" onclick="goToStep(2)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (अगला) <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
-          <a href="/" class="btn btn-outline-dark fw-bold">मुख्य पृष्ठ पर जाएं</a>
         </div>
       </div>
-      <div class="card p-4 receipt-box border-dark" id="receiptContent"></div>
+
+      <!-- ==================== STEP 2: निवास एवं पत्राचार पता ==================== -->
+      <div id="stepPanel2" class="step-panel d-none">
+        <div class="section-card">
+          <div class="section-head">भाग-3: निवास एवं पत्राचार पता (Address &amp; Domicile Details)</div>
+          <div class="section-body">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">मूल निवास राज्य (Domicile State) <span class="req">*</span></label>
+                <select id="domicile_state" class="form-select" required>
+                  <option value="Uttar Pradesh" selected>उत्तर प्रदेश (Uttar Pradesh)</option>
+                  <option value="Uttarakhand">उत्तराखंड (Uttarakhand)</option>
+                  <option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
+                  <option value="Bihar">बिहार (Bihar)</option>
+                  <option value="Rajasthan">राजस्थान (Rajasthan)</option>
+                  <option value="Delhi">दिल्ली (Delhi)</option>
+                  <option value="Haryana">हरियाणा (Haryana)</option>
+                  <option value="Other">अन्य राज्य (Other)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">जनपद / जिला (District) <span class="req">*</span></label>
+                <input type="text" id="district" class="form-control" placeholder="अपने जिले का नाम लिखें" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">तहसील / विकास खंड (Tehsil / Block) <span class="req">*</span></label>
+                <input type="text" id="block_tehsil" class="form-control" placeholder="तहसील या ब्लॉक का नाम" required>
+              </div>
+              <div class="col-md-8">
+                <label class="form-label">पूरा पत्राचार पता (ग्राम / मोहल्ला / पोस्ट ऑफिस) <span class="req">*</span></label>
+                <input type="text" id="address" class="form-control" placeholder="मकान नं., ग्राम/मोहल्ला, पोस्ट ऑफिस लिखें" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">पिन कोड (6 अंक PIN Code) <span class="req">*</span></label>
+                <input type="text" id="pincode" class="form-control" maxlength="6" pattern="\d{6}" placeholder="6 अंकों का पिन कोड" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav-bar">
+          <button type="button" onclick="goToStep(1)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (पिछला)
+          </button>
+          <span class="text-muted small fw-semibold d-none d-md-inline">चरण 2 / 4: निवास एवं पत्राचार पता</span>
+          <button type="button" onclick="goToStep(3)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (अगला) <i class="fa-solid fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 3: शैक्षणिक योग्यता विवरण ==================== -->
+      <div id="stepPanel3" class="step-panel d-none">
+        <div class="section-card">
+          <div class="section-head">भाग-4: शैक्षणिक योग्यता विवरण (Educational Qualification)</div>
+          <div class="section-body">
+            <h6 class="fw-bold text-primary mb-2">1. हाईस्कूल (10th / Matriculation) विवरण <span class="req">*</span></h6>
+            <div class="row g-3 mb-4 pb-3 border-bottom">
+              <div class="col-md-4">
+                <label class="form-label">बोर्ड का नाम (Board Name) <span class="req">*</span></label>
+                <input type="text" id="edu_10_board" class="form-control" placeholder="जैसे: UP BOARD / CBSE" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">उत्तीर्ण वर्ष (Passing Year) <span class="req">*</span></label>
+                <input type="number" id="edu_10_year" class="form-control" min="1985" max="2026" placeholder="जैसे: 2020" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">अनुक्रमांक (Roll Number) <span class="req">*</span></label>
+                <input type="text" id="edu_10_roll" class="form-control" placeholder="10वीं का रोल नंबर" required>
+              </div>
+              <div class="col-md-2">
+                <label class="form-label">प्रतिशत (%) <span class="req">*</span></label>
+                <input type="text" id="edu_10_percent" class="form-control" placeholder="जैसे: 76.5" required>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-primary mb-2">2. इंटरमीडिएट (10+2 / Intermediate) विवरण (यदि लागू हो)</h6>
+            <div class="row g-3 mb-4 pb-3 border-bottom">
+              <div class="col-md-4">
+                <label class="form-label">बोर्ड का नाम (Board Name)</label>
+                <input type="text" id="edu_12_board" class="form-control" placeholder="जैसे: UP BOARD / CBSE">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">उत्तीर्ण वर्ष (Passing Year)</label>
+                <input type="number" id="edu_12_year" class="form-control" min="1985" max="2026" placeholder="जैसे: 2022">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">अनुक्रमांक (Roll Number)</label>
+                <input type="text" id="edu_12_roll" class="form-control" placeholder="12वीं का रोल नंबर">
+              </div>
+              <div class="col-md-2">
+                <label class="form-label">प्रतिशत (%)</label>
+                <input type="text" id="edu_12_percent" class="form-control" placeholder="जैसे: 72.0">
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">स्नातक / डिप्लोमा / अन्य उच्च योग्यता विवरण (Optional)</label>
+                <input type="text" id="edu_grad_details" class="form-control" placeholder="जैसे: B.A. / B.Sc. / पशुपालन डिप्लोमा, विश्वविद्यालय का नाम व वर्ष">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav-bar">
+          <button type="button" onclick="goToStep(2)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (पिछला)
+          </button>
+          <span class="text-muted small fw-semibold d-none d-md-inline">चरण 3 / 4: शैक्षणिक योग्यता विवरण</span>
+          <button type="button" onclick="goToStep(4)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (अगला) <i class="fa-solid fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 4: फ़ोटो, हस्ताक्षर एवं सबमिट ==================== -->
+      <div id="stepPanel4" class="step-panel d-none">
+        <div class="section-card">
+          <div class="section-head">भाग-5: नवीनतम फ़ोटो, हस्ताक्षर अपलोड एवं अंतिम सबमिट</div>
+          <div class="section-body">
+            <div class="row g-4 text-center">
+              <div class="col-md-6">
+                <div class="p-3 border rounded bg-light">
+                  <label class="form-label d-block">अभ्यर्थी की पासपोर्ट साइज़ फ़ोटो अपलोड करें <span class="req">*</span></label>
+                  <div class="preview-box" id="photoPreviewBox">
+                    <span class="text-muted small">फ़ोटो प्रीव्यू</span>
+                  </div>
+                  <input type="file" id="photoInput" accept="image/*" class="form-control form-control-sm mt-2" onchange="handleImageUpload(this, 'photo')">
+                  <small class="text-muted d-block mt-1">JPG / PNG प्रारूप (स्पष्ट चेहरा दिखना अनिवार्य है)</small>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 border rounded bg-light">
+                  <label class="form-label d-block">अभ्यर्थी के हस्ताक्षर (Signature) अपलोड करें <span class="req">*</span></label>
+                  <div class="preview-box sign-box" id="signPreviewBox">
+                    <span class="text-muted small">हस्ताक्षर प्रीव्यू</span>
+                  </div>
+                  <input type="file" id="signInput" accept="image/*" class="form-control form-control-sm mt-2" onchange="handleImageUpload(this, 'sign')">
+                  <small class="text-muted d-block mt-1">सफ़ेद कागज़ पर काले/नीले पेन से किए गए हस्ताक्षर</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-light border mt-4 mb-0">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="finalDeclaration">
+                <label class="form-check-label small fw-semibold" for="finalDeclaration">
+                  मैं घोषणा करता/करती हूँ कि मेरे द्वारा आवेदन प्रपत्र में भरी गई सभी सूचनाएं एवं संलग्न फ़ोटो व हस्ताक्षर पूर्णतः सत्य और सही हैं। किसी भी त्रुटि या असत्य सूचना पाए जाने पर मेरा आवेदन निरस्त किया जा सकता है।
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav-bar">
+          <button type="button" onclick="goToStep(3)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (पिछला)
+          </button>
+          <button type="button" id="finalSubmitBtn" onclick="submitApplication()" class="btn btn-success fw-bold px-5 py-2">
+            <i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal fade" id="successModal" data-bs-backdrop="static" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-circle-check me-2"></i>पंजीकरण सफलतापूर्वक पूर्ण हुआ!</h5>
+        </div>
+        <div class="modal-body text-center p-4">
+          <p class="mb-2">आपका ऑनलाइन पंजीकरण सफलतापूर्वक दर्ज कर लिया गया है। कृपया अपनी पंजीकरण संख्या सुरक्षित नोट कर लें:</p>
+          <div class="p-3 bg-light border rounded my-3">
+            <div class="small text-muted">पंजीकरण संख्या (Registration Number)</div>
+            <h3 class="fw-bold text-primary mb-0" id="modalRegNo">UP202600110</h3>
+          </div>
+          <p class="small text-danger fw-semibold mb-3">अगला चरण: कृपया कैंडिडेट लॉगिन पर जाकर आवेदन शुल्क (₹<span id="modalFee">250</span>) जमा करें।</p>
+          <a href="/login.html" class="btn btn-primary fw-bold w-100 py-2">अभी कैंडिडेट लॉगिन करें और शुल्क जमा करें →</a>
+        </div>
+      </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    let compressedPhotoBase64 = "";
-    let compressedSignBase64 = "";
+    let currentStep = 1;
+    let photoBase64 = "";
+    let signBase64 = "";
 
-    async function loadSchemes() {
+    // Load dynamic schemes & org title from CMS if available
+    window.addEventListener("DOMContentLoaded", async () => {
       try {
-        const res = await fetch('/api/site-content');
+        const res = await fetch("/api/site-content");
         const data = await res.json();
-        if (data.success && data.content && Array.isArray(data.content.schemes)) {
-          const select = document.getElementById('schemeSelect');
-          select.innerHTML = '<option value="">-- पद / योजना का चयन करें --</option>' +
-            data.content.schemes.map(s => `<option value="${s}">${s}</option>`).join('');
+        if (data.success && data.content) {
+          if (data.content.orgName) {
+            document.getElementById("portalOrgTitle").textContent = data.content.orgName;
+          }
+          if (Array.isArray(data.content.schemes) && data.content.schemes.length > 0) {
+            const sel = document.getElementById("scheme_name");
+            sel.innerHTML = '<option value="">-- पद / योजना का चयन करें --</option>';
+            data.content.schemes.forEach((s) => {
+              const title = typeof s === "string" ? s : (s.title || s.name || "");
+              if (title) {
+                const opt = document.createElement("option");
+                opt.value = title;
+                opt.textContent = title;
+                sel.appendChild(opt);
+              }
+            });
+          }
         }
       } catch (e) {}
+    });
+
+    function validateStep(step) {
+      const panel = document.getElementById(`stepPanel${step}`);
+      const requiredFields = panel.querySelectorAll("[required]");
+      for (const field of requiredFields) {
+        if (!field.value || !field.value.trim()) {
+          field.focus();
+          alert("कृपया आगे बढ़ने से पहले सभी अनिवार्य (*) फ़ील्ड भरें।");
+          return false;
+        }
+        if (field.pattern && !new RegExp(`^${field.pattern}$`).test(field.value.trim())) {
+          field.focus();
+          alert("कृपया सही प्रारूप में जानकारी दर्ज करें (जैसे 12 अंकों का आधार, 10 अंकों का मोबाइल, 6 अंकों का पिन कोड)।");
+          return false;
+        }
+      }
+      return true;
     }
 
-    function compressImage(file, maxWidth, maxHeight, callback) {
+    function goToStep(targetStep) {
+      // Moving forward requires validating current step
+      if (targetStep > currentStep && !validateStep(currentStep)) {
+        return;
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`stepPanel${i}`).classList.add("d-none");
+        const tab = document.getElementById(`tab${i}`);
+        tab.classList.remove("active", "done");
+        if (i < targetStep) tab.classList.add("done");
+        if (i === targetStep) tab.classList.add("active");
+      }
+
+      document.getElementById(`stepPanel${targetStep}`).classList.remove("d-none");
+      currentStep = targetStep;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleImageUpload(input, type) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = function(event) {
+      reader.onload = function (e) {
         const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          let w = img.width, h = img.height;
-          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-          if (h > maxHeight) { w = Math.round((w * maxHeight) / h); h = maxHeight; }
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxW = type === "photo" ? 300 : 320;
+          const maxH = type === "photo" ? 360 : 120;
+          let w = img.width;
+          let h = img.height;
+
+          if (w > maxW || h > maxH) {
+            const ratio = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
+          const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.72));
+          const compressed = canvas.toDataURL("image/jpeg", 0.8);
+
+          if (type === "photo") {
+            photoBase64 = compressed;
+            document.getElementById("photoPreviewBox").innerHTML = `<img src="${compressed}" alt="Photo">`;
+          } else {
+            signBase64 = compressed;
+            document.getElementById("signPreviewBox").innerHTML = `<img src="${compressed}" alt="Signature">`;
+          }
         };
-        img.src = event.target.result;
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    document.getElementById('photoInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      compressImage(file, 160, 200, (base64) => {
-        compressedPhotoBase64 = base64;
-        document.getElementById('photoPreview').innerHTML = `<img src="${base64}" alt="Photo">`;
-      });
-    });
-
-    document.getElementById('signInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      compressImage(file, 220, 75, (base64) => {
-        compressedSignBase64 = base64;
-        document.getElementById('signPreview').innerHTML = `<img src="${base64}" alt="Signature">`;
-      });
-    });
-
-    document.getElementById('fullRegistrationForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!compressedPhotoBase64 || !compressedSignBase64) {
-        return alert("कृपया फ़ोटो और हस्ताक्षर दोनों अपलोड करें।");
+    async function submitApplication() {
+      if (!photoBase64) {
+        alert("कृपया अपनी पासपोर्ट साइज़ फ़ोटो अपलोड करें।");
+        return;
+      }
+      if (!signBase64) {
+        alert("कृपया अपने हस्ताक्षर (Signature) अपलोड करें।");
+        return;
+      }
+      if (!document.getElementById("finalDeclaration").checked) {
+        alert("कृपया नीचे दिए गए घोषणा (Declaration) बॉक्स पर टिक करें।");
+        return;
       }
 
-      const btn = document.getElementById('submitBtn');
+      const btn = document.getElementById("finalSubmitBtn");
       btn.disabled = true;
-      btn.innerText = "पंजीकरण सबमिट हो रहा है...";
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> सबमिट हो रहा है...';
 
-      const formData = Object.fromEntries(new FormData(e.target).entries());
-      formData.photo_data = compressedPhotoBase64;
-      formData.sign_data = compressedSignBase64;
+      const payload = {
+        scheme_name: document.getElementById("scheme_name").value.trim(),
+        aadhaar: document.getElementById("aadhaar").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        full_name: document.getElementById("full_name").value.trim().toUpperCase(),
+        father_name: document.getElementById("father_name").value.trim().toUpperCase(),
+        mother_name: document.getElementById("mother_name").value.trim().toUpperCase(),
+        dob: document.getElementById("dob").value.trim(),
+        gender: document.getElementById("gender").value,
+        category: document.getElementById("category").value,
+        sub_category: document.getElementById("sub_category").value,
+        marital_status: document.getElementById("marital_status").value,
+        domicile_state: document.getElementById("domicile_state").value,
+        district: document.getElementById("district").value.trim(),
+        block_tehsil: document.getElementById("block_tehsil").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        pincode: document.getElementById("pincode").value.trim(),
+        edu_10_board: document.getElementById("edu_10_board").value.trim(),
+        edu_10_year: document.getElementById("edu_10_year").value.trim(),
+        edu_10_roll: document.getElementById("edu_10_roll").value.trim(),
+        edu_10_percent: document.getElementById("edu_10_percent").value.trim(),
+        edu_12_board: document.getElementById("edu_12_board").value.trim(),
+        edu_12_year: document.getElementById("edu_12_year").value.trim(),
+        edu_12_roll: document.getElementById("edu_12_roll").value.trim(),
+        edu_12_percent: document.getElementById("edu_12_percent").value.trim(),
+        edu_grad_details: document.getElementById("edu_grad_details").value.trim(),
+        photo_data: photoBase64,
+        sign_data: signBase64
+      };
 
       try {
-        const res = await fetch('/api/apply', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
+        const res = await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
-        const result = await res.json();
-        if (result.success) {
-          document.getElementById('fullRegistrationForm').classList.add('d-none');
-          const receiptSec = document.getElementById('receiptSection');
-          receiptSec.classList.remove('d-none');
-          document.getElementById('receiptContent').innerHTML = `
-            <div class="text-center border-bottom border-2 border-dark pb-2 mb-3">
-              <h4 class="fw-bold mb-0">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
-              <p class="mb-0 fw-semibold">ऑनलाइन पंजीकरण पावती रसीद (Acknowledgement Slip 2026-27)</p>
-            </div>
-            <div class="row">
-              <div class="col-9">
-                <table class="table table-bordered table-sm">
-                  <tr><th style="width:35%">पंजीकरण संख्या (Reg. No.)</th><td class="fw-bold text-danger fs-5">${result.reg_no}</td></tr>
-                  <tr><th>आवेदित पद / योजना</th><td class="fw-bold">${formData.scheme_name}</td></tr>
-                  <tr><th>निर्धारित आवेदन शुल्क</th><td class="fw-bold text-success">₹${result.fee_amount || '250'} (कैंडिडेट लॉगिन से भुगतान करें)</td></tr>
-                  <tr><th>अभ्यर्थी का नाम</th><td>${formData.full_name}</td></tr>
-                  <tr><th>पिता / पति का नाम</th><td>${formData.father_name}</td></tr>
-                  <tr><th>माता का नाम</th><td>${formData.mother_name}</td></tr>
-                  <tr><th>जन्मतिथि / लिंग / वर्ग</th><td>${formData.dob} | ${formData.gender} | ${formData.category} (${formData.sub_category})</td></tr>
-                  <tr><th>मोबाइल / ईमेल</th><td>${formData.mobile} | ${formData.email}</td></tr>
-                  <tr><th>आधार संख्या</th><td>${formData.aadhaar}</td></tr>
-                  <tr><th>पता एवं जनपद</th><td>${formData.address}, ब्लॉक: ${formData.block_tehsil}, जनपद: ${formData.district}, ${formData.domicile_state} - ${formData.pincode}</td></tr>
-                  <tr><th>10वीं योग्यता</th><td>${formData.edu_10_board} (${formData.edu_10_year}) - Roll: ${formData.edu_10_roll} - ${formData.edu_10_percent}</td></tr>
-                  <tr><th>12वीं योग्यता</th><td>${formData.edu_12_board || '-'} (${formData.edu_12_year || '-'}) - ${formData.edu_12_percent || '-'}</td></tr>
-                </table>
-              </div>
-              <div class="col-3 text-center">
-                <div class="border p-1 mb-2"><img src="${compressedPhotoBase64}" style="width:120px;height:150px;object-fit:contain;"></div>
-                <div class="border p-1"><img src="${compressedSignBase64}" style="width:140px;height:50px;object-fit:contain;"></div>
-                <small class="text-muted d-block mt-1">अभ्यर्थी हस्ताक्षर</small>
-              </div>
-            </div>
-          `;
-          window.scrollTo(0, 0);
+        const data = await res.json();
+
+        if (data.success) {
+          document.getElementById("modalRegNo").textContent = data.reg_no;
+          document.getElementById("modalFee").textContent = data.fee_amount || "250";
+          const modal = new bootstrap.Modal(document.getElementById("successModal"));
+          modal.show();
         } else {
-          alert("त्रुटि: " + result.error);
+          alert("पंजीकरण विफल: " + (data.error || "सर्वर त्रुटि"));
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)';
         }
       } catch (err) {
-        alert("सर्वर से संपर्क नहीं हो पाया।");
-      } finally {
+        alert("नेटवर्क त्रुटि: " + err.message);
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check-circle me-2"></i> अंतिम रूप से सबमिट करें (Final Submit)';
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)';
       }
-    });
-
-    loadSchemes();
+    }
   </script>
 </body>
 </html>
