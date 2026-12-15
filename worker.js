@@ -48,6 +48,36 @@ function getCategoryFee(cfg, category) {
   return fallback;
 }
 
+// Send Registration SMS to Candidate's Registered Mobile Number (Fast2SMS)
+async function sendRegistrationSMS(cfg, mobile, fullName, regNo, dob, feeAmount, siteOrigin) {
+  const cleanMobile = (mobile || "").replace(/\D/g, "").slice(-10);
+  const apiKey = (cfg.sms_api_key || "").trim();
+  if (cleanMobile.length !== 10 || !apiKey) return false;
+
+  const orgShort = (cfg.orgShort || "BPNL").trim();
+  const messageText = `Dear ${fullName}, your registration in ${orgShort} is successful. Reg No: ${regNo}, DOB: ${dob}, Fee: Rs.${feeAmount}. Login at ${siteOrigin}/login.html`;
+
+  try {
+    const res = await fetch("https://www.fast2sms.com/dev/bulkV2", {
+      method: "POST",
+      headers: {
+        "authorization": apiKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        route: "q",
+        message: messageText,
+        language: "english",
+        flash: 0,
+        numbers: cleanMobile
+      })
+    });
+    return res.ok;
+  } catch (e) {
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -62,6 +92,7 @@ export default {
           if (url.searchParams.get("admin") !== "1") {
             delete parsed.payu_salt;
             delete parsed.rzp_secret;
+            delete parsed.sms_api_key;
           }
           return Response.json({ success: true, content: parsed });
         } catch (err) {
@@ -206,7 +237,18 @@ export default {
           data.sign_data || "", currentFee
         ).run();
 
-        return Response.json({ success: true, reg_no: regNo, fee_amount: currentFee });
+        // Send SMS to Candidate's Registered Mobile Number
+        const smsSent = await sendRegistrationSMS(
+          cfg,
+          data.mobile,
+          data.full_name || "Candidate",
+          regNo,
+          data.dob || "",
+          currentFee,
+          url.origin
+        );
+
+        return Response.json({ success: true, reg_no: regNo, fee_amount: currentFee, sms_sent: smsSent });
       } catch (err) {
         return Response.json({ success: false, error: err.message }, { status: 500 });
       }
@@ -245,7 +287,7 @@ export default {
       }
     }
 
-    // 5A. UNIFIED PAYMENT GATEWAY INITIATE (PAYU MONEY OR RAZORPAY WITH CATEGORY FEE)
+    // 5A. UNIFIED PAYMENT GATEWAY INITIATE (PAYU MONEY OR RAZORPAY)
     if (url.pathname === "/api/payment/initiate" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
