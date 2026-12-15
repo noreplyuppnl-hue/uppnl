@@ -36,6 +36,18 @@ function resolveActiveGateway(cfg) {
   return null;
 }
 
+function getCategoryFee(cfg, category) {
+  const cat = (category || "").trim().toUpperCase();
+  const fallback = String(cfg.fee_ur || cfg.formFee || "1000").trim();
+
+  if (cat === "UR" || cat === "GEN" || cat === "GENERAL") return String(cfg.fee_ur || fallback).trim();
+  if (cat === "EWS") return String(cfg.fee_ews || fallback).trim();
+  if (cat === "OBC") return String(cfg.fee_obc || fallback).trim();
+  if (cat === "SC") return String(cfg.fee_sc || fallback).trim();
+  if (cat === "ST") return String(cfg.fee_st || fallback).trim();
+  return fallback;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -159,14 +171,14 @@ export default {
           return Response.json({ success: true });
         }
 
-        let currentFee = "1000";
+        // Calculate Category-wise Fee from CMS settings
+        let cfg = {};
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
-          if (cfgRow) {
-            const parsed = JSON.parse(cfgRow.content_json);
-            if (parsed.formFee) currentFee = parsed.formFee;
-          }
+          if (cfgRow) cfg = JSON.parse(cfgRow.content_json);
         } catch (e) {}
+
+        const currentFee = getCategoryFee(cfg, data.category);
 
         const lastRow = await env.DB.prepare("SELECT reg_no FROM applications ORDER BY id DESC LIMIT 1").first();
         let nextSeq = 110;
@@ -212,6 +224,18 @@ export default {
         if (!row) {
           return Response.json({ success: false, error: "पंजीकरण संख्या या जन्मतिथि मेल नहीं खा रही है।" }, { status: 401 });
         }
+
+        // Sync latest category fee if still UNPAID
+        if (row.payment_status !== "PAID") {
+          try {
+            const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
+            if (cfgRow) {
+              const cfg = JSON.parse(cfgRow.content_json);
+              row.fee_amount = getCategoryFee(cfg, row.category);
+            }
+          } catch (e) {}
+        }
+
         delete row.proctor_logs;
         if (Number(row.result_released) !== 1) {
           row.test_score = null;
@@ -223,7 +247,7 @@ export default {
       }
     }
 
-    // 5A. UNIFIED PAYMENT GATEWAY INITIATE (AUTO-SELECTS PAYU MONEY OR RAZORPAY)
+    // 5A. UNIFIED PAYMENT GATEWAY INITIATE (PAYU MONEY OR RAZORPAY WITH CATEGORY FEE)
     if (url.pathname === "/api/payment/initiate" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -233,14 +257,13 @@ export default {
 
         const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
         const cfg = cfgRow ? JSON.parse(cfgRow.content_json) : {};
-        const feeAmount = Number((appRow.fee_amount && appRow.fee_amount !== "0") ? appRow.fee_amount : (cfg.formFee || 1000));
+        const feeAmount = Number(getCategoryFee(cfg, appRow.category));
 
         const gateway = resolveActiveGateway(cfg);
         if (!gateway) {
           return Response.json({ success: false, error: "एडमिन पैनल में PayU Money या Razorpay की API Key सेट नहीं है।" }, { status: 400 });
         }
 
-        // OPTION A: PAYU MONEY
         if (gateway === "payu") {
           const payuKey = (cfg.payu_key || "").trim();
           const payuSalt = (cfg.payu_salt || "").trim();
@@ -258,10 +281,8 @@ export default {
           const udf1 = appRow.reg_no;
           const udf2 = appRow.dob;
 
-          // PayU SHA-512 Hash Formula: key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT
           const hashStr = `${payuKey}|${txnid}|${amountStr}|${productinfo}|${firstname}|${email}|${udf1}|${udf2}|||||||||${payuSalt}`;
           const hash = await sha512Hex(hashStr);
-
           const callbackBase = `${url.origin}/api/payment/payu-callback`;
 
           return Response.json({
@@ -285,7 +306,6 @@ export default {
           });
         }
 
-        // OPTION B: RAZORPAY
         if (gateway === "razorpay") {
           const rzpKey = (cfg.rzp_key || "").trim();
           const rzpSecret = (cfg.rzp_secret || "").trim();
@@ -298,7 +318,7 @@ export default {
               amount: Math.round(feeAmount * 100),
               currency: "INR",
               receipt: appRow.reg_no,
-              notes: { reg_no: appRow.reg_no }
+              notes: { reg_no: appRow.reg_no, category: appRow.category }
             })
           });
           const orderData = await rzpRes.json();
@@ -326,7 +346,7 @@ export default {
       }
     }
 
-    // 5B. PAYU MONEY CALLBACK (SERVER-TO-BROWSER POST REDIRECT)
+    // 5B. PAYU MONEY CALLBACK
     if (url.pathname === "/api/payment/payu-callback" && request.method === "POST") {
       try {
         const formData = await request.formData();
@@ -337,8 +357,8 @@ export default {
         const productinfo = (formData.get("productinfo") || "").toString();
         const firstname = (formData.get("firstname") || "").toString();
         const email = (formData.get("email") || "").toString();
-        const udf1 = (formData.get("udf1") || "").toString().trim().toUpperCase(); // reg_no
-        const udf2 = (formData.get("udf2") || "").toString().trim(); // dob
+        const udf1 = (formData.get("udf1") || "").toString().trim().toUpperCase();
+        const udf2 = (formData.get("udf2") || "").toString().trim();
         const postedHash = (formData.get("hash") || "").toString().toLowerCase();
         const additionalCharges = (formData.get("additionalCharges") || "").toString();
 
@@ -347,7 +367,6 @@ export default {
         const payuKey = (cfg.payu_key || "").trim();
         const payuSalt = (cfg.payu_salt || "").trim();
 
-        // Reverse Hash Verification: SALT|status||||||udf5|udf4|udf3|udf2|udf1|email|firstname|productinfo|amount|txnid|key
         let revSeq = `${payuSalt}|${status}|||||||||${udf2}|${udf1}|${email}|${firstname}|${productinfo}|${amount}|${txnid}|${payuKey}`;
         if (additionalCharges) {
           revSeq = `${additionalCharges}|${revSeq}`;
