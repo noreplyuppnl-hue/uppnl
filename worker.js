@@ -1,63 +1,39 @@
-async function selectPaytmAccount(cfg, env) {
-  const accounts = [
-    {
-      slot: "Account 1",
-      label: cfg.ptm1_label || "Paytm Account 1",
-      mid: (cfg.ptm1_mid || "").trim(),
-      mkey: (cfg.ptm1_key || "").trim(),
-      upi: (cfg.ptm1_upi || "").trim(),
-      website: (cfg.ptm1_website || "DEFAULT").trim()
-    },
-    {
-      slot: "Account 2",
-      label: cfg.ptm2_label || "Paytm Account 2",
-      mid: (cfg.ptm2_mid || "").trim(),
-      mkey: (cfg.ptm2_key || "").trim(),
-      upi: (cfg.ptm2_upi || "").trim(),
-      website: (cfg.ptm2_website || "DEFAULT").trim()
-    },
-    {
-      slot: "Account 3",
-      label: cfg.ptm3_label || "Paytm Account 3",
-      mid: (cfg.ptm3_mid || "").trim(),
-      mkey: (cfg.ptm3_key || "").trim(),
-      upi: (cfg.ptm3_upi || "").trim(),
-      website: (cfg.ptm3_website || "DEFAULT").trim()
-    }
-  ];
+async function sha512Hex(text) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(text);
+  const hashBuffer = await crypto.subtle.digest("SHA-512", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
-  const mode = cfg.ptm_mode || "rotate";
-  if (mode === "1" && (accounts[0].mid || accounts[0].upi)) return accounts[0];
-  if (mode === "2" && (accounts[1].mid || accounts[1].upi)) return accounts[1];
-  if (mode === "3" && (accounts[2].mid || accounts[2].upi)) return accounts[2];
+async function verifyRazorpaySignature(orderId, paymentId, signature, secret) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const data = encoder.encode(`${orderId}|${paymentId}`);
+  const sigBuffer = await crypto.subtle.sign("HMAC", key, data);
+  const generatedHex = Array.from(new Uint8Array(sigBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  return generatedHex === signature;
+}
 
-  const validAccounts = accounts.filter((a) => a.mid || a.upi);
-  if (validAccounts.length === 0) return null;
-  if (validAccounts.length === 1) return validAccounts[0];
+function resolveActiveGateway(cfg) {
+  const payuReady = Boolean((cfg.payu_key || "").trim() && (cfg.payu_salt || "").trim());
+  const rzpReady = Boolean((cfg.rzp_key || "").trim() && (cfg.rzp_secret || "").trim());
+  const pref = (cfg.pg_provider || "auto").trim();
 
-  try {
-    const { results } = await env.DB.prepare(
-      "SELECT payment_account, SUM(CAST(fee_amount AS REAL)) as total_amt FROM applications WHERE payment_status = 'PAID' GROUP BY payment_account"
-    ).all();
-
-    const totalsMap = {};
-    (results || []).forEach((row) => {
-      if (row.payment_account) totalsMap[row.payment_account] = Number(row.total_amt || 0);
-    });
-
-    let chosen = validAccounts[0];
-    let minAmt = totalsMap[chosen.slot] || 0;
-    for (let i = 1; i < validAccounts.length; i++) {
-      const amt = totalsMap[validAccounts[i].slot] || 0;
-      if (amt < minAmt) {
-        minAmt = amt;
-        chosen = validAccounts[i];
-      }
-    }
-    return chosen;
-  } catch (e) {
-    return validAccounts[0];
-  }
+  if (pref === "payu" && payuReady) return "payu";
+  if (pref === "razorpay" && rzpReady) return "razorpay";
+  if (payuReady) return "payu";
+  if (rzpReady) return "razorpay";
+  return null;
 }
 
 export default {
@@ -72,9 +48,8 @@ export default {
           if (!row) return Response.json({ success: true, content: null });
           const parsed = JSON.parse(row.content_json);
           if (url.searchParams.get("admin") !== "1") {
-            delete parsed.ptm1_key;
-            delete parsed.ptm2_key;
-            delete parsed.ptm3_key;
+            delete parsed.payu_salt;
+            delete parsed.rzp_secret;
           }
           return Response.json({ success: true, content: parsed });
         } catch (err) {
@@ -248,8 +223,8 @@ export default {
       }
     }
 
-    // 5. PAYTM BUSINESS CREATE ORDER & DYNAMIC QR API
-    if (url.pathname === "/api/paytm/create-order" && request.method === "POST") {
+    // 5A. UNIFIED PAYMENT GATEWAY INITIATE (AUTO-SELECTS PAYU MONEY OR RAZORPAY)
+    if (url.pathname === "/api/payment/initiate" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
         const appRow = await env.DB.prepare("SELECT * FROM applications WHERE UPPER(reg_no) = ? AND dob = ?")
@@ -260,47 +235,165 @@ export default {
         const cfg = cfgRow ? JSON.parse(cfgRow.content_json) : {};
         const feeAmount = Number((appRow.fee_amount && appRow.fee_amount !== "0") ? appRow.fee_amount : (cfg.formFee || 1000));
 
-        const selectedAcc = await selectPaytmAccount(cfg, env);
-        const fallbackUpi = (cfg.backupUpi || "9520063490@ptsbi").trim();
-        const targetUpi = (selectedAcc && selectedAcc.upi) ? selectedAcc.upi : fallbackUpi;
-        const accountSlot = selectedAcc ? selectedAcc.slot : "Backup UPI";
-        const orderId = `PTM_${appRow.reg_no}_${Date.now()}`;
+        const gateway = resolveActiveGateway(cfg);
+        if (!gateway) {
+          return Response.json({ success: false, error: "एडमिन पैनल में PayU Money या Razorpay की API Key सेट नहीं है।" }, { status: 400 });
+        }
 
-        const upiPayload = `upi://pay?pa=${encodeURIComponent(targetUpi)}&pn=${encodeURIComponent(cfg.orgName || "BPNL")}&am=${feeAmount}&cu=INR&tn=${encodeURIComponent(appRow.reg_no)}`;
-        const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiPayload)}`;
+        // OPTION A: PAYU MONEY
+        if (gateway === "payu") {
+          const payuKey = (cfg.payu_key || "").trim();
+          const payuSalt = (cfg.payu_salt || "").trim();
+          const payuEnv = (cfg.payu_env || "live").trim();
+          const actionUrl = payuEnv === "test"
+            ? "https://test.payu.in/_payment"
+            : "https://secure.payu.in/_payment";
 
-        return Response.json({
-          success: true,
-          order_id: orderId,
-          fee_inr: feeAmount,
-          account_slot: accountSlot,
-          mid: selectedAcc ? selectedAcc.mid : "",
-          upi_id: targetUpi,
-          upi_link: upiPayload,
-          qr_url: qrImageUrl
-        });
+          const txnid = `PAYU_${appRow.reg_no}_${Date.now()}`;
+          const amountStr = feeAmount.toFixed(2);
+          const productinfo = "Application Fee";
+          const firstname = (appRow.full_name || "Candidate").trim();
+          const email = (appRow.email || "candidate@uppnl.in").trim();
+          const phone = (appRow.mobile || "9999999999").trim();
+          const udf1 = appRow.reg_no;
+          const udf2 = appRow.dob;
+
+          // PayU SHA-512 Hash Formula: key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT
+          const hashStr = `${payuKey}|${txnid}|${amountStr}|${productinfo}|${firstname}|${email}|${udf1}|${udf2}|||||||||${payuSalt}`;
+          const hash = await sha512Hex(hashStr);
+
+          const callbackBase = `${url.origin}/api/payment/payu-callback`;
+
+          return Response.json({
+            success: true,
+            gateway: "payu",
+            action_url: actionUrl,
+            fields: {
+              key: payuKey,
+              txnid: txnid,
+              amount: amountStr,
+              productinfo: productinfo,
+              firstname: firstname,
+              email: email,
+              phone: phone,
+              udf1: udf1,
+              udf2: udf2,
+              surl: callbackBase,
+              furl: callbackBase,
+              hash: hash
+            }
+          });
+        }
+
+        // OPTION B: RAZORPAY
+        if (gateway === "razorpay") {
+          const rzpKey = (cfg.rzp_key || "").trim();
+          const rzpSecret = (cfg.rzp_secret || "").trim();
+          const authHeader = "Basic " + btoa(`${rzpKey}:${rzpSecret}`);
+
+          const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
+            method: "POST",
+            headers: { "Authorization": authHeader, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              amount: Math.round(feeAmount * 100),
+              currency: "INR",
+              receipt: appRow.reg_no,
+              notes: { reg_no: appRow.reg_no }
+            })
+          });
+          const orderData = await rzpRes.json();
+          if (!rzpRes.ok || !orderData.id) {
+            return Response.json({ success: false, error: orderData.error?.description || "Razorpay Order नहीं बन पाया" }, { status: 400 });
+          }
+
+          return Response.json({
+            success: true,
+            gateway: "razorpay",
+            order_id: orderData.id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            key_id: rzpKey,
+            fee_inr: feeAmount,
+            candidate: {
+              name: appRow.full_name,
+              email: appRow.email,
+              mobile: appRow.mobile
+            }
+          });
+        }
       } catch (err) {
         return Response.json({ success: false, error: err.message }, { status: 500 });
       }
     }
 
-    // 5B. PAYTM BUSINESS UTR VERIFY API
-    if (url.pathname === "/api/paytm/verify" && request.method === "POST") {
+    // 5B. PAYU MONEY CALLBACK (SERVER-TO-BROWSER POST REDIRECT)
+    if (url.pathname === "/api/payment/payu-callback" && request.method === "POST") {
       try {
-        const { reg_no, dob, utr_no, account_slot, fee_inr } = await request.json();
-        const cleanUtr = (utr_no || "").trim().toUpperCase();
-        if (cleanUtr.length < 10) {
-          return Response.json({ success: false, error: "कृपया सही 12 अंकों का Paytm / UPI UTR नंबर दर्ज करें।" }, { status: 400 });
-        }
+        const formData = await request.formData();
+        const status = (formData.get("status") || "").toString().toLowerCase();
+        const txnid = (formData.get("txnid") || "").toString();
+        const mihpayid = (formData.get("mihpayid") || txnid).toString();
+        const amount = (formData.get("amount") || "").toString();
+        const productinfo = (formData.get("productinfo") || "").toString();
+        const firstname = (formData.get("firstname") || "").toString();
+        const email = (formData.get("email") || "").toString();
+        const udf1 = (formData.get("udf1") || "").toString().trim().toUpperCase(); // reg_no
+        const udf2 = (formData.get("udf2") || "").toString().trim(); // dob
+        const postedHash = (formData.get("hash") || "").toString().toLowerCase();
+        const additionalCharges = (formData.get("additionalCharges") || "").toString();
 
-        const dup = await env.DB.prepare("SELECT reg_no FROM applications WHERE transaction_id = ?").bind(cleanUtr).first();
-        if (dup && dup.reg_no !== (reg_no || "").trim().toUpperCase()) {
-          return Response.json({ success: false, error: "यह UTR नंबर पहले ही किसी अन्य आवेदन में दर्ज हो चुका है।" }, { status: 400 });
+        const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
+        const cfg = cfgRow ? JSON.parse(cfgRow.content_json) : {};
+        const payuKey = (cfg.payu_key || "").trim();
+        const payuSalt = (cfg.payu_salt || "").trim();
+
+        // Reverse Hash Verification: SALT|status||||||udf5|udf4|udf3|udf2|udf1|email|firstname|productinfo|amount|txnid|key
+        let revSeq = `${payuSalt}|${status}|||||||||${udf2}|${udf1}|${email}|${firstname}|${productinfo}|${amount}|${txnid}|${payuKey}`;
+        if (additionalCharges) {
+          revSeq = `${additionalCharges}|${revSeq}`;
         }
+        const expectedHash = await sha512Hex(revSeq);
+
+        if (status === "success" && postedHash === expectedHash && udf1) {
+          await env.DB.prepare(
+            "UPDATE applications SET payment_status = 'PAID', transaction_id = ?, fee_amount = ?, payment_account = 'PayU Money' WHERE UPPER(reg_no) = ?"
+          ).bind(mihpayid, String(Number(amount)), udf1).run();
+
+          return new Response(
+            `<!DOCTYPE html><html><head><meta charset="UTF-8"><script>
+              alert("PayU Money से ₹${amount} का भुगतान सफलतापूर्वक पूर्ण हो गया है!");
+              window.location.href = "/login.html";
+            <\/script></head><body>Redirecting...</body></html>`,
+            { headers: { "Content-Type": "text/html; charset=utf-8" } }
+          );
+        } else {
+          return new Response(
+            `<!DOCTYPE html><html><head><meta charset="UTF-8"><script>
+              alert("PayU भुगतान असफल रहा या सत्यापित नहीं हो सका। कृपया पुनः प्रयास करें।");
+              window.location.href = "/login.html";
+            <\/script></head><body>Redirecting...</body></html>`,
+            { headers: { "Content-Type": "text/html; charset=utf-8" } }
+          );
+        }
+      } catch (err) {
+        return new Response("PayU Callback Error: " + err.message, { status: 500 });
+      }
+    }
+
+    // 5C. RAZORPAY VERIFY API
+    if (url.pathname === "/api/payment/razorpay-verify" && request.method === "POST") {
+      try {
+        const { reg_no, dob, razorpay_order_id, razorpay_payment_id, razorpay_signature, fee_inr } = await request.json();
+        const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
+        const cfg = cfgRow ? JSON.parse(cfgRow.content_json) : {};
+        const secret = (cfg.rzp_secret || "").trim();
+
+        const isValid = await verifyRazorpaySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature, secret);
+        if (!isValid) return Response.json({ success: false, error: "Razorpay पेमेंट सिग्नेचर सत्यापित नहीं हुआ!" }, { status: 400 });
 
         await env.DB.prepare(
-          "UPDATE applications SET payment_status = 'PAID', transaction_id = ?, fee_amount = ?, payment_account = ? WHERE UPPER(reg_no) = ? AND dob = ?"
-        ).bind(cleanUtr, String(fee_inr), account_slot || "Account 1", (reg_no || "").trim().toUpperCase(), (dob || "").trim()).run();
+          "UPDATE applications SET payment_status = 'PAID', transaction_id = ?, fee_amount = ?, payment_account = 'Razorpay' WHERE UPPER(reg_no) = ? AND dob = ?"
+        ).bind(razorpay_payment_id, String(fee_inr), (reg_no || "").trim().toUpperCase(), (dob || "").trim()).run();
 
         return Response.json({ success: true });
       } catch (err) {
@@ -390,11 +483,11 @@ export default {
         const negMark = Number(cfg.examNegMark || 0);
 
         const { results: qList } = await env.DB.prepare("SELECT id, correct_opt FROM exam_questions").all();
-        let rightCount = 0, wrongCount = 0, unattemptedCount = 0;
+        let rightCount = 0, wrongCount = 0;
 
         qList.forEach((q) => {
           const given = (answers || {})[q.id];
-          if (!given) unattemptedCount++;
+          if (!given) return;
           else if (given === q.correct_opt) rightCount++;
           else wrongCount++;
         });

@@ -6,6 +6,7 @@
   <title>कैंडिडेट लॉगिन एवं डैशबोर्ड | भारतीय पशुपालन निगम लिमिटेड</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     body { background: #f1f5f9; font-family: 'Segoe UI', sans-serif; }
     .top-bar { background: linear-gradient(90deg, #072f5f 0%, #0b4a8f 100%); color: #fff; padding: 14px 0; border-bottom: 4px solid #f97316; }
@@ -19,7 +20,7 @@
     <div class="container d-flex justify-content-between align-items-center">
       <div>
         <h5 class="fw-bold mb-0" id="headerOrg">भारतीय पशुपालन निगम लिमिटेड</h5>
-        <div class="small text-warning">अभ्यर्थी लॉगिन, Paytm शुल्क भुगतान, एडमिट कार्ड एवं ऑनलाइन परीक्षा पोर्टल</div>
+        <div class="small text-warning">अभ्यर्थी लॉगिन, ऑनलाइन शुल्क भुगतान, एडमिट कार्ड एवं परीक्षा पोर्टल</div>
       </div>
       <div class="d-flex gap-2">
         <a href="/apply.html" class="btn btn-warning btn-sm fw-bold">नया पंजीकरण</a>
@@ -66,7 +67,7 @@
             <tr><th style="width:28%;">पिता का नाम</th><td id="dFather">-</td><th>माता का नाम</th><td id="dMother">-</td></tr>
             <tr><th>जन्म तिथि</th><td id="dDob">-</td><th>श्रेणी / लिंग</th><td id="dCatGen">-</td></tr>
             <tr><th>मोबाइल नंबर</th><td id="dMobile">-</td><th>ईमेल आईडी</th><td id="dEmail">-</td></tr>
-            <tr><th>आवेदन शुल्क स्थिति</th><td id="dPayStatus">-</td><th>UTR / ट्रांजेक्शन ID</th><td id="dTxnId">-</td></tr>
+            <tr><th>आवेदन शुल्क स्थिति</th><td id="dPayStatus">-</td><th>ट्रांजेक्शन ID</th><td id="dTxnId">-</td></tr>
           </table>
         </div>
         <div class="col-md-3 text-center">
@@ -75,15 +76,15 @@
         </div>
       </div>
 
-      <!-- ACTION CARDS: PAYTM FEE / ADMIT CARD / ONLINE TEST -->
+      <!-- ACTION CARDS: ONLINE FEE / ADMIT CARD / ONLINE TEST -->
       <div class="row g-3 mt-3 no-print">
-        <!-- 1. Paytm Fee Box -->
+        <!-- 1. Online Fee Box -->
         <div class="col-md-4">
           <div class="border rounded p-3 h-100 bg-light text-center">
-            <h6 class="fw-bold text-primary"><i class="fa-solid fa-wallet me-1"></i>1. आवेदन शुल्क (Paytm)</h6>
+            <h6 class="fw-bold text-primary"><i class="fa-solid fa-credit-card me-1"></i>1. ऑनलाइन शुल्क भुगतान</h6>
             <p class="small text-muted mb-2" id="payBoxText">शुल्क भुगतान स्थिति</p>
-            <button type="button" id="payNowBtn" onclick="openPaytmModal()" class="btn btn-warning fw-bold w-100">
-              Paytm Business से शुल्क जमा करें
+            <button type="button" id="payNowBtn" onclick="startOnlinePayment()" class="btn btn-warning fw-bold w-100">
+              ऑनलाइन शुल्क जमा करें (Pay Now)
             </button>
           </div>
         </div>
@@ -111,7 +112,7 @@
         </div>
       </div>
 
-      <!-- RESULT BOX (If Published) -->
+      <!-- RESULT BOX -->
       <div id="resultBox" class="alert alert-info mt-3 mb-0 d-none">
         <h6 class="fw-bold mb-1"><i class="fa-solid fa-award me-1"></i>ऑनलाइन परीक्षा परिणाम (Exam Result):</h6>
         <div id="resultText" class="fw-semibold"></div>
@@ -133,45 +134,12 @@
     </div>
   </div>
 
-  <!-- PAYTM BUSINESS PAYMENT MODAL -->
-  <div class="modal fade" id="paytmPayModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header text-white" style="background: #002e6e;">
-          <h5 class="modal-title fw-bold">Paytm Business ऑनलाइन शुल्क भुगतान</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body text-center p-4">
-          <span class="badge bg-info text-dark mb-2" id="ptmSlotTag">Paytm Business Merchant</span>
-          <h4 class="fw-bold text-success mb-1">देय शुल्क: ₹<span id="ptmFeeDisplay">1000</span></h4>
-          <p class="small text-muted mb-2">Paytm, PhonePe, GPay या किसी भी UPI ऐप से नीचे दिए गए QR को स्कैन कर भुगतान करें</p>
-
-          <div class="p-2 border rounded d-inline-block bg-white shadow-sm my-2">
-            <img id="ptmQrImg" src="" alt="Paytm QR" style="width: 210px; height: 210px;">
-          </div>
-          <div class="small fw-bold text-primary mb-3">Paytm UPI ID: <span id="ptmUpiDisplay">-</span></div>
-
-          <a id="ptmDirectAppBtn" href="#" class="btn btn-outline-primary btn-sm fw-bold mb-3 w-100">
-            मोबाइल में सीधे Paytm / UPI ऐप खोलें →
-          </a>
-
-          <div class="text-start border-top pt-3">
-            <label class="form-label small fw-bold">भुगतान के बाद 12 अंकों का UTR / Ref No. दर्ज करें <span class="text-danger">*</span></label>
-            <input type="text" id="ptmUtrInput" class="form-control mb-2" maxlength="16" placeholder="जैसे: 435012894512">
-            <button type="button" id="ptmVerifyBtn" onclick="submitPaytmUtr()" class="btn btn-success w-100 fw-bold py-2">
-              भुगतान सत्यापित करें (Verify &amp; Submit)
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- HIDDEN FORM FOR PAYU MONEY AUTO SUBMIT -->
+  <form id="payuHiddenForm" method="POST" action="" class="d-none"></form>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     let cand = null;
-    let currentPaySlot = "";
-    let currentPayFee = 0;
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedReg = sessionStorage.getItem("uppnl_cand_reg");
@@ -269,54 +237,91 @@
       }
     }
 
-    async function openPaytmModal() {
-      const res = await fetch("/api/paytm/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reg_no: cand.reg_no, dob: cand.dob })
-      });
-      const data = await res.json();
-      if (!data.success) return alert(data.error || "Paytm ऑर्डर त्रुटि");
-
-      currentPaySlot = data.account_slot;
-      currentPayFee = data.fee_inr;
-
-      document.getElementById("ptmSlotTag").textContent = "Paytm Business (" + data.account_slot + ")";
-      document.getElementById("ptmFeeDisplay").textContent = data.fee_inr;
-      document.getElementById("ptmQrImg").src = data.qr_url;
-      document.getElementById("ptmUpiDisplay").textContent = data.upi_id;
-      document.getElementById("ptmDirectAppBtn").href = data.upi_link;
-
-      new bootstrap.Modal(document.getElementById("paytmPayModal")).show();
-    }
-
-    async function submitPaytmUtr() {
-      const utr = document.getElementById("ptmUtrInput").value.trim();
-      if (utr.length < 10) return alert("कृपया सही 12 अंकों का UTR / Transaction ID दर्ज करें।");
-
-      const btn = document.getElementById("ptmVerifyBtn");
+    async function startOnlinePayment() {
+      const btn = document.getElementById("payNowBtn");
       btn.disabled = true;
-      btn.textContent = "सत्यापित हो रहा है...";
+      btn.textContent = "पेमेंट गेटवे खुल रहा है...";
 
-      const res = await fetch("/api/paytm/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          reg_no: cand.reg_no,
-          dob: cand.dob,
-          utr_no: utr,
-          account_slot: currentPaySlot,
-          fee_inr: currentPayFee
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert("Paytm भुगतान सफलतापूर्वक दर्ज हो गया है!");
-        location.reload();
-      } else {
-        alert(data.error || "सत्यापन विफल");
+      try {
+        const res = await fetch("/api/payment/initiate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reg_no: cand.reg_no, dob: cand.dob })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          alert(data.error || "पेमेंट गेटवे शुरू नहीं हो सका");
+          btn.disabled = false;
+          btn.textContent = "ऑनलाइन शुल्क जमा करें (Pay Now)";
+          return;
+        }
+
+        // 1. PAYU MONEY REDIRECT
+        if (data.gateway === "payu") {
+          const form = document.getElementById("payuHiddenForm");
+          form.action = data.action_url;
+          form.innerHTML = "";
+          Object.entries(data.fields).forEach(([k, v]) => {
+            const inp = document.createElement("input");
+            inp.type = "hidden";
+            inp.name = k;
+            inp.value = v;
+            form.appendChild(inp);
+          });
+          form.submit();
+          return;
+        }
+
+        // 2. RAZORPAY CHECKOUT POPUP
+        if (data.gateway === "razorpay") {
+          const options = {
+            key: data.key_id,
+            amount: data.amount,
+            currency: data.currency,
+            name: "भारतीय पशुपालन निगम लिमिटेड",
+            description: "Application Fee - " + cand.reg_no,
+            order_id: data.order_id,
+            prefill: {
+              name: data.candidate.name,
+              email: data.candidate.email,
+              contact: data.candidate.mobile
+            },
+            handler: async function (response) {
+              const vRes = await fetch("/api/payment/razorpay-verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  reg_no: cand.reg_no,
+                  dob: cand.dob,
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                  fee_inr: data.fee_inr
+                })
+              });
+              const vData = await vRes.json();
+              if (vData.success) {
+                alert("Razorpay भुगतान सफलतापूर्वक पूर्ण हो गया है!");
+                location.reload();
+              } else {
+                alert(vData.error || "पेमेंट वेरिफिकेशन विफल");
+              }
+            },
+            modal: {
+              ondismiss: function () {
+                btn.disabled = false;
+                btn.textContent = "ऑनलाइन शुल्क जमा करें (Pay Now)";
+              }
+            }
+          };
+          const rzp = new Razorpay(options);
+          rzp.open();
+        }
+      } catch (err) {
+        alert("नेटवर्क त्रुटि: " + err.message);
         btn.disabled = false;
-        btn.textContent = "भुगतान सत्यापित करें (Verify & Submit)";
+        btn.textContent = "ऑनलाइन शुल्क जमा करें (Pay Now)";
       }
     }
 
