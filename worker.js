@@ -1,33 +1,37 @@
-async function verifyRazorpaySignature(orderId, paymentId, signature, secret) {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const data = encoder.encode(`${orderId}|${paymentId}`);
-  const sigBuffer = await crypto.subtle.sign("HMAC", key, data);
-  const generatedHex = Array.from(new Uint8Array(sigBuffer))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-  return generatedHex === signature;
-}
-
-async function selectRazorpayAccount(cfg, env) {
+async function selectPaytmAccount(cfg, env) {
   const accounts = [
-    { slot: "Account 1", label: cfg.rzp1_label || "Account 1", key_id: (cfg.rzp1_key || "").trim(), key_secret: (cfg.rzp1_secret || "").trim() },
-    { slot: "Account 2", label: cfg.rzp2_label || "Account 2", key_id: (cfg.rzp2_key || "").trim(), key_secret: (cfg.rzp2_secret || "").trim() },
-    { slot: "Account 3", label: cfg.rzp3_label || "Account 3", key_id: (cfg.rzp3_key || "").trim(), key_secret: (cfg.rzp3_secret || "").trim() }
+    {
+      slot: "Account 1",
+      label: cfg.ptm1_label || "Paytm Account 1",
+      mid: (cfg.ptm1_mid || "").trim(),
+      mkey: (cfg.ptm1_key || "").trim(),
+      upi: (cfg.ptm1_upi || "").trim(),
+      website: (cfg.ptm1_website || "DEFAULT").trim()
+    },
+    {
+      slot: "Account 2",
+      label: cfg.ptm2_label || "Paytm Account 2",
+      mid: (cfg.ptm2_mid || "").trim(),
+      mkey: (cfg.ptm2_key || "").trim(),
+      upi: (cfg.ptm2_upi || "").trim(),
+      website: (cfg.ptm2_website || "DEFAULT").trim()
+    },
+    {
+      slot: "Account 3",
+      label: cfg.ptm3_label || "Paytm Account 3",
+      mid: (cfg.ptm3_mid || "").trim(),
+      mkey: (cfg.ptm3_key || "").trim(),
+      upi: (cfg.ptm3_upi || "").trim(),
+      website: (cfg.ptm3_website || "DEFAULT").trim()
+    }
   ];
 
-  const mode = cfg.rzp_mode || "rotate";
-  if (mode === "1" && accounts[0].key_id && accounts[0].key_secret) return accounts[0];
-  if (mode === "2" && accounts[1].key_id && accounts[1].key_secret) return accounts[1];
-  if (mode === "3" && accounts[2].key_id && accounts[2].key_secret) return accounts[2];
+  const mode = cfg.ptm_mode || "rotate";
+  if (mode === "1" && (accounts[0].mid || accounts[0].upi)) return accounts[0];
+  if (mode === "2" && (accounts[1].mid || accounts[1].upi)) return accounts[1];
+  if (mode === "3" && (accounts[2].mid || accounts[2].upi)) return accounts[2];
 
-  const validAccounts = accounts.filter((a) => a.key_id && a.key_secret);
+  const validAccounts = accounts.filter((a) => a.mid || a.upi);
   if (validAccounts.length === 0) return null;
   if (validAccounts.length === 1) return validAccounts[0];
 
@@ -68,9 +72,9 @@ export default {
           if (!row) return Response.json({ success: true, content: null });
           const parsed = JSON.parse(row.content_json);
           if (url.searchParams.get("admin") !== "1") {
-            delete parsed.rzp1_secret;
-            delete parsed.rzp2_secret;
-            delete parsed.rzp3_secret;
+            delete parsed.ptm1_key;
+            delete parsed.ptm2_key;
+            delete parsed.ptm3_key;
           }
           return Response.json({ success: true, content: parsed });
         } catch (err) {
@@ -138,6 +142,13 @@ export default {
           return Response.json({ success: true });
         }
 
+        if (data.action === "mark_paid") {
+          if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          await env.DB.prepare("UPDATE applications SET payment_status = 'PAID', transaction_id = COALESCE(NULLIF(transaction_id,''), 'ADMIN_VERIFIED') WHERE id = ?")
+            .bind(data.id).run();
+          return Response.json({ success: true });
+        }
+
         if (data.action === "issue_admit") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           const appRow = await env.DB.prepare("SELECT payment_status FROM applications WHERE id = ?").bind(data.id).first();
@@ -173,7 +184,7 @@ export default {
           return Response.json({ success: true });
         }
 
-        let currentFee = "250";
+        let currentFee = "1000";
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
           if (cfgRow) {
@@ -237,8 +248,8 @@ export default {
       }
     }
 
-    // 5. Razorpay Create Order & Verify APIs
-    if (url.pathname === "/api/razorpay/create-order" && request.method === "POST") {
+    // 5. PAYTM BUSINESS CREATE ORDER & DYNAMIC QR API
+    if (url.pathname === "/api/paytm/create-order" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
         const appRow = await env.DB.prepare("SELECT * FROM applications WHERE UPPER(reg_no) = ? AND dob = ?")
@@ -247,52 +258,49 @@ export default {
 
         const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
         const cfg = cfgRow ? JSON.parse(cfgRow.content_json) : {};
-        const feeAmount = Number((appRow.fee_amount && appRow.fee_amount !== "0") ? appRow.fee_amount : (cfg.formFee || 250));
+        const feeAmount = Number((appRow.fee_amount && appRow.fee_amount !== "0") ? appRow.fee_amount : (cfg.formFee || 1000));
 
-        const selectedAcc = await selectRazorpayAccount(cfg, env);
-        if (!selectedAcc) return Response.json({ success: false, error: "एडमिन पैनल में कोई Razorpay Account API Key सेट नहीं है।" }, { status: 400 });
+        const selectedAcc = await selectPaytmAccount(cfg, env);
+        const fallbackUpi = (cfg.backupUpi || "9520063490@ptsbi").trim();
+        const targetUpi = (selectedAcc && selectedAcc.upi) ? selectedAcc.upi : fallbackUpi;
+        const accountSlot = selectedAcc ? selectedAcc.slot : "Backup UPI";
+        const orderId = `PTM_${appRow.reg_no}_${Date.now()}`;
 
-        const authHeader = "Basic " + btoa(`${selectedAcc.key_id}:${selectedAcc.key_secret}`);
-        const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
-          method: "POST",
-          headers: { "Authorization": authHeader, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            amount: Math.round(feeAmount * 100),
-            currency: "INR",
-            receipt: appRow.reg_no,
-            notes: { reg_no: appRow.reg_no, account_slot: selectedAcc.slot }
-          })
-        });
-        const orderData = await rzpRes.json();
-        if (!rzpRes.ok || !orderData.id) {
-          return Response.json({ success: false, error: orderData.error?.description || "Razorpay Order नहीं बन पाया" }, { status: 400 });
-        }
+        const upiPayload = `upi://pay?pa=${encodeURIComponent(targetUpi)}&pn=${encodeURIComponent(cfg.orgName || "BPNL")}&am=${feeAmount}&cu=INR&tn=${encodeURIComponent(appRow.reg_no)}`;
+        const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiPayload)}`;
+
         return Response.json({
-          success: true, order_id: orderData.id, amount: orderData.amount, currency: orderData.currency,
-          key_id: selectedAcc.key_id, account_slot: selectedAcc.slot, fee_inr: feeAmount
+          success: true,
+          order_id: orderId,
+          fee_inr: feeAmount,
+          account_slot: accountSlot,
+          mid: selectedAcc ? selectedAcc.mid : "",
+          upi_id: targetUpi,
+          upi_link: upiPayload,
+          qr_url: qrImageUrl
         });
       } catch (err) {
         return Response.json({ success: false, error: err.message }, { status: 500 });
       }
     }
 
-    if (url.pathname === "/api/razorpay/verify" && request.method === "POST") {
+    // 5B. PAYTM BUSINESS UTR VERIFY API
+    if (url.pathname === "/api/paytm/verify" && request.method === "POST") {
       try {
-        const { reg_no, dob, razorpay_order_id, razorpay_payment_id, razorpay_signature, account_slot, fee_inr } = await request.json();
-        const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
-        const cfg = cfgRow ? JSON.parse(cfgRow.content_json) : {};
+        const { reg_no, dob, utr_no, account_slot, fee_inr } = await request.json();
+        const cleanUtr = (utr_no || "").trim().toUpperCase();
+        if (cleanUtr.length < 10) {
+          return Response.json({ success: false, error: "कृपया सही 12 अंकों का Paytm / UPI UTR नंबर दर्ज करें।" }, { status: 400 });
+        }
 
-        let secret = "";
-        if (account_slot === "Account 1") secret = (cfg.rzp1_secret || "").trim();
-        else if (account_slot === "Account 2") secret = (cfg.rzp2_secret || "").trim();
-        else if (account_slot === "Account 3") secret = (cfg.rzp3_secret || "").trim();
-
-        const isValid = await verifyRazorpaySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature, secret);
-        if (!isValid) return Response.json({ success: false, error: "पेमेंट सिग्नेचर सत्यापित नहीं हुआ!" }, { status: 400 });
+        const dup = await env.DB.prepare("SELECT reg_no FROM applications WHERE transaction_id = ?").bind(cleanUtr).first();
+        if (dup && dup.reg_no !== (reg_no || "").trim().toUpperCase()) {
+          return Response.json({ success: false, error: "यह UTR नंबर पहले ही किसी अन्य आवेदन में दर्ज हो चुका है।" }, { status: 400 });
+        }
 
         await env.DB.prepare(
           "UPDATE applications SET payment_status = 'PAID', transaction_id = ?, fee_amount = ?, payment_account = ? WHERE UPPER(reg_no) = ? AND dob = ?"
-        ).bind(razorpay_payment_id, String(fee_inr), account_slot || "Account 1", (reg_no || "").trim().toUpperCase(), dob).run();
+        ).bind(cleanUtr, String(fee_inr), account_slot || "Account 1", (reg_no || "").trim().toUpperCase(), (dob || "").trim()).run();
 
         return Response.json({ success: true });
       } catch (err) {
@@ -325,7 +333,7 @@ export default {
       }
     }
 
-    // 7. CANDIDATE EXAM START API (Includes Candidate Uploaded Photo for Top-Right Comparison)
+    // 7. CANDIDATE EXAM START API
     if (url.pathname === "/api/exam/start" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -355,7 +363,7 @@ export default {
             photo_data: appRow.photo_data || ""
           },
           config: {
-            title: cfg.examTitle || "UPPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27",
+            title: cfg.examTitle || "BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27",
             duration: Number(cfg.examDuration || 30),
             posMark: Number(cfg.examPosMark || 1),
             negMark: Number(cfg.examNegMark || 0)

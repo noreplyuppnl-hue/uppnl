@@ -6,618 +6,466 @@
   <title>मास्टर एडमिन पैनल (CMS) - भारतीय पशुपालन निगम लिमिटेड</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f1f5f9; font-family: 'Segoe UI', sans-serif; }
+    .admin-header { background: #0b3d75; color: #fff; padding: 14px 0; border-bottom: 4px solid #f97316; }
+    .card-box { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .section-title { color: #0284c7; font-weight: 700; font-size: 18px; }
+  </style>
 </head>
-<body class="bg-light">
+<body>
 
-  <nav class="navbar navbar-dark px-3" style="background: #0b3d75;">
-    <span class="navbar-brand fw-bold"><i class="fa-solid fa-shield-halved me-2 text-warning"></i>BPNL मास्टर एडमिन कंट्रोल पैनल</span>
-    <a href="/" target="_blank" class="btn btn-warning btn-sm fw-bold">लाइव वेबसाइट देखें ↗</a>
-  </nav>
-
-  <div class="container my-4">
-    <div id="loginBox" class="card shadow-sm mx-auto p-4" style="max-width: 420px;">
-      <h5 class="fw-bold text-center text-primary mb-3">एडमिन लॉगिन</h5>
-      <input type="password" id="adminPass" class="form-control mb-3" placeholder="पासवर्ड दर्ज करें">
-      <button onclick="loginAdmin()" class="btn btn-primary w-100 fw-bold">लॉगिन करें</button>
-    </div>
-
-    <div id="dashboardBox" class="d-none">
-      <!-- Live Collection Summary Cards -->
-      <div class="row g-3 mb-4">
-        <div class="col-md-3 col-6"><div class="card shadow-sm border-0 border-start border-4 border-primary p-3 h-100"><div class="small fw-bold text-primary" id="card_acc1_title">Razorpay Account 1</div><div class="fs-4 fw-bold text-dark mt-1">₹<span id="card_acc1_amt">0</span></div><small class="text-muted"><span id="card_acc1_cnt">0</span> कैंडिडेट Paid</small></div></div>
-        <div class="col-md-3 col-6"><div class="card shadow-sm border-0 border-start border-4 border-success p-3 h-100"><div class="small fw-bold text-success" id="card_acc2_title">Razorpay Account 2</div><div class="fs-4 fw-bold text-dark mt-1">₹<span id="card_acc2_amt">0</span></div><small class="text-muted"><span id="card_acc2_cnt">0</span> कैंडिडेट Paid</small></div></div>
-        <div class="col-md-3 col-6"><div class="card shadow-sm border-0 border-start border-4 border-warning p-3 h-100"><div class="small fw-bold text-dark" id="card_acc3_title">Razorpay Account 3</div><div class="fs-4 fw-bold text-dark mt-1">₹<span id="card_acc3_amt">0</span></div><small class="text-muted"><span id="card_acc3_cnt">0</span> कैंडिडेट Paid</small></div></div>
-        <div class="col-md-3 col-6"><div class="card shadow-sm border-0 border-start border-4 border-danger p-3 h-100 bg-white"><div class="small fw-bold text-danger">कुल कलेक्शन (Total Paid)</div><div class="fs-4 fw-bold text-success mt-1">₹<span id="card_total_amt">0</span></div><small class="text-muted">कुल <span id="card_total_cnt">0</span> सफल भुगतान</small></div></div>
-      </div>
-
-      <ul class="nav nav-tabs mb-3 fw-bold" id="adminTabs">
-        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabPaidApps">1. Fees Paid व Admit Card (<span id="paidCount">0</span>)</button></li>
-        <li class="nav-item"><button class="nav-link text-danger" data-bs-toggle="tab" data-bs-target="#tabExamControl">2. Online Test, Camera व Result (<span id="examQCount">0</span> Qs)</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAllApps">3. सभी आवेदन (<span id="appCount">0</span>)</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFeeSettings">4. Razorpay (3 Accounts), फीस व पद</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabNotices">5. नोटिस बोर्ड</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabMenuPages">6. मेन्यू व पेजेस</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGeneral">7. Logo व संपूर्ण वेबसाइट कंटेंट</button></li>
-      </ul>
-
-      <div class="tab-content">
-        <!-- TAB 1 -->
-        <div class="tab-pane fade show active" id="tabPaidApps">
-          <div class="card shadow-sm p-4 border-top border-4 border-success">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-              <div><h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5></div>
-              <div class="d-flex gap-2 align-items-center">
-                <select id="accountFilter" onchange="filterPaidByAccount()" class="form-select form-select-sm fw-bold" style="width: 190px;">
-                  <option value="ALL">सभी Accounts दिखाएं</option><option value="Account 1">केवल Account 1</option><option value="Account 2">केवल Account 2</option><option value="Account 3">केवल Account 3</option>
-                </select>
-                <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold text-nowrap"><i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें</button>
-              </div>
-            </div>
-            <div class="table-responsive">
-              <table class="table table-bordered table-striped align-middle small">
-                <thead class="table-success"><tr><th>पंजीकरण नं.</th><th>अभ्यर्थी का नाम व पिता</th><th>पद / मोबाइल</th><th>शुल्क / Payment ID / Account</th><th>फ़ोटो</th><th>एडमिट कार्ड व एक्शन</th></tr></thead>
-                <tbody id="paidTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2 -->
-        <div class="tab-pane fade" id="tabExamControl">
-          <div class="card shadow-sm p-4 border-top border-4 border-danger mb-4">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-              <div><h5 class="fw-bold text-danger mb-0"><i class="fa-solid fa-video me-1"></i> कैंडिडेट टेस्ट अनुमति (Allow), कैमरा मॉनिटरिंग एवं रिजल्ट नियंत्रण</h5></div>
-              <button onclick="loadApplications()" class="btn btn-outline-danger btn-sm fw-bold">रिफ्रेश करें</button>
-            </div>
-            <div class="table-responsive">
-              <table class="table table-bordered table-striped align-middle small">
-                <thead class="table-dark"><tr><th>पंजीकरण नं. / नाम</th><th>टेस्ट अनुमति</th><th>परीक्षा स्थिति व स्कोर</th><th>लाइव कैमरा गतिविधि</th><th>रिजल्ट नियंत्रण</th></tr></thead>
-                <tbody id="examCandidatesBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card shadow-sm p-4">
-            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-circle-question me-1"></i> परीक्षा सेटिंग एवं प्रश्न बैंक (Question Bank)</h5>
-            <div class="row g-2 bg-light p-3 rounded border mb-3">
-              <div class="col-md-5"><label class="small fw-bold">परीक्षा का नाम</label><input type="text" id="cfg_examTitle" class="form-control form-control-sm" value="BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27"></div>
-              <div class="col-md-2"><label class="small fw-bold">समय (मिनट)</label><input type="number" id="cfg_examDuration" class="form-control form-control-sm" value="30"></div>
-              <div class="col-md-2"><label class="small fw-bold">सही अंक (+)</label><input type="number" step="0.25" id="cfg_examPosMark" class="form-control form-control-sm" value="1"></div>
-              <div class="col-md-2"><label class="small fw-bold">गलत अंक (-)</label><input type="number" step="0.25" id="cfg_examNegMark" class="form-control form-control-sm" value="0"></div>
-              <div class="col-md-1 d-flex align-items-end"><button onclick="saveAllContent()" class="btn btn-success btn-sm w-100 fw-bold">Save</button></div>
-            </div>
-
-            <div class="border rounded p-3 mb-3 bg-white">
-              <h6 class="fw-bold text-success mb-2">+ नया प्रश्न जोड़ें</h6>
-              <div class="row g-2">
-                <div class="col-12"><input type="text" id="newQText" class="form-control" placeholder="यहाँ प्रश्न लिखें..."></div>
-                <div class="col-md-3"><input type="text" id="newOptA" class="form-control form-control-sm" placeholder="विकल्प (A)"></div>
-                <div class="col-md-3"><input type="text" id="newOptB" class="form-control form-control-sm" placeholder="विकल्प (B)"></div>
-                <div class="col-md-3"><input type="text" id="newOptC" class="form-control form-control-sm" placeholder="विकल्प (C)"></div>
-                <div class="col-md-3"><input type="text" id="newOptD" class="form-control form-control-sm" placeholder="विकल्प (D)"></div>
-                <div class="col-md-4">
-                  <select id="newCorrectOpt" class="form-select form-select-sm fw-bold border-success">
-                    <option value="A">सही उत्तर: विकल्प (A)</option><option value="B">सही उत्तर: विकल्प (B)</option><option value="C">सही उत्तर: विकल्प (C)</option><option value="D">सही उत्तर: विकल्प (D)</option>
-                  </select>
-                </div>
-                <div class="col-md-4"><button onclick="addExamQuestion()" class="btn btn-primary btn-sm fw-bold px-4">प्रश्न जोड़ें</button></div>
-              </div>
-            </div>
-            <div id="questionsListBox"></div>
-          </div>
-        </div>
-
-        <!-- TAB 3 -->
-        <div class="tab-pane fade" id="tabAllApps">
-          <div class="card shadow-sm p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold text-primary mb-0">सभी प्राप्त आवेदन</h5><button onclick="loadApplications()" class="btn btn-outline-primary btn-sm">रिफ्रेश करें</button></div>
-            <div class="table-responsive">
-              <table class="table table-bordered table-striped align-middle small">
-                <thead class="table-primary"><tr><th>पंजीकरण नं.</th><th>अभ्यर्थी विवरण</th><th>संपर्क</th><th>पद</th><th>पेमेंट</th><th>फ़ोटो</th><th>डिलीट</th></tr></thead>
-                <tbody id="appsTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4 -->
-        <div class="tab-pane fade" id="tabFeeSettings">
-          <div class="card shadow-sm p-4">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-              <h5 class="fw-bold text-primary mb-0">Razorpay (3 Accounts), आवेदन शुल्क और पद प्रबंधन</h5>
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">सभी सेटिंग सेव करें</button>
-            </div>
-            <div class="row g-3 mb-4">
-              <div class="col-md-4"><label class="form-label fw-bold">आवेदन शुल्क राशि (₹)</label><input type="number" id="cfg_formFee" class="form-control"></div>
-              <div class="col-md-4">
-                <label class="form-label fw-bold text-danger">Razorpay Account Mode</label>
-                <select id="cfg_rzp_mode" class="form-select border-primary fw-semibold">
-                  <option value="rotate">Auto Rotate (1 → 2 → 3 तीनों में बराबर)</option><option value="1">केवल Account 1</option><option value="2">केवल Account 2</option><option value="3">केवल Account 3</option>
-                </select>
-              </div>
-              <div class="col-md-4"><label class="form-label fw-bold">Backup UPI ID</label><input type="text" id="cfg_upiId" class="form-control"></div>
-            </div>
-            <div class="row g-3 mb-4">
-              <div class="col-md-4"><div class="border rounded p-3 bg-light h-100 border-primary"><div class="d-flex justify-content-between border-bottom pb-2 mb-2"><h6 class="fw-bold text-primary mb-0">Account 1</h6><span class="badge bg-primary">₹<span id="box_acc1_amt">0</span></span></div><input type="text" id="cfg_rzp1_label" class="form-control form-control-sm mb-2" placeholder="Label"><input type="text" id="cfg_rzp1_key" class="form-control form-control-sm mb-2" placeholder="Key ID"><input type="password" id="cfg_rzp1_secret" class="form-control form-control-sm" placeholder="Key Secret"></div></div>
-              <div class="col-md-4"><div class="border rounded p-3 bg-light h-100 border-success"><div class="d-flex justify-content-between border-bottom pb-2 mb-2"><h6 class="fw-bold text-success mb-0">Account 2</h6><span class="badge bg-success">₹<span id="box_acc2_amt">0</span></span></div><input type="text" id="cfg_rzp2_label" class="form-control form-control-sm mb-2" placeholder="Label"><input type="text" id="cfg_rzp2_key" class="form-control form-control-sm mb-2" placeholder="Key ID"><input type="password" id="cfg_rzp2_secret" class="form-control form-control-sm" placeholder="Key Secret"></div></div>
-              <div class="col-md-4"><div class="border rounded p-3 bg-light h-100 border-warning"><div class="d-flex justify-content-between border-bottom pb-2 mb-2"><h6 class="fw-bold text-dark mb-0">Account 3</h6><span class="badge bg-warning text-dark">₹<span id="box_acc3_amt">0</span></span></div><input type="text" id="cfg_rzp3_label" class="form-control form-control-sm mb-2" placeholder="Label"><input type="text" id="cfg_rzp3_key" class="form-control form-control-sm mb-2" placeholder="Key ID"><input type="password" id="cfg_rzp3_secret" class="form-control form-control-sm" placeholder="Key Secret"></div></div>
-            </div>
-            <div class="mb-3"><label class="form-label fw-bold text-success">आवेदित पद / योजनाएं (हर लाइन में एक)</label><textarea id="cfg_schemes" class="form-control" rows="5"></textarea></div>
-            <button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">सेव करें</button>
-          </div>
-        </div>
-
-        <!-- TAB 5 -->
-        <div class="tab-pane fade" id="tabNotices">
-          <div class="card shadow-sm p-4">
-            <h5 class="fw-bold text-primary mb-3">नया नोटिस जोड़ें</h5>
-            <div class="row g-2">
-              <div class="col-md-6"><input type="text" id="noticeTitle" class="form-control" placeholder="नोटिस शीर्षक"></div>
-              <div class="col-md-3"><input type="text" id="noticeLink" class="form-control" placeholder="लिंक"></div>
-              <div class="col-md-3"><button onclick="addNotice()" class="btn btn-success w-100 fw-bold">प्रकाशित करें</button></div>
-            </div>
-            <hr><div id="adminNoticesList" class="mt-2"></div>
-          </div>
-        </div>
-
-        <!-- TAB 6 -->
-        <div class="tab-pane fade" id="tabMenuPages">
-          <div class="card shadow-sm p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold text-primary mb-0">मेन्यू नाम व पेजेस</h5><button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">सेव करें</button></div>
-            <div class="row g-3" id="menuPagesEditor"></div>
-          </div>
-        </div>
-
-        <!-- TAB 7: LOGO UPLOADER & COMPLETE WEBSITE CONTENT -->
-        <div class="tab-pane fade" id="tabGeneral">
-          <div class="card shadow-sm p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold text-primary mb-0">संस्था का Logo एवं संपूर्ण वेबसाइट कंटेंट</h5>
-              <button onclick="saveAllContent()" class="btn btn-success fw-bold px-4">सभी बदलाव सेव करें</button>
-            </div>
-
-            <!-- LOGO UPLOAD & PREVIEW BOX -->
-            <div class="border rounded p-3 mb-4 bg-light border-primary">
-              <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-image me-1"></i> संस्था का लोगो (Organization Logo Update)</h6>
-              <div class="row g-3 align-items-center">
-                <div class="col-md-2 text-center">
-                  <div id="logoPreviewBox" class="mx-auto d-flex align-items-center justify-content-center border rounded-circle bg-white shadow-sm" style="width: 82px; height: 82px; overflow: hidden;">
-                    <i class="fa-solid fa-cow fs-2 text-warning"></i>
-                  </div>
-                  <small class="text-muted d-block mt-1">लाइव प्रीव्यू</small>
-                </div>
-                <div class="col-md-5">
-                  <label class="form-label small fw-bold">कंप्यूटर / मोबाइल से नया Logo चुनें (PNG/JPG)</label>
-                  <input type="file" id="logoFileInput" accept="image/*" class="form-control form-control-sm" onchange="handleLogoUpload(event)">
-                </div>
-                <div class="col-md-5">
-                  <label class="form-label small fw-bold">या सीधे Logo Image URL डालें</label>
-                  <div class="input-group input-group-sm">
-                    <input type="text" id="cfg_logoUrl" class="form-control" placeholder="https://..." oninput="updateLogoPreview(this.value)">
-                    <button type="button" onclick="clearLogo()" class="btn btn-outline-danger">Remove</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="row g-3">
-              <div class="col-md-6"><label class="form-label fw-semibold">संस्था नाम (हिंदी)</label><input type="text" id="cfg_orgTitleHi" class="form-control"></div>
-              <div class="col-md-6"><label class="form-label fw-semibold">संस्था नाम (अंग्रेजी)</label><input type="text" id="cfg_orgTitleEn" class="form-control"></div>
-              <div class="col-12"><label class="form-label fw-semibold">उपशीर्षक</label><input type="text" id="cfg_orgSubtitle" class="form-control"></div>
-              <div class="col-12"><label class="form-label fw-semibold">टिकर</label><textarea id="cfg_ticker" class="form-control" rows="2"></textarea></div>
-              <div class="col-md-4"><input type="text" id="cfg_slide1Badge" class="form-control" placeholder="Slide 1 Badge"></div>
-              <div class="col-md-8"><input type="text" id="cfg_slide1Title" class="form-control" placeholder="Slide 1 Title"></div>
-              <div class="col-md-8"><input type="text" id="cfg_slide1Desc" class="form-control" placeholder="Slide 1 Desc"></div>
-              <div class="col-md-4"><input type="text" id="cfg_slide1Img" class="form-control" placeholder="Slide 1 Img"></div>
-              <div class="col-md-4"><input type="text" id="cfg_slide2Badge" class="form-control" placeholder="Slide 2 Badge"></div>
-              <div class="col-md-8"><input type="text" id="cfg_slide2Title" class="form-control" placeholder="Slide 2 Title"></div>
-              <div class="col-md-8"><input type="text" id="cfg_slide2Desc" class="form-control" placeholder="Slide 2 Desc"></div>
-              <div class="col-md-4"><input type="text" id="cfg_slide2Img" class="form-control" placeholder="Slide 2 Img"></div>
-              <div class="col-12"><label class="form-label fw-semibold">परिचय</label><textarea id="cfg_aboutBody" class="form-control" rows="3"></textarea></div>
-              <div class="row g-3 mt-1" id="activitiesEditor"></div>
-              <div class="row g-3 mt-1" id="statsEditor"></div>
-              <div class="col-md-4"><label class="form-label fw-semibold">फ़ोन</label><input type="text" id="cfg_phone" class="form-control"></div>
-              <div class="col-md-4"><label class="form-label fw-semibold">ईमेल</label><input type="text" id="cfg_email" class="form-control"></div>
-              <div class="col-md-4"><label class="form-label fw-semibold">पता</label><input type="text" id="cfg_address" class="form-control"></div>
-              <div class="col-12"><label class="form-label fw-semibold">फ़ुटर निर्देश</label><input type="text" id="cfg_footerNote" class="form-control"></div>
-            </div>
-            <div class="mt-4 text-end"><button onclick="saveAllContent()" class="btn btn-success fw-bold px-5">लाइव अपडेट करें</button></div>
-          </div>
-        </div>
-      </div>
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="adminLoginBox" class="container py-5">
+    <div class="card shadow mx-auto p-4 border-0" style="max-width: 400px;">
+      <h5 class="fw-bold text-center text-primary mb-3"><i class="fa-solid fa-user-shield me-2"></i>मास्टर एडमिन लॉगिन</h5>
+      <input type="password" id="adminPassInput" class="form-control mb-3" placeholder="एडमिन पासवर्ड दर्ज करें (admin123)">
+      <button type="button" onclick="loginAdmin()" class="btn btn-primary w-100 fw-bold">लॉगिन करें</button>
     </div>
   </div>
 
-  <!-- MODAL: ISSUE ADMIT CARD -->
-  <div class="modal fade" id="admitIssueModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header text-white" style="background: #0b3d75;">
-          <h5 class="modal-title fw-bold">प्रवेश पत्र (Admit Card) जारी करें</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="adminDashboard" class="d-none">
+    <header class="admin-header mb-4">
+      <div class="container d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0"><i class="fa-solid fa-sliders me-2"></i>मास्टर एडमिन पैनल (CMS) - BPNL</h5>
+        <div class="d-flex gap-2">
+          <a href="/" target="_blank" class="btn btn-light btn-sm fw-bold">वेबसाइट देखें</a>
+          <button type="button" onclick="logoutAdmin()" class="btn btn-danger btn-sm fw-bold">लॉगआउट</button>
         </div>
-        <div class="modal-body">
-          <input type="hidden" id="modalAppId">
-          <div class="alert alert-info py-2 small mb-3"><strong>अभ्यर्थी:</strong> <span id="modalCandName"></span> (<span id="modalCandReg" class="text-danger fw-bold"></span>)</div>
-          <div class="mb-3"><label class="form-label fw-bold small">परीक्षा तिथि *</label><input type="text" id="modalExamDate" class="form-control" value="25-01-2027"></div>
-          <div class="mb-3"><label class="form-label fw-bold small">परीक्षा समय एवं पाली *</label><input type="text" id="modalExamTime" class="form-control" value="प्रथम पाली - प्रातः 10:00 से 12:00 बजे"></div>
-          <div class="mb-3"><label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पता *</label><textarea id="modalExamCenter" class="form-control" rows="2">[Center Code: 1042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ</textarea></div>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">रद्द करें</button><button type="button" onclick="confirmIssueAdmit()" class="btn btn-success fw-bold px-4">जारी करें</button></div>
       </div>
+    </header>
+
+    <div class="container">
+
+      <!-- 1. PAYTM BUSINESS (3 ACCOUNTS), FEE & SCHEMES -->
+      <div class="card-box">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="section-title"><i class="fa-solid fa-wallet me-2"></i>Paytm Business (3 Accounts), आवेदन शुल्क और पद प्रबंधन</div>
+          <button type="button" onclick="saveSettings()" class="btn btn-success fw-bold px-4">सभी सेटिंग सेव करें</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">आवेदन शुल्क राशि (₹)</label>
+            <input type="number" id="formFee" class="form-control" value="1000">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold small text-primary">Paytm Business Account Mode</label>
+            <select id="ptmMode" class="form-select border-primary">
+              <option value="rotate">Auto Rotate (1 → 2 → 3 तीनों में बराबर)</option>
+              <option value="1">केवल Paytm Account 1</option>
+              <option value="2">केवल Paytm Account 2</option>
+              <option value="3">केवल Paytm Account 3</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Backup Paytm UPI ID</label>
+            <input type="text" id="backupUpi" class="form-control" value="9520063490@ptsbi">
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <!-- Account 1 -->
+          <div class="col-md-4">
+            <div class="border border-primary rounded p-3 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-primary">Paytm Account 1</span>
+                <span class="badge bg-primary" id="totAcc1">₹0</span>
+              </div>
+              <input type="text" id="ptm1Label" class="form-control form-control-sm mb-2" placeholder="Account 1 Name">
+              <input type="text" id="ptm1Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
+              <input type="password" id="ptm1Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
+              <input type="text" id="ptm1Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+            </div>
+          </div>
+
+          <!-- Account 2 -->
+          <div class="col-md-4">
+            <div class="border border-success rounded p-3 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-success">Paytm Account 2</span>
+                <span class="badge bg-success" id="totAcc2">₹0</span>
+              </div>
+              <input type="text" id="ptm2Label" class="form-control form-control-sm mb-2" placeholder="Account 2 Name">
+              <input type="text" id="ptm2Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
+              <input type="password" id="ptm2Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
+              <input type="text" id="ptm2Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+            </div>
+          </div>
+
+          <!-- Account 3 -->
+          <div class="col-md-4">
+            <div class="border border-warning rounded p-3 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-warning">Paytm Account 3</span>
+                <span class="badge bg-warning text-dark" id="totAcc3">₹0</span>
+              </div>
+              <input type="text" id="ptm3Label" class="form-control form-control-sm mb-2" placeholder="Account 3 Name">
+              <input type="text" id="ptm3Mid" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant ID (MID)">
+              <input type="password" id="ptm3Key" class="form-control form-control-sm mb-2" placeholder="Paytm Merchant Key">
+              <input type="text" id="ptm3Upi" class="form-control form-control-sm" placeholder="Paytm Business UPI ID">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">संस्थान का नाम (Website Title)</label>
+            <input type="text" id="orgName" class="form-control" value="भारतीय पशुपालन निगम लिमिटेड">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">ऑनलाइन परीक्षा का शीर्षक</label>
+            <input type="text" id="examTitle" class="form-control" value="BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-bold small">परीक्षा समय (मिनट)</label>
+            <input type="number" id="examDuration" class="form-control" value="30">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-bold small">सही अंक (+)</label>
+            <input type="number" id="examPosMark" class="form-control" value="1">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold text-success small">आवेदित पद / योजनाएं (हर लाइन में एक)</label>
+          <textarea id="schemesList" class="form-control" rows="4">पशुपालक सेवा केंद्र संचालक
+डेयरी उद्यमिता विकास प्रशिक्षण
+पशु आहार सर्वेक्षण एवं वितरण</textarea>
+        </div>
+
+        <button type="button" onclick="saveSettings()" class="btn btn-success w-100 fw-bold py-2">सेव करें</button>
+      </div>
+
+      <!-- 2. EXAM QUESTIONS MANAGEMENT -->
+      <div class="card-box">
+        <div class="section-title mb-3"><i class="fa-solid fa-file-circle-question me-2"></i>ऑनलाइन परीक्षा प्रश्न बैंक (Exam Questions)</div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-12">
+            <input type="text" id="qText" class="form-control" placeholder="प्रश्न लिखें (Question Text)">
+          </div>
+          <div class="col-md-3"><input type="text" id="optA" class="form-control form-control-sm" placeholder="विकल्प A"></div>
+          <div class="col-md-3"><input type="text" id="optB" class="form-control form-control-sm" placeholder="विकल्प B"></div>
+          <div class="col-md-3"><input type="text" id="optC" class="form-control form-control-sm" placeholder="विकल्प C"></div>
+          <div class="col-md-3"><input type="text" id="optD" class="form-control form-control-sm" placeholder="विकल्प D"></div>
+          <div class="col-md-3">
+            <select id="correctOpt" class="form-select form-select-sm">
+              <option value="A">सही उत्तर: A</option>
+              <option value="B">सही उत्तर: B</option>
+              <option value="C">सही उत्तर: C</option>
+              <option value="D">सही उत्तर: D</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <button type="button" onclick="addQuestion()" class="btn btn-primary btn-sm w-100 fw-bold">+ प्रश्न जोड़ें</button>
+          </div>
+        </div>
+        <div id="questionsListBox" class="table-responsive"></div>
+      </div>
+
+      <!-- 3. CANDIDATE APPLICATIONS & TEST CONTROL -->
+      <div class="card-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="section-title"><i class="fa-solid fa-users me-2"></i>पंजीकृत अभ्यर्थी, Paytm भुगतान, एडमिट कार्ड व परीक्षा नियंत्रण</div>
+          <button type="button" onclick="loadApplications()" class="btn btn-outline-primary btn-sm fw-bold">रिफ्रेश करें</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle small">
+            <thead class="table-dark">
+              <tr>
+                <th>Reg No / DOB</th>
+                <th>नाम / पिता / पद</th>
+                <th>Paytm शुल्क / UTR</th>
+                <th>एडमिट कार्ड</th>
+                <th>ऑनलाइन परीक्षा / परिणाम</th>
+                <th>एक्शन</th>
+              </tr>
+            </thead>
+            <tbody id="appsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <!-- MODAL: CAMERA PROCTOR LOGS -->
-  <div class="modal fade" id="proctorModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header bg-dark text-white">
-          <h5 class="modal-title fw-bold"><i class="fa-solid fa-camera text-danger me-2"></i>कैमरा निगरानी रिकॉर्ड (<span id="procCandTitle"></span>)</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body"><div class="row g-3" id="proctorGallery"></div></div>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    let savedPassword = "", allApplicationsCache = [];
-    const DEFAULT_NAV_PAGES = {
-      home: { label: "मुख पृष्ठ" },
-      org: { label: "संगठन", title: "संगठन का परिचय", body: "भारतीय पशुपालन निगम लिमिटेड (BPNL) ग्रामीण अर्थव्यवस्था को सुदृढ़ करने वाला अग्रणी संस्थान है।" },
-      centers: { label: "निगम के केंद्र", title: "निगम के केंद्र", body: "1. पशुपालक सेवा केंद्र\n2. पशुपालन ज्ञान केंद्र\n3. दुग्धधारा बिक्री केंद्र" },
-      training: { label: "प्रशिक्षण कार्यक्रम", title: "प्रशिक्षण कार्यक्रम", body: "• पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)\n• डेयरी उद्यमिता विकास प्रशिक्षण" },
-      schemes: { label: "योजनाएं एवं गतिविधियां", title: "योजनाएं", body: "• राष्ट्रीय पशुधन संवर्धन एवं नस्ल सुधार अभियान\n• संतुलित पशु आहार वितरण योजना" },
-      contact: { label: "संपर्क करें", title: "संपर्क", body: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश | +91 95200 63490" }
-    };
+    let adminPass = sessionStorage.getItem("uppnl_admin_pass") || "";
+    let cachedContent = {};
 
-    let currentContent = {
-      formFee: "250", upiId: "bpnl@upi", rzp_mode: "rotate",
-      logoUrl: "",
-      examTitle: "BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27", examDuration: "30", examPosMark: "1", examNegMark: "0",
-      rzp1_label: "Account 1", rzp1_key: "", rzp1_secret: "", rzp2_label: "Account 2", rzp2_key: "", rzp2_secret: "", rzp3_label: "Account 3", rzp3_key: "", rzp3_secret: "",
-      orgTitleHi: "भारतीय पशुपालन निगम लिमिटेड", orgTitleEn: "BHARATIYA PASHUPALAN NIGAM LIMITED", orgSubtitle: "ग्रामीण पशुपालन विकास, प्रशिक्षण एवं स्वरोजगार संस्थान",
-      phone: "+91 95200 63490", email: "info@bpnl.in", address: "प्रधान कार्यालय: लखनऊ, उत्तर प्रदेश", footerNote: "पंजीकरण नंबर व ईमेल जांचते रहें।",
-      ticker: "भारतीय पशुपालन निगम लिमिटेड में वर्ष 2026-27 के अंतर्गत ऑनलाइन आवेदन प्रारंभ हैं।",
-      slide1Badge: "ग्रामीण विकास", slide1Title: "पशुपालकों की समृद्धि एवं स्वरोजगार प्रशिक्षण", slide1Desc: "ग्राम पंचायत स्तर पर पशुपालक सेवा केंद्रों की स्थापना तथा शिक्षित युवाओं को प्रशिक्षण।", slide1Img: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80",
-      slide2Badge: "पशु आहार", slide2Title: "उन्नत पशु आहार एवं परामर्श सेवा", slide2Desc: "वैज्ञानिक पद्धति पर आधारित प्रशिक्षण कार्यक्रम।", slide2Img: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1350&q=80",
-      aboutBody: "भारतीय पशुपालन निगम लिमिटेड ग्रामीण क्षेत्रों में पशुपालन व्यवसाय को लाभकारी बनाने तथा रोजगार के अवसर सृजित करने के लिए प्रतिबद्ध है।",
-      navPages: DEFAULT_NAV_PAGES,
-      activities: [
-        { icon: "fa-graduation-cap", title: "प्रशिक्षण कार्यक्रम", desc: "व्यावहारिक कौशल प्रशिक्षण।" },
-        { icon: "fa-briefcase", title: "रोजगार के अवसर", desc: "ग्राम व ब्लॉक स्तर पर नियुक्तियां।" },
-        { icon: "fa-house-medical", title: "पशुपालक सेवा केंद्र", desc: "प्राथमिक पशु चिकित्सा सलाह।" },
-        { icon: "fa-wheat-awn", title: "पशु आहार उत्पाद", desc: "संतुलित पशु आहार वितरण।" },
-        { icon: "fa-book-open-reader", title: "ज्ञान केंद्र", desc: "सरकारी योजनाओं की जानकारी।" },
-        { icon: "fa-handshake", title: "डीलरशिप केंद्र", desc: "दुग्धधारा बिक्री केंद्र।" }
-      ],
-      stats: [{ num: "75", label: "जनपद" }, { num: "825+", label: "विकास खंड" }, { num: "15,000+", label: "कार्यकर्ता" }, { num: "50,000+", label: "पशुपालक" }],
-      schemes: ["पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)", "पशुपालक सेवा केंद्र संचालक", "डेयरी उद्यमिता विकास प्रशिक्षण"]
-    };
-
-    function updateLogoPreview(src) {
-      const box = document.getElementById('logoPreviewBox');
-      if (src && src.trim()) {
-        box.innerHTML = `<img src="${src.trim()}" style="width:100%; height:100%; object-fit:contain;">`;
-      } else {
-        box.innerHTML = `<i class="fa-solid fa-cow fs-2 text-warning"></i>`;
+    window.addEventListener("DOMContentLoaded", () => {
+      if (adminPass) {
+        showDashboard();
       }
+    });
+
+    function loginAdmin() {
+      const p = document.getElementById("adminPassInput").value.trim();
+      if (!p) return alert("पासवर्ड दर्ज करें");
+      adminPass = p;
+      sessionStorage.setItem("uppnl_admin_pass", p);
+      showDashboard();
     }
 
-    function clearLogo() {
-      document.getElementById('cfg_logoUrl').value = '';
-      document.getElementById('logoFileInput').value = '';
-      updateLogoPreview('');
+    function logoutAdmin() {
+      sessionStorage.removeItem("uppnl_admin_pass");
+      location.reload();
     }
 
-    function handleLogoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxSize = 240;
-          let w = img.width, h = img.height;
-          if (w > maxSize || h > maxSize) {
-            if (w > h) { h = Math.round((h * maxSize) / w); w = maxSize; }
-            else { w = Math.round((w * maxSize) / h); h = maxSize; }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const compressedDataUrl = canvas.toDataURL('image/png');
-          document.getElementById('cfg_logoUrl').value = compressedDataUrl;
-          updateLogoPreview(compressedDataUrl);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+    async function showDashboard() {
+      document.getElementById("adminLoginBox").classList.add("d-none");
+      document.getElementById("adminDashboard").classList.remove("d-none");
+      await loadSettings();
+      await loadQuestions();
+      await loadApplications();
     }
 
-    async function loginAdmin() {
-      const pass = document.getElementById('adminPass').value;
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'list', password: pass }) });
+    async function loadSettings() {
+      const res = await fetch("/api/site-content?admin=1");
       const data = await res.json();
-      if (data.success) {
-        savedPassword = pass;
-        document.getElementById('loginBox').classList.add('d-none');
-        document.getElementById('dashboardBox').classList.remove('d-none');
-        renderApplications(data.applications);
-        loadAdminNotices(); loadAdminContent(); loadExamQuestions();
-      } else alert(data.error || 'गलत पासवर्ड');
-    }
+      if (data.success && data.content) {
+        const c = data.content;
+        cachedContent = c;
+        document.getElementById("formFee").value = c.formFee || "1000";
+        document.getElementById("ptmMode").value = c.ptm_mode || "rotate";
+        document.getElementById("backupUpi").value = c.backupUpi || "9520063490@ptsbi";
+        document.getElementById("orgName").value = c.orgName || "भारतीय पशुपालन निगम लिमिटेड";
+        document.getElementById("examTitle").value = c.examTitle || "BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27";
+        document.getElementById("examDuration").value = c.examDuration || "30";
+        document.getElementById("examPosMark").value = c.examPosMark || "1";
 
-    async function loadAdminContent() {
-      try {
-        const res = await fetch('/api/site-content?admin=1');
-        const data = await res.json();
-        if (data.success && data.content) {
-          currentContent = { ...currentContent, ...data.content, navPages: { ...DEFAULT_NAV_PAGES, ...(data.content.navPages || {}) } };
-          if (currentContent.rzp1_label) document.getElementById('card_acc1_title').innerText = `Account 1 (${currentContent.rzp1_label})`;
-          if (currentContent.rzp2_label) document.getElementById('card_acc2_title').innerText = `Account 2 (${currentContent.rzp2_label})`;
-          if (currentContent.rzp3_label) document.getElementById('card_acc3_title').innerText = `Account 3 (${currentContent.rzp3_label})`;
+        document.getElementById("ptm1Label").value = c.ptm1_label || "Account 1";
+        document.getElementById("ptm1Mid").value = c.ptm1_mid || "";
+        document.getElementById("ptm1Key").value = c.ptm1_key || "";
+        document.getElementById("ptm1Upi").value = c.ptm1_upi || "";
+
+        document.getElementById("ptm2Label").value = c.ptm2_label || "Account 2";
+        document.getElementById("ptm2Mid").value = c.ptm2_mid || "";
+        document.getElementById("ptm2Key").value = c.ptm2_key || "";
+        document.getElementById("ptm2Upi").value = c.ptm2_upi || "";
+
+        document.getElementById("ptm3Label").value = c.ptm3_label || "Account 3";
+        document.getElementById("ptm3Mid").value = c.ptm3_mid || "";
+        document.getElementById("ptm3Key").value = c.ptm3_key || "";
+        document.getElementById("ptm3Upi").value = c.ptm3_upi || "";
+
+        if (Array.isArray(c.schemes) && c.schemes.length > 0) {
+          document.getElementById("schemesList").value = c.schemes.join("\n");
         }
-      } catch (e) {}
-      populateEditors();
-    }
-
-    function populateEditors() {
-      const fields = ['logoUrl','formFee','upiId','rzp_mode','examTitle','examDuration','examPosMark','examNegMark','rzp1_label','rzp1_key','rzp1_secret','rzp2_label','rzp2_key','rzp2_secret','rzp3_label','rzp3_key','rzp3_secret','orgTitleHi','orgTitleEn','orgSubtitle','ticker','slide1Badge','slide1Title','slide1Desc','slide1Img','slide2Badge','slide2Title','slide2Desc','slide2Img','aboutBody','phone','email','address','footerNote'];
-      fields.forEach(f => { const el = document.getElementById('cfg_' + f); if (el) el.value = currentContent[f] || ''; });
-      updateLogoPreview(currentContent.logoUrl || '');
-      document.getElementById('cfg_schemes').value = (currentContent.schemes || []).join('\n');
-
-      const np = currentContent.navPages || DEFAULT_NAV_PAGES;
-      const keys = ['home', 'org', 'centers', 'training', 'schemes', 'contact'];
-      document.getElementById('menuPagesEditor').innerHTML = keys.map((k, idx) => {
-        const item = np[k] || DEFAULT_NAV_PAGES[k];
-        if (k === 'home') return `<div class="col-md-6"><div class="border rounded p-3 bg-light h-100"><label class="fw-bold text-primary small mb-1">मेन्यू #1</label><input type="text" id="np_label_${k}" class="form-control" value="${item.label || ''}"></div></div>`;
-        return `<div class="col-md-6"><div class="border rounded p-3 bg-light h-100"><label class="fw-bold text-primary small mb-1">मेन्यू #${idx + 1}</label><input type="text" id="np_label_${k}" class="form-control mb-2" value="${item.label || ''}"><input type="text" id="np_title_${k}" class="form-control mb-2" value="${item.title || ''}"><textarea id="np_body_${k}" class="form-control" rows="3">${item.body || ''}</textarea></div></div>`;
-      }).join('');
-
-      document.getElementById('activitiesEditor').innerHTML = (currentContent.activities || []).map((act, idx) => `<div class="col-md-6"><div class="border rounded p-3 bg-light"><input type="text" id="act_title_${idx}" class="form-control mb-2" value="${act.title}"><textarea id="act_desc_${idx}" class="form-control" rows="2">${act.desc}</textarea></div></div>`).join('');
-      document.getElementById('statsEditor').innerHTML = (currentContent.stats || []).map((st, idx) => `<div class="col-md-3 col-6"><div class="border rounded p-2 bg-light"><input type="text" id="stat_num_${idx}" class="form-control mb-1" value="${st.num}"><input type="text" id="stat_lbl_${idx}" class="form-control" value="${st.label}"></div></div>`).join('');
-    }
-
-    async function saveAllContent() {
-      const fields = ['logoUrl','formFee','upiId','rzp_mode','examTitle','examDuration','examPosMark','examNegMark','rzp1_label','rzp1_key','rzp1_secret','rzp2_label','rzp2_key','rzp2_secret','rzp3_label','rzp3_key','rzp3_secret','orgTitleHi','orgTitleEn','orgSubtitle','ticker','slide1Badge','slide1Title','slide1Desc','slide1Img','slide2Badge','slide2Title','slide2Desc','slide2Img','aboutBody','phone','email','address','footerNote'];
-      fields.forEach(f => { const el = document.getElementById('cfg_' + f); if (el) currentContent[f] = el.value; });
-      currentContent.aboutHeading = currentContent.orgTitleHi;
-      currentContent.schemes = document.getElementById('cfg_schemes').value.split('\n').map(s => s.trim()).filter(Boolean);
-
-      const keys = ['home', 'org', 'centers', 'training', 'schemes', 'contact'];
-      const updatedNav = {};
-      keys.forEach(k => { updatedNav[k] = { label: document.getElementById(`np_label_${k}`).value, title: k === 'home' ? '' : document.getElementById(`np_title_${k}`).value, body: k === 'home' ? '' : document.getElementById(`np_body_${k}`).value }; });
-      currentContent.navPages = updatedNav;
-      currentContent.activities = (currentContent.activities || []).map((act, idx) => ({ icon: act.icon, title: document.getElementById(`act_title_${idx}`).value, desc: document.getElementById(`act_desc_${idx}`).value }));
-      currentContent.stats = (currentContent.stats || []).map((st, idx) => ({ num: document.getElementById(`stat_num_${idx}`).value, label: document.getElementById(`stat_lbl_${idx}`).value }));
-
-      const res = await fetch('/api/site-content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: savedPassword, content: currentContent }) });
-      const data = await res.json();
-      if (data.success) { alert('Logo और सभी सेटिंग्स सफलतापूर्वक सेव हो गई हैं!'); loadAdminContent(); }
-      else alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
-    }
-
-    async function loadExamQuestions() {
-      const res = await fetch('/api/exam/questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'list', password: savedPassword }) });
-      const data = await res.json();
-      if (data.success) {
-        const qs = data.questions || [];
-        document.getElementById('examQCount').innerText = qs.length;
-        const box = document.getElementById('questionsListBox');
-        if (!qs.length) { box.innerHTML = '<p class="text-muted small">अभी तक कोई प्रश्न नहीं जोड़ा गया है।</p>'; return; }
-        box.innerHTML = qs.map((q, i) => `
-          <div class="border rounded p-2 mb-2 bg-white d-flex justify-content-between align-items-start gap-2">
-            <div class="small"><strong>Q${i + 1}. ${q.q_text}</strong><br><span class="text-muted">(A) ${q.opt_a} | (B) ${q.opt_b} | (C) ${q.opt_c} | (D) ${q.opt_d}</span> — <span class="badge bg-success">सही: ${q.correct_opt}</span></div>
-            <button onclick="deleteExamQuestion(${q.id})" class="btn btn-danger btn-sm py-0">हटाएं</button>
-          </div>
-        `).join('');
       }
     }
 
-    async function addExamQuestion() {
-      const q_text = document.getElementById('newQText').value.trim();
-      const opt_a = document.getElementById('newOptA').value.trim();
-      const opt_b = document.getElementById('newOptB').value.trim();
-      const opt_c = document.getElementById('newOptC').value.trim();
-      const opt_d = document.getElementById('newOptD').value.trim();
-      const correct_opt = document.getElementById('newCorrectOpt').value;
-      if (!q_text || !opt_a || !opt_b || !opt_c || !opt_d) return alert("कृपया प्रश्न और चारों विकल्प भरें।");
-      const res = await fetch('/api/exam/questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', password: savedPassword, q_text, opt_a, opt_b, opt_c, opt_d, correct_opt }) });
+    async function saveSettings() {
+      const schemesArr = document.getElementById("schemesList").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const updated = {
+        ...cachedContent,
+        formFee: document.getElementById("formFee").value.trim(),
+        ptm_mode: document.getElementById("ptmMode").value,
+        backupUpi: document.getElementById("backupUpi").value.trim(),
+        orgName: document.getElementById("orgName").value.trim(),
+        examTitle: document.getElementById("examTitle").value.trim(),
+        examDuration: document.getElementById("examDuration").value.trim(),
+        examPosMark: document.getElementById("examPosMark").value.trim(),
+        ptm1_label: document.getElementById("ptm1Label").value.trim(),
+        ptm1_mid: document.getElementById("ptm1Mid").value.trim(),
+        ptm1_key: document.getElementById("ptm1Key").value.trim(),
+        ptm1_upi: document.getElementById("ptm1Upi").value.trim(),
+        ptm2_label: document.getElementById("ptm2Label").value.trim(),
+        ptm2_mid: document.getElementById("ptm2Mid").value.trim(),
+        ptm2_key: document.getElementById("ptm2Key").value.trim(),
+        ptm2_upi: document.getElementById("ptm2Upi").value.trim(),
+        ptm3_label: document.getElementById("ptm3Label").value.trim(),
+        ptm3_mid: document.getElementById("ptm3Mid").value.trim(),
+        ptm3_key: document.getElementById("ptm3Key").value.trim(),
+        ptm3_upi: document.getElementById("ptm3Upi").value.trim(),
+        schemes: schemesArr
+      };
+
+      const res = await fetch("/api/site-content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, content: updated })
+      });
       const data = await res.json();
-      if (data.success) { ['newQText','newOptA','newOptB','newOptC','newOptD'].forEach(id => document.getElementById(id).value = ''); loadExamQuestions(); }
+      if (data.success) {
+        cachedContent = updated;
+        alert("सभी Paytm Business और पोर्टल सेटिंग्स सफलतापूर्वक सेव हो गई हैं!");
+      } else {
+        alert(data.error || "सेव करने में त्रुटि");
+      }
     }
 
-    async function deleteExamQuestion(id) {
-      const res = await fetch('/api/exam/questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete', password: savedPassword, id }) });
-      if ((await res.json()).success) loadExamQuestions();
+    async function loadQuestions() {
+      const res = await fetch("/api/exam/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "list" })
+      });
+      const data = await res.json();
+      const box = document.getElementById("questionsListBox");
+      if (!data.success) return;
+      const list = data.questions || [];
+      box.innerHTML = `<table class="table table-sm table-bordered small">
+        <thead class="table-light"><tr><th>#</th><th>प्रश्न</th><th>विकल्प</th><th>सही</th><th>हटाएं</th></tr></thead>
+        <tbody>${list.map((q, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${q.q_text}</td>
+            <td>A: ${q.opt_a} | B: ${q.opt_b} | C: ${q.opt_c} | D: ${q.opt_d}</td>
+            <td><span class="badge bg-success">${q.correct_opt}</span></td>
+            <td><button class="btn btn-danger btn-sm py-0" onclick="delQuestion(${q.id})">X</button></td>
+          </tr>
+        `).join("")}</tbody>
+      </table>`;
     }
 
-    async function toggleTestAllow(id, allow) {
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggle_test', password: savedPassword, id, allow }) });
-      if ((await res.json()).success) loadApplications();
+    async function addQuestion() {
+      const payload = {
+        password: adminPass,
+        action: "add",
+        q_text: document.getElementById("qText").value.trim(),
+        opt_a: document.getElementById("optA").value.trim(),
+        opt_b: document.getElementById("optB").value.trim(),
+        opt_c: document.getElementById("optC").value.trim(),
+        opt_d: document.getElementById("optD").value.trim(),
+        correct_opt: document.getElementById("correctOpt").value
+      };
+      if (!payload.q_text || !payload.opt_a || !payload.opt_b) return alert("प्रश्न और विकल्प भरें");
+      const res = await fetch("/api/exam/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById("qText").value = "";
+        document.getElementById("optA").value = "";
+        document.getElementById("optB").value = "";
+        document.getElementById("optC").value = "";
+        document.getElementById("optD").value = "";
+        loadQuestions();
+      }
     }
 
-    async function resetCandidateTest(id, regNo) {
-      if (!confirm(`क्या आप ${regNo} का टेस्ट रीसेट करके दोबारा परीक्षा देने की अनुमति देना चाहते हैं?`)) return;
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset_test', password: savedPassword, id }) });
-      if ((await res.json()).success) loadApplications();
-    }
-
-    async function toggleResultRelease(id, release) {
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggle_result', password: savedPassword, id, release }) });
-      if ((await res.json()).success) { alert(release ? "रिजल्ट जारी कर दिया गया है!" : "रिजल्ट छिपा दिया गया है।"); loadApplications(); }
-    }
-
-    function viewProctorLogs(appId) {
-      const app = allApplicationsCache.find(x => x.id === appId);
-      if (!app) return;
-      document.getElementById('procCandTitle').innerText = `${app.full_name} (${app.reg_no})`;
-      let logs = [];
-      try { logs = JSON.parse(app.proctor_logs || '[]'); } catch (e) {}
-      const gal = document.getElementById('proctorGallery');
-      if (!logs.length) gal.innerHTML = '<div class="col-12 text-center text-muted py-3">कोई कैमरा फ़ोटो रिकॉर्ड नहीं हुई है।</div>';
-      else gal.innerHTML = logs.map(l => `<div class="col-md-4 col-6"><div class="border rounded p-2 bg-light text-center"><img src="${l.img}" class="img-fluid rounded mb-1" style="max-height:150px;"><div class="small fw-bold text-dark">${l.note}</div><div class="text-muted" style="font-size:11px;">समय: ${l.time}</div></div></div>`).join('');
-      new bootstrap.Modal(document.getElementById('proctorModal')).show();
+    async function delQuestion(id) {
+      await fetch("/api/exam/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "delete", id })
+      });
+      loadQuestions();
     }
 
     async function loadApplications() {
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'list', password: savedPassword }) });
-      const data = await res.json();
-      if (data.success) renderApplications(data.applications);
-    }
-
-    async function deleteCandidate(appId, regNo, fullName) {
-      if (!confirm(`क्या आप वाकई "${fullName}" (${regNo}) का डेटा डिलीट करना चाहते हैं?`)) return;
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete', password: savedPassword, id: appId }) });
-      if ((await res.json()).success) loadApplications();
-    }
-
-    function openAdmitModal(id, regNo, fullName, existingDate, existingTime, existingCenter) {
-      document.getElementById('modalAppId').value = id;
-      document.getElementById('modalCandReg').innerText = regNo;
-      document.getElementById('modalCandName').innerText = fullName;
-      if (existingDate) document.getElementById('modalExamDate').value = existingDate;
-      if (existingTime) document.getElementById('modalExamTime').value = existingTime;
-      if (existingCenter) document.getElementById('modalExamCenter').value = existingCenter;
-      new bootstrap.Modal(document.getElementById('admitIssueModal')).show();
-    }
-
-    async function confirmIssueAdmit() {
-      const appId = document.getElementById('modalAppId').value;
-      const exam_date = document.getElementById('modalExamDate').value.trim();
-      const exam_time = document.getElementById('modalExamTime').value.trim();
-      const exam_center = document.getElementById('modalExamCenter').value.trim();
-      if (!exam_date || !exam_center) return alert("कृपया परीक्षा तिथि और परीक्षा केंद्र भरें।");
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'issue_admit', password: savedPassword, id: appId, exam_date, exam_time, exam_center }) });
-      const data = await res.json();
-      if (data.success) { bootstrap.Modal.getInstance(document.getElementById('admitIssueModal')).hide(); alert("Admit Card जारी हो गया है!"); loadApplications(); }
-      else alert(data.error || "त्रुटि हुई");
-    }
-
-    async function revokeAdmitCard(appId, regNo) {
-      if (!confirm(`क्या आप ${regNo} का Admit Card रोकना चाहते हैं?`)) return;
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'revoke_admit', password: savedPassword, id: appId }) });
-      if ((await res.json()).success) loadApplications();
-    }
-
-    function updateCollectionCards(paidApps) {
-      let a1Amt = 0, a1Cnt = 0, a2Amt = 0, a2Cnt = 0, a3Amt = 0, a3Cnt = 0, totAmt = 0;
-      paidApps.forEach(a => {
-        const amt = Number(a.fee_amount || 0); totAmt += amt;
-        if (a.payment_account === 'Account 1') { a1Amt += amt; a1Cnt++; }
-        else if (a.payment_account === 'Account 2') { a2Amt += amt; a2Cnt++; }
-        else if (a.payment_account === 'Account 3') { a3Amt += amt; a3Cnt++; }
+      const res = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "list" })
       });
-      document.getElementById('card_acc1_amt').innerText = a1Amt.toLocaleString('en-IN'); document.getElementById('card_acc1_cnt').innerText = a1Cnt; document.getElementById('box_acc1_amt').innerText = a1Amt.toLocaleString('en-IN');
-      document.getElementById('card_acc2_amt').innerText = a2Amt.toLocaleString('en-IN'); document.getElementById('card_acc2_cnt').innerText = a2Cnt; document.getElementById('box_acc2_amt').innerText = a2Amt.toLocaleString('en-IN');
-      document.getElementById('card_acc3_amt').innerText = a3Amt.toLocaleString('en-IN'); document.getElementById('card_acc3_cnt').innerText = a3Cnt; document.getElementById('box_acc3_amt').innerText = a3Amt.toLocaleString('en-IN');
-      document.getElementById('card_total_amt').innerText = totAmt.toLocaleString('en-IN'); document.getElementById('card_total_cnt').innerText = paidApps.length;
-    }
-
-    function filterPaidByAccount() {
-      const selected = document.getElementById('accountFilter').value;
-      const paidApps = allApplicationsCache.filter(a => a.payment_status === 'PAID');
-      renderPaidRows(selected === 'ALL' ? paidApps : paidApps.filter(a => a.payment_account === selected));
-    }
-
-    function renderPaidRows(paidApps) {
-      const paidBody = document.getElementById('paidTableBody');
-      if (!paidApps.length) { paidBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">कोई शुल्क भुगतान रिकॉर्ड नहीं है।</td></tr>'; return; }
-      paidBody.innerHTML = paidApps.map(a => `
-        <tr>
-          <td class="fw-bold text-primary">${a.reg_no}<br><small class="text-muted">DOB: ${a.dob}</small></td>
-          <td><strong>${a.full_name}</strong><br><small>पिता: ${a.father_name}</small></td>
-          <td>${a.scheme_name}<br><small>${a.mobile}</small></td>
-          <td><span class="badge bg-success">₹${a.fee_amount} PAID</span> ${a.payment_account ? `<span class="badge bg-dark ms-1">${a.payment_account}</span>` : ''}<br><small class="fw-bold">ID: ${a.transaction_id}</small></td>
-          <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
-          <td>
-            ${Number(a.admit_issued) === 1
-              ? `<span class="badge bg-primary mb-1">Admit Card जारी है</span><br><button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", ${JSON.stringify(a.exam_date||"")}, ${JSON.stringify(a.exam_time||"")}, ${JSON.stringify(a.exam_center||"")})' class="btn btn-outline-primary btn-sm py-0">Edit</button> <button onclick="revokeAdmitCard(${a.id}, '${a.reg_no}')" class="btn btn-outline-warning btn-sm py-0">रोकें</button>`
-              : `<button onclick='openAdmitModal(${a.id}, "${a.reg_no}", "${a.full_name}", "", "", "")' class="btn btn-warning btn-sm fw-bold mb-1">Admit Card जारी करें</button>`
-            }
-            <button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm py-0 ms-1"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderExamCandidates(apps) {
-      const tbody = document.getElementById('examCandidatesBody');
-      if (!apps.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">कोई कैंडिडेट उपलब्ध नहीं है।</td></tr>'; return; }
-      tbody.innerHTML = apps.map(a => `
-        <tr>
-          <td><strong class="text-primary">${a.reg_no}</strong> — ${a.full_name}<br><span class="badge ${a.payment_status === 'PAID' ? 'bg-success' : 'bg-danger'}">${a.payment_status}</span></td>
-          <td>
-            ${Number(a.test_allowed) === 1
-              ? `<span class="badge bg-success mb-1">Test Allowed</span><br><button onclick="toggleTestAllow(${a.id}, false)" class="btn btn-outline-danger btn-sm py-0">अनुमति रोकें</button>`
-              : `<button onclick="toggleTestAllow(${a.id}, true)" class="btn btn-primary btn-sm fw-bold">Test Allow करें</button>`
-            }
-          </td>
-          <td>
-            ${Number(a.test_submitted) === 1
-              ? `<span class="badge bg-info text-dark">Submitted</span> <strong>Score: ${a.test_score}/${a.test_total}</strong><br><small class="text-muted">${a.test_summary || ''}</small><br><button onclick="resetCandidateTest(${a.id}, '${a.reg_no}')" class="btn btn-outline-secondary btn-sm py-0 mt-1">Re-test Reset</button>`
-              : `<span class="text-muted">परीक्षा नहीं दी है</span>`
-            }
-          </td>
-          <td><button onclick="viewProctorLogs(${a.id})" class="btn btn-dark btn-sm"><i class="fa-solid fa-camera text-warning me-1"></i> Camera Photos देखें</button></td>
-          <td>
-            ${Number(a.test_submitted) === 1
-              ? (Number(a.result_released) === 1
-                  ? `<span class="badge bg-success mb-1">Result जारी है</span><br><button onclick="toggleResultRelease(${a.id}, false)" class="btn btn-outline-warning btn-sm py-0">Result छिपाएं</button>`
-                  : `<button onclick="toggleResultRelease(${a.id}, true)" class="btn btn-success btn-sm fw-bold">Result जारी करें</button>`)
-              : `<span class="text-muted small">सबमिट का इंतज़ार</span>`
-            }
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderApplications(apps) {
-      allApplicationsCache = apps;
-      document.getElementById('appCount').innerText = apps.length;
-      const paidApps = apps.filter(a => a.payment_status === 'PAID');
-      document.getElementById('paidCount').innerText = paidApps.length;
-      updateCollectionCards(paidApps); filterPaidByAccount(); renderExamCandidates(apps);
-
-      const tbody = document.getElementById('appsTableBody');
-      if (!apps.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">अभी तक कोई आवेदन नहीं आया है।</td></tr>'; return; }
-      tbody.innerHTML = apps.map(a => `
-        <tr>
-          <td class="fw-bold text-primary">${a.reg_no}<br><small class="text-muted">${a.category || ''} | DOB: ${a.dob || ''}</small></td>
-          <td><strong>${a.full_name}</strong><br><small>पिता: ${a.father_name || '-'}</small></td>
-          <td>${a.mobile}<br><small class="text-muted">${a.email || '-'}</small></td>
-          <td><strong>${a.scheme_name}</strong></td>
-          <td>${a.payment_status === 'PAID' ? `<span class="badge bg-success">PAID (₹${a.fee_amount})</span> <span class="badge bg-dark">${a.payment_account || ''}</span>` : `<span class="badge bg-danger">UNPAID</span>`}</td>
-          <td class="text-center">${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:52px;object-fit:cover;">` : '-'}</td>
-          <td class="text-center"><button onclick="deleteCandidate(${a.id}, '${a.reg_no}', '${a.full_name}')" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button></td>
-        </tr>
-      `).join('');
-    }
-
-    async function loadAdminNotices() {
-      const res = await fetch('/api/notices');
       const data = await res.json();
-      const box = document.getElementById('adminNoticesList');
-      if (data.success && data.notices.length) box.innerHTML = data.notices.map(n => `<div class="d-flex justify-content-between align-items-center border-bottom py-2"><span>${n.title}</span><button onclick="deleteNotice(${n.id})" class="btn btn-danger btn-sm">हटाएं</button></div>`).join('');
-      else box.innerHTML = '<p class="text-muted small">कोई कस्टम नोटिस नहीं है।</p>';
+      if (!data.success) return;
+
+      const apps = data.applications || [];
+      let sum1 = 0, sum2 = 0, sum3 = 0;
+
+      const tbody = document.getElementById("appsTableBody");
+      tbody.innerHTML = apps.map((a) => {
+        if (a.payment_status === "PAID") {
+          const amt = Number(a.fee_amount || 0);
+          if (a.payment_account === "Account 1") sum1 += amt;
+          else if (a.payment_account === "Account 2") sum2 += amt;
+          else if (a.payment_account === "Account 3") sum3 += amt;
+        }
+
+        const paidBadge = a.payment_status === "PAID"
+          ? `<span class="badge bg-success">PAID (₹${a.fee_amount})</span><div class="text-muted">${a.payment_account || ""} | UTR: ${a.transaction_id || "-"}</div>`
+          : `<span class="badge bg-danger">UNPAID</span> <button class="btn btn-outline-success btn-sm py-0 mt-1" onclick="appAction('mark_paid', ${a.id})">Mark Paid</button>`;
+
+        const admitHtml = Number(a.admit_issued) === 1
+          ? `<span class="badge bg-primary">Issued</span> <button class="btn btn-outline-secondary btn-sm py-0" onclick="appAction('revoke_admit', ${a.id})">Revoke</button>`
+          : `<button class="btn btn-outline-primary btn-sm py-0" onclick="issueAdmit(${a.id})">Issue Admit</button>`;
+
+        const testAllowed = Number(a.test_allowed) === 1;
+        const testSub = Number(a.test_submitted) === 1;
+        const resRel = Number(a.result_released) === 1;
+
+        return `<tr>
+          <td><strong>${a.reg_no}</strong><br><span class="text-muted">${a.dob}</span></td>
+          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}<br><span class="text-primary">${a.scheme_name}</span></td>
+          <td>${paidBadge}</td>
+          <td>${admitHtml}</td>
+          <td>
+            <button class="btn btn-sm py-0 ${testAllowed ? 'btn-success' : 'btn-outline-secondary'}" onclick="toggleTest(${a.id}, ${!testAllowed})">
+              ${testAllowed ? 'Test: ON' : 'Test: OFF'}
+            </button>
+            ${testSub ? `<div class="mt-1 fw-bold text-dark">Score: ${a.test_score}/${a.test_total}</div>
+              <div class="text-muted" style="font-size:11px;">${a.test_summary || ""}</div>
+              <button class="btn btn-sm py-0 mt-1 ${resRel ? 'btn-info text-white' : 'btn-outline-info'}" onclick="toggleResult(${a.id}, ${!resRel})">
+                ${resRel ? 'Result: Live' : 'Publish Result'}
+              </button>
+              <button class="btn btn-outline-warning btn-sm py-0 mt-1" onclick="appAction('reset_test', ${a.id})">Reset</button>` : ''}
+          </td>
+          <td><button class="btn btn-danger btn-sm py-0" onclick="deleteApp(${a.id})">Delete</button></td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("totAcc1").textContent = "₹" + sum1;
+      document.getElementById("totAcc2").textContent = "₹" + sum2;
+      document.getElementById("totAcc3").textContent = "₹" + sum3;
     }
 
-    async function addNotice() {
-      const title = document.getElementById('noticeTitle').value.trim();
-      const link = document.getElementById('noticeLink').value.trim() || '/apply.html';
-      if (!title) return alert('कृपया नोटिस शीर्षक लिखें');
-      const res = await fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: savedPassword, title, link, is_new: true }) });
-      if ((await res.json()).success) { document.getElementById('noticeTitle').value = ''; document.getElementById('noticeLink').value = ''; loadAdminNotices(); }
+    async function appAction(action, id) {
+      const res = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action, id })
+      });
+      const data = await res.json();
+      if (!data.success) alert(data.error || "Action failed");
+      loadApplications();
     }
 
-    async function deleteNotice(id) {
-      const res = await fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: savedPassword, action: 'delete', id }) });
-      if ((await res.json()).success) loadAdminNotices();
+    async function toggleTest(id, allow) {
+      await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "toggle_test", id, allow })
+      });
+      loadApplications();
+    }
+
+    async function toggleResult(id, release) {
+      await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "toggle_result", id, release })
+      });
+      loadApplications();
+    }
+
+    async function issueAdmit(id) {
+      const exam_date = prompt("परीक्षा तिथि दर्ज करें (जैसे: 25-01-2027):", "25-01-2027");
+      if (!exam_date) return;
+      const exam_time = prompt("परीक्षा समय दर्ज करें:", "10:00 AM - 11:30 AM");
+      const exam_center = prompt("परीक्षा केंद्र का नाम:", "ऑनलाइन CBT केंद्र (Home Proctored)");
+      const res = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: adminPass, action: "issue_admit", id, exam_date, exam_time, exam_center })
+      });
+      const data = await res.json();
+      if (!data.success) alert(data.error);
+      loadApplications();
+    }
+
+    async function deleteApp(id) {
+      if (!confirm("क्या आप इस अभ्यर्थी का रिकॉर्ड हटाना चाहते हैं?")) return;
+      await appAction("delete", id);
     }
   </script>
 </body>
