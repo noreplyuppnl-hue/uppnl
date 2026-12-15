@@ -3,40 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>मास्टर एडमिन पैनल (Full CMS) - भारतीय पशुपालन निगम लिमिटेड</title>
+  <title>BPNL मास्टर एडमिन कंट्रोल पैनल</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <style>
     body { background: #f1f5f9; font-family: 'Segoe UI', Tahoma, sans-serif; color: #1e293b; }
-    .admin-header { background: linear-gradient(90deg, #072f5f 0%, #0b4a8f 100%); color: #fff; padding: 14px 0; border-bottom: 4px solid #f97316; position: sticky; top: 0; z-index: 1020; }
-    .stat-card { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 14px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .admin-header { background: #0b3d75; color: #fff; padding: 14px 0; border-bottom: 4px solid #f97316; position: sticky; top: 0; z-index: 1020; }
+    .stat-card { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; border-left: 5px solid #0b3d75; padding: 16px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .stat-card.payu-card { border-left-color: #16a34a; }
+    .stat-card.rzp-card { border-left-color: #2563eb; }
+    .stat-card.total-card { border-left-color: #dc2626; }
     .nav-pills .nav-link { font-weight: 700; font-size: 13.5px; color: #0b4a8f; background: #fff; border: 1px solid #cbd5e1; margin-right: 6px; margin-bottom: 6px; border-radius: 8px; }
     .nav-pills .nav-link.active { background: #0b4a8f; color: #fff; border-color: #0b4a8f; }
     .card-box { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
     .section-title { color: #0284c7; font-weight: 700; font-size: 18px; }
-
-    /* FULL LOGO PREVIEW BOX (RECTANGULAR, NOT CIRCLE) */
-    .full-logo-preview {
-      width: 175px;
-      height: 92px;
-      border: 1.5px dashed #94a3b8;
-      border-radius: 8px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .full-logo-preview img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 0 !important;
-    }
+    .full-logo-preview { width: 175px; height: 92px; border: 1.5px dashed #94a3b8; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden; }
+    .full-logo-preview img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0 !important; }
   </style>
 </head>
 <body>
@@ -48,8 +30,8 @@
         <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white mb-2" style="width:54px;height:54px;font-size:22px;">
           <i class="fa-solid fa-user-shield"></i>
         </div>
-        <h5 class="fw-bold text-primary mb-0">मास्टर एडमिन पैनल (CMS)</h5>
-        <small class="text-muted">पूरी वेबसाइट, लोगो, Category Fee, PayU / Razorpay व परीक्षा प्रबंधन</small>
+        <h5 class="fw-bold text-primary mb-0">BPNL मास्टर एडमिन कंट्रोल पैनल</h5>
+        <small class="text-muted">PayU Money, Razorpay, एडमिट कार्ड, परीक्षा व वेबसाइट प्रबंधन</small>
       </div>
       <input type="password" id="adminPassInput" class="form-control mb-3" placeholder="एडमिन पासवर्ड दर्ज करें (admin123)" onkeydown="if(event.key==='Enter') loginAdmin()">
       <button type="button" onclick="loginAdmin()" class="btn btn-primary w-100 fw-bold py-2">लॉगिन करें</button>
@@ -58,17 +40,17 @@
 
   <!-- MAIN ADMIN DASHBOARD -->
   <div id="adminDashboard" class="d-none">
-    <header class="admin-header mb-3">
+    <header class="admin-header mb-4">
       <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex align-items-center gap-2">
-          <i class="fa-solid fa-sliders fs-5 text-warning"></i>
-          <h5 class="fw-bold mb-0">मास्टर एडमिन पैनल (CMS) - भारतीय पशुपालन निगम लिमिटेड</h5>
+          <i class="fa-solid fa-shield-halved fs-4 text-warning"></i>
+          <h5 class="fw-bold mb-0">BPNL मास्टर एडमिन कंट्रोल पैनल</h5>
         </div>
         <div class="d-flex gap-2">
           <button type="button" onclick="saveAllSettings()" class="btn btn-success btn-sm fw-bold px-3">
             <i class="fa-solid fa-floppy-disk me-1"></i> सभी बदलाव सेव करें
           </button>
-          <a href="/" target="_blank" class="btn btn-light btn-sm fw-bold">वेबसाइट देखें</a>
+          <a href="/" target="_blank" class="btn btn-warning btn-sm fw-bold">लाइव वेबसाइट देखें <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
           <button type="button" onclick="logoutAdmin()" class="btn btn-danger btn-sm fw-bold">लॉगआउट</button>
         </div>
       </div>
@@ -76,26 +58,26 @@
 
     <div class="container pb-5">
 
-      <!-- TOP SUMMARY STATS -->
-      <div class="row g-3 mb-3">
+      <!-- TOP 3 COLLECTION CARDS (ACCOUNT 1, 2, 3 REMOVED) -->
+      <div class="row g-3 mb-4">
         <div class="col-md-4">
-          <div class="stat-card border-success">
+          <div class="stat-card payu-card">
             <div class="small fw-bold text-success">PayU Money कलेक्शन</div>
-            <h4 class="fw-bold mb-0 mt-1" id="statPayuAmt">₹0</h4>
+            <h3 class="fw-bold mb-0 mt-1" id="statPayuAmt">₹0</h3>
             <small class="text-muted" id="statPayuCnt">0 कैंडिडेट Paid</small>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="stat-card border-primary">
+          <div class="stat-card rzp-card">
             <div class="small fw-bold text-primary">Razorpay कलेक्शन</div>
-            <h4 class="fw-bold mb-0 mt-1" id="statRzpAmt">₹0</h4>
+            <h3 class="fw-bold mb-0 mt-1" id="statRzpAmt">₹0</h3>
             <small class="text-muted" id="statRzpCnt">0 कैंडिडेट Paid</small>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="stat-card border-danger">
+          <div class="stat-card total-card">
             <div class="small fw-bold text-danger">कुल कलेक्शन (Total Paid)</div>
-            <h4 class="fw-bold text-success mb-0 mt-1" id="statTotalAmt">₹0</h4>
+            <h3 class="fw-bold text-success mb-0 mt-1" id="statTotalAmt">₹0</h3>
             <small class="text-muted" id="statTotalCnt">कुल 0 सफल भुगतान</small>
           </div>
         </div>
@@ -120,7 +102,7 @@
         </li>
         <li class="nav-item">
           <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabGatewaySettings" type="button">
-            4. Category Fee (UR/EWS/OBC/SC/ST), PayU व Razorpay
+            4. PayU Money व Razorpay Gateway, फीस व पद
           </button>
         </li>
         <li class="nav-item">
@@ -144,23 +126,35 @@
 
         <!-- ==================== TAB 1: FEES PAID & ADMIT CARD ==================== -->
         <div class="tab-pane fade show active" id="tabPaidAdmit">
-          <div class="card-box">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <div class="section-title mb-0">Fees Paid अभ्यर्थी एवं एडमिट कार्ड जारी प्रबंधन</div>
-              <button type="button" onclick="loadApplications()" class="btn btn-outline-primary btn-sm fw-bold">रिफ्रेश करें</button>
+          <div class="card-box border-success">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5>
+              <div class="d-flex gap-2">
+                <select id="gatewayFilterSelect" onchange="renderAllTables(allApplications)" class="form-select form-select-sm" style="width: 190px;">
+                  <option value="ALL">सभी Gateways दिखाएं</option>
+                  <option value="PayU Money">केवल PayU Money</option>
+                  <option value="Razorpay">केवल Razorpay</option>
+                </select>
+                <button type="button" onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold">
+                  <i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें
+                </button>
+              </div>
             </div>
             <div class="table-responsive">
               <table class="table table-bordered table-hover align-middle small">
-                <thead class="table-dark">
+                <thead class="table-success">
                   <tr>
-                    <th>फ़ोटो / Reg No</th>
-                    <th>नाम / पिता / श्रेणी</th>
-                    <th>आवेदित पद</th>
-                    <th>शुल्क / Gateway / Txn ID</th>
-                    <th>एडमिट कार्ड स्थिति</th>
+                    <th>पंजीकरण नं.</th>
+                    <th>अभ्यर्थी का नाम व पिता</th>
+                    <th>पद / मोबाइल / श्रेणी</th>
+                    <th>शुल्क / Payment ID / Gateway</th>
+                    <th>फ़ोटो</th>
+                    <th>एडमिट कार्ड व एक्शन</th>
                   </tr>
                 </thead>
-                <tbody id="paidAppsBody"></tbody>
+                <tbody id="paidAppsBody">
+                  <tr><td colspan="6" class="text-center text-muted py-3">कोई शुल्क भुगतान रिकॉर्ड नहीं है।</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -251,76 +245,38 @@
           </div>
         </div>
 
-        <!-- ==================== TAB 4: CATEGORY FEE STRUCTURE & PAYMENT GATEWAYS ==================== -->
+        <!-- ==================== TAB 4: PAYU MONEY & RAZORPAY + CATEGORY FEE ==================== -->
         <div class="tab-pane fade" id="tabGatewaySettings">
           <div class="card-box">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <div class="section-title mb-0"><i class="fa-solid fa-indian-rupee-sign me-2"></i>श्रेणीवार आवेदन शुल्क (Category Fee Structure), PayU व Razorpay</div>
+              <div class="section-title mb-0"><i class="fa-solid fa-credit-card me-2"></i>PayU Money और Razorpay Gateway, श्रेणीवार फीस व पद प्रबंधन</div>
               <button type="button" onclick="saveAllSettings()" class="btn btn-success fw-bold px-4">सभी सेटिंग सेव करें</button>
             </div>
 
-            <!-- CATEGORY-WISE FEE STRUCTURE BOX -->
-            <div class="border border-warning rounded p-3 mb-4" style="background: #fffbeb;">
-              <div class="fw-bold text-dark mb-2">
-                <i class="fa-solid fa-layer-group text-warning me-1"></i> श्रेणीवार आवेदन शुल्क निर्धारित करें (Category Fee Structure in ₹)
-              </div>
-              <div class="row g-2">
-                <div class="col-md col-6">
-                  <label class="form-label fw-bold small text-primary mb-1">UR / General (सामान्य)</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text fw-bold">₹</span>
-                    <input type="number" id="feeUr" class="form-control fw-bold" value="1000">
-                  </div>
-                </div>
-                <div class="col-md col-6">
-                  <label class="form-label fw-bold small text-info mb-1">EWS (आर्थिक कमजोर)</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text fw-bold">₹</span>
-                    <input type="number" id="feeEws" class="form-control fw-bold" value="800">
-                  </div>
-                </div>
-                <div class="col-md col-6">
-                  <label class="form-label fw-bold small text-success mb-1">OBC (अन्य पिछड़ा वर्ग)</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text fw-bold">₹</span>
-                    <input type="number" id="feeObc" class="form-control fw-bold" value="800">
-                  </div>
-                </div>
-                <div class="col-md col-6">
-                  <label class="form-label fw-bold small text-danger mb-1">SC (अनुसूचित जाति)</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text fw-bold">₹</span>
-                    <input type="number" id="feeSc" class="form-control fw-bold" value="500">
-                  </div>
-                </div>
-                <div class="col-md col-12">
-                  <label class="form-label fw-bold small text-secondary mb-1">ST (अनुसूचित जनजाति)</label>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text fw-bold">₹</span>
-                    <input type="number" id="feeSt" class="form-control fw-bold" value="500">
-                  </div>
-                </div>
-              </div>
+            <div class="alert alert-info py-2 small mb-3">
+              <i class="fa-solid fa-circle-info me-1"></i>
+              <strong>ऑटो-पेमेंट सुविधा:</strong> आप नीचे दिए गए <strong>PayU Money</strong> या <strong>Razorpay</strong> में से किसी भी एक की API Keys जोड़कर सेव कर दें—कैंडिडेट लॉगिन से पेमेंट अपने आप चालू हो जाएगा।
             </div>
 
             <!-- GATEWAY MODE -->
             <div class="row g-3 mb-3">
               <div class="col-md-12">
-                <label class="form-label fw-bold small text-primary">सक्रिय पेमेंट गेटवे मोड (कोई भी एक Gateway सेट करने पर पेमेंट अपने आप चलेगा)</label>
+                <label class="form-label fw-bold small text-primary">सक्रिय पेमेंट गेटवे मोड चुनें</label>
                 <select id="pgProvider" class="form-select border-primary fw-semibold">
-                  <option value="auto">Auto Detect (PayU Money या Razorpay में से जो भी सेट हो वह अपने आप चले)</option>
+                  <option value="auto">Auto Detect (PayU Money या Razorpay में से जो भी जुड़ा हो वह चले)</option>
                   <option value="payu">केवल PayU Money उपयोग करें</option>
                   <option value="razorpay">केवल Razorpay उपयोग करें</option>
                 </select>
               </div>
             </div>
 
-            <!-- PAYU MONEY & RAZORPAY CARDS -->
+            <!-- PAYU MONEY & RAZORPAY LINK BOXES -->
             <div class="row g-3 mb-4">
+              <!-- PayU Money -->
               <div class="col-md-6">
                 <div class="border border-success rounded p-3 h-100 bg-light">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fw-bold text-success fs-6"><i class="fa-solid fa-shield-halved me-1"></i>1. PayU Money Gateway</span>
+                    <span class="fw-bold text-success fs-6"><i class="fa-solid fa-shield-halved me-1"></i>PayU Money जोड़ें</span>
                     <span class="badge bg-success">Merchant Key + Salt</span>
                   </div>
                   <div class="mb-2">
@@ -332,7 +288,7 @@
                     <input type="password" id="payuSalt" class="form-control form-control-sm" placeholder="PayU Merchant Salt दर्ज करें">
                   </div>
                   <div>
-                    <label class="form-label small fw-bold mb-1">PayU Mode (Live / Test)</label>
+                    <label class="form-label small fw-bold mb-1">PayU Mode</label>
                     <select id="payuEnv" class="form-select form-select-sm">
                       <option value="live">Live Production (secure.payu.in)</option>
                       <option value="test">Test / Sandbox (test.payu.in)</option>
@@ -341,11 +297,12 @@
                 </div>
               </div>
 
+              <!-- Razorpay -->
               <div class="col-md-6">
                 <div class="border border-primary rounded p-3 h-100 bg-light">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fw-bold text-primary fs-6"><i class="fa-solid fa-bolt me-1"></i>2. Razorpay Gateway</span>
-                    <span class="badge bg-primary">Key ID + Secret</span>
+                    <span class="fw-bold text-primary fs-6"><i class="fa-solid fa-bolt me-1"></i>Razorpay जोड़ें</span>
+                    <span class="badge bg-primary">Key ID + Key Secret</span>
                   </div>
                   <div class="mb-2">
                     <label class="form-label small fw-bold mb-1">Razorpay Key ID</label>
@@ -357,6 +314,50 @@
                   </div>
                   <div class="small text-muted pt-2">
                     UPI, Debit/Credit Card और NetBanking ऑटोमैटिक सक्रिय रहेंगे।
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CATEGORY-WISE FEE STRUCTURE -->
+            <div class="border border-warning rounded p-3 mb-4" style="background: #fffbeb;">
+              <div class="fw-bold text-dark mb-2">
+                <i class="fa-solid fa-indian-rupee-sign text-warning me-1"></i> श्रेणीवार आवेदन शुल्क (Category Fee Structure - UR, EWS, OBC, SC, ST)
+              </div>
+              <div class="row g-2">
+                <div class="col-md col-6">
+                  <label class="form-label fw-bold small text-primary mb-1">UR / General</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text fw-bold">₹</span>
+                    <input type="number" id="feeUr" class="form-control fw-bold" value="1000">
+                  </div>
+                </div>
+                <div class="col-md col-6">
+                  <label class="form-label fw-bold small text-info mb-1">EWS</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text fw-bold">₹</span>
+                    <input type="number" id="feeEws" class="form-control fw-bold" value="800">
+                  </div>
+                </div>
+                <div class="col-md col-6">
+                  <label class="form-label fw-bold small text-success mb-1">OBC</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text fw-bold">₹</span>
+                    <input type="number" id="feeObc" class="form-control fw-bold" value="800">
+                  </div>
+                </div>
+                <div class="col-md col-6">
+                  <label class="form-label fw-bold small text-danger mb-1">SC</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text fw-bold">₹</span>
+                    <input type="number" id="feeSc" class="form-control fw-bold" value="500">
+                  </div>
+                </div>
+                <div class="col-md col-12">
+                  <label class="form-label fw-bold small text-secondary mb-1">ST</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text fw-bold">₹</span>
+                    <input type="number" id="feeSt" class="form-control fw-bold" value="500">
                   </div>
                 </div>
               </div>
@@ -444,9 +445,8 @@
               <button type="button" onclick="saveAllSettings()" class="btn btn-success fw-bold px-4">सभी बदलाव सेव करें</button>
             </div>
 
-            <!-- FULL LOGO BOX (RECTANGULAR, NOT CIRCLE) -->
             <div class="border border-primary rounded p-3 mb-4 bg-light">
-              <div class="fw-bold text-primary mb-2"><i class="fa-regular fa-image me-1"></i> संस्था का लोगो (Organization Logo Update - Full Size)</div>
+              <div class="fw-bold text-primary mb-2"><i class="fa-regular fa-image me-1"></i> संस्था का लोगो (Full Size Logo - Not Circle)</div>
               <div class="d-flex flex-wrap align-items-center gap-3">
                 <div class="text-center">
                   <div class="full-logo-preview" id="logoPreviewBox">
@@ -688,7 +688,7 @@
       const data = await res.json();
       if (data.success) {
         cachedContent = updated;
-        alert("Category Fee Structure, PayU/Razorpay और सभी वेबसाइट बदलाव सेव हो गए हैं!");
+        alert("सभी बदलाव सफलतापूर्वक सेव हो गए हैं!");
       } else {
         alert(data.error || "सेव करने में त्रुटि");
       }
@@ -849,19 +849,30 @@
     }
 
     function renderAllTables(apps) {
-      const paidList = apps.filter((a) => a.payment_status === "PAID");
-      document.getElementById("paidAppsBody").innerHTML = paidList.map((a) => {
-        const admitHtml = Number(a.admit_issued) === 1
-          ? `<span class="badge bg-primary">Issued (${a.exam_date || ""})</span> <button class="btn btn-outline-secondary btn-sm py-0" onclick="appAction('revoke_admit', ${a.id})">Revoke</button>`
-          : `<button class="btn btn-primary btn-sm py-0" onclick="issueAdmit(${a.id})">Issue Admit Card</button>`;
-        return `<tr>
-          <td>${a.photo_data ? `<img src="${a.photo_data}" style="width:40px;height:46px;object-fit:cover;" class="rounded me-1">` : ''}<strong>${a.reg_no}</strong><br><small>${a.dob}</small></td>
-          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name} | <span class="badge bg-secondary">${a.category || "UR"}</span></td>
-          <td>${a.scheme_name}</td>
-          <td><span class="badge bg-success">₹${a.fee_amount}</span><br><small>${a.payment_account || "Online"} | Txn: ${a.transaction_id || "-"}</small></td>
-          <td>${admitHtml}</td>
-        </tr>`;
-      }).join("");
+      const gwFilter = document.getElementById("gatewayFilterSelect").value;
+      const paidList = apps.filter((a) => {
+        if (a.payment_status !== "PAID") return false;
+        if (gwFilter === "ALL") return true;
+        return (a.payment_account || "PayU Money") === gwFilter;
+      });
+
+      if (paidList.length === 0) {
+        document.getElementById("paidAppsBody").innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">कोई शुल्क भुगतान रिकॉर्ड नहीं है।</td></tr>`;
+      } else {
+        document.getElementById("paidAppsBody").innerHTML = paidList.map((a) => {
+          const admitHtml = Number(a.admit_issued) === 1
+            ? `<span class="badge bg-primary">Issued (${a.exam_date || ""})</span> <button class="btn btn-outline-secondary btn-sm py-0" onclick="appAction('revoke_admit', ${a.id})">Revoke</button>`
+            : `<button class="btn btn-primary btn-sm py-0" onclick="issueAdmit(${a.id})">Issue Admit Card</button>`;
+          return `<tr>
+            <td><strong>${a.reg_no}</strong><br><small class="text-muted">${a.dob}</small></td>
+            <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}</td>
+            <td>${a.scheme_name}<br>मो.: ${a.mobile} | <span class="badge bg-secondary">${a.category || "UR"}</span></td>
+            <td><span class="badge bg-success">₹${a.fee_amount}</span><br><small>${a.payment_account || "Online"} | ID: ${a.transaction_id || "-"}</small></td>
+            <td>${a.photo_data ? `<img src="${a.photo_data}" style="width:42px;height:48px;object-fit:cover;" class="rounded">` : '-'}</td>
+            <td>${admitHtml}</td>
+          </tr>`;
+        }).join("");
+      }
 
       document.getElementById("examAppsBody").innerHTML = apps.map((a) => {
         const testAllowed = Number(a.test_allowed) === 1;
@@ -892,7 +903,7 @@
           : `<span class="badge bg-danger">UNPAID (₹${a.fee_amount})</span> <button class="btn btn-outline-success btn-sm py-0 mt-1" onclick="appAction('mark_paid', ${a.id})">Mark Paid</button>`;
         return `<tr>
           <td>${a.photo_data ? `<img src="${a.photo_data}" style="width:40px;height:46px;object-fit:cover;" class="rounded d-block mb-1">` : ''}<strong>${a.reg_no}</strong><br>${a.dob}</td>
-          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}<br>मो.: ${a.mobile} | ${a.category}<br><span class="text-primary">${a.scheme_name}</span></td>
+          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}<br>मो.: ${a.mobile}<br><span class="text-primary">${a.scheme_name}</span></td>
           <td>${a.district}, ${a.domicile_state} (${a.pincode})<br>10th: ${a.edu_10_board} (${a.edu_10_percent}%)</td>
           <td><span class="badge bg-dark mb-1">${a.category || "UR"}</span><br>${paidBadge}</td>
           <td><button class="btn btn-danger btn-sm py-0" onclick="deleteApp(${a.id})">Delete</button></td>
