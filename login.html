@@ -66,7 +66,7 @@
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
         <h4 class="fw-bold mb-0">भारतीय पशुपालन निगम लिमिटेड (BPNL)</h4>
-        <small class="text-warning">अभ्यर्थी लॉगिन पोर्टल (PayU Money / Razorpay Fee Payment, Online Exam, Admit Card & Result)</small>
+        <small class="text-warning">अभ्यर्थी लॉगिन पोर्टल (Online Fee Payment, Online Exam, Admit Card &amp; Result)</small>
       </div>
       <div>
         <a href="/" class="btn btn-outline-light btn-sm fw-bold me-2">मुख्य पृष्ठ</a>
@@ -129,10 +129,10 @@
 
               <div class="d-grid gap-2">
                 <button type="button" id="payuPayNowBtn" onclick="startPayuPayment()" class="btn btn-success btn-lg fw-bold shadow-sm">
-                  <i class="fa-solid fa-wallet me-2"></i> PayU Money से ₹<span class="btnFeeVal"></span> भुगतान करें
+                  <i class="fa-solid fa-lock me-2"></i> PAY NOW (₹<span class="btnFeeVal"></span>)
                 </button>
                 <button type="button" id="rzpPayNowBtn" onclick="startRazorpayPayment()" class="btn btn-primary btn-lg fw-bold shadow-sm">
-                  <i class="fa-solid fa-bolt me-2"></i> Razorpay से ₹<span class="btnFeeVal"></span> भुगतान करें
+                  <i class="fa-solid fa-bolt me-2"></i> PAY NOW (₹<span class="btnFeeVal"></span>)
                 </button>
               </div>
             </div>
@@ -150,7 +150,7 @@
       <div class="card-box p-4 mb-4 border-top border-4 border-info no-print">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
           <div>
-            <h5 class="fw-bold text-primary mb-1"><i class="fa-solid fa-laptop-file text-info me-2"></i>ऑनलाइन परीक्षा एवं परिणाम (Online Exam & Result Portal)</h5>
+            <h5 class="fw-bold text-primary mb-1"><i class="fa-solid fa-laptop-file text-info me-2"></i>ऑनलाइन परीक्षा एवं परिणाम (Online Exam &amp; Result Portal)</h5>
             <p class="small text-muted mb-0" id="examStatusText">परीक्षा स्थिति जाँची जा रही है...</p>
           </div>
           <div id="examActionArea"></div>
@@ -285,7 +285,7 @@
     async function startPayuPayment() {
       const btn = document.getElementById('payuPayNowBtn');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> PayU Money खुल रहा है...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> पेमेंट गेटवे खुल रहा है...';
 
       try {
         const res = await fetch('/api/payu/initiate', {
@@ -295,9 +295,9 @@
         });
         const data = await res.json();
         if (!data.success) {
-          alert(data.error || "PayU Money शुरू नहीं हो सका।");
+          alert(data.error || "पेमेंट शुरू नहीं हो सका।");
           btn.disabled = false;
-          btn.innerHTML = `<i class="fa-solid fa-wallet me-2"></i> PayU Money से ₹${currentApp.fee_amount} भुगतान करें`;
+          btn.innerHTML = `<i class="fa-solid fa-lock me-2"></i> PAY NOW (₹${currentApp.fee_amount})`;
           return;
         }
 
@@ -310,13 +310,14 @@
       } catch (err) {
         alert("नेटवर्क त्रुटि हुई।");
         btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-lock me-2"></i> PAY NOW (₹${currentApp.fee_amount})`;
       }
     }
 
     async function startRazorpayPayment() {
       const btn = document.getElementById('rzpPayNowBtn');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Razorpay खुल रहा है...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> पेमेंट गेटवे खुल रहा है...';
 
       try {
         const orderRes = await fetch('/api/razorpay/create-order', {
@@ -329,7 +330,7 @@
         if (!orderData.success) {
           alert(orderData.error || "पेमेंट शुरू नहीं हो सका।");
           btn.disabled = false;
-          btn.innerHTML = `<i class="fa-solid fa-bolt me-2"></i> Razorpay से ₹${currentApp.fee_amount} भुगतान करें`;
+          btn.innerHTML = `<i class="fa-solid fa-bolt me-2"></i> PAY NOW (₹${currentApp.fee_amount})`;
           return;
         }
 
@@ -366,7 +367,7 @@
           modal: {
             ondismiss: function () {
               btn.disabled = false;
-              btn.innerHTML = `<i class="fa-solid fa-bolt me-2"></i> Razorpay से ₹${orderData.fee_inr} भुगतान करें`;
+              btn.innerHTML = `<i class="fa-solid fa-bolt me-2"></i> PAY NOW (₹${orderData.fee_inr})`;
             }
           }
         };
@@ -375,6 +376,7 @@
       } catch (err) {
         alert("नेटवर्क त्रुटि हुई।");
         btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-bolt me-2"></i> PAY NOW (₹${currentApp.fee_amount})`;
       }
     }
 
@@ -440,7 +442,6 @@
 
         document.getElementById('admitPrintBox').innerHTML = `
           <div class="ctet-sheet">
-            <!-- Header matching CBSE / CTET Admit Card -->
             <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom border-dark">
               <div style="width:130px;">${logoMarkup}</div>
               <div class="text-center flex-grow-1 px-2">
@@ -454,10 +455,8 @@
               </div>
             </div>
 
-            <!-- Main Two-Column Grid matching CTET Layout -->
             <table class="ctet-table">
               <tr>
-                <!-- LEFT HALF: Candidate & Exam Info -->
                 <td style="width:48%; padding:0 !important; vertical-align:top;">
                   <table class="ctet-sub-table" style="border:none;">
                     <tr>
@@ -513,7 +512,6 @@
                   </table>
                 </td>
 
-                <!-- RIGHT HALF: Centre Details, Address, Photo, Candidate Sign & Controller Sign -->
                 <td style="width:52%; padding:0 !important; vertical-align:top;">
                   <table class="ctet-sub-table" style="border:none;">
                     <tr>
@@ -553,7 +551,6 @@
               </tr>
             </table>
 
-            <!-- Schedule Row matching CTET Bottom Table -->
             <table class="ctet-table" style="border-top:none;">
               <tr>
                 <th style="width:22%;">Post / Paper</th>
@@ -571,7 +568,6 @@
               </tr>
             </table>
 
-            <!-- NOTE & IMPORTANT DIRECTIONS FOR CANDIDATES -->
             <div style="font-size:11px; line-height:1.48; margin-top:8px;">
               <p class="mb-1">
                 <strong>NOTE:</strong> Candidates having admit card without proper/visible photograph and signature will not be allowed to appear in the BPNL Examination in any condition. Further please check the particulars i.e. Name, Date of Birth, Gender, Category on admit card with the Final Confirmation Page.
@@ -625,7 +621,7 @@
             </tr>
             <tr>
               <th>Application Status</th>
-              <td>${a.payment_status === 'PAID' ? 'SUBMITTED & FEE PAID' : 'REGISTERED (FEE PENDING)'}</td>
+              <td>${a.payment_status === 'PAID' ? 'SUBMITTED &amp; FEE PAID' : 'REGISTERED (FEE PENDING)'}</td>
               <th>Nationality</th>
               <td>INDIAN</td>
             </tr>

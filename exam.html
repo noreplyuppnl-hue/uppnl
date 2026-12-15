@@ -6,6 +6,8 @@
   <title>Online Test | BPNL AI Proctored CBT</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- MediaPipe FaceMesh for Real-Time Full-Face & Half-Face Detection -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
   <style>
     :root { --bg-page: #f8fafc; --bg-card: #ffffff; --border-color: #e2e8f0; --text-main: #0f172a; --text-muted: #64748b; --tb-cyan: #00b5e2; }
     body.dark-mode { --bg-page: #0f172a; --bg-card: #1e293b; --border-color: #334155; --text-main: #f1f5f9; --text-muted: #94a3b8; }
@@ -16,7 +18,7 @@
     .inst-left { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #cbd5e1; height: 100vh; }
     .inst-topbar { height: 54px; padding: 0 20px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 14px; background: #fff; flex-shrink: 0; }
     .brand-badge { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; color: #0b3d75; }
-    .brand-icon { width: 28px; height: 28px; background: var(--tb-cyan); color: #fff; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; overflow: hidden; }
+    .brand-icon { width: 32px; height: 32px; background: var(--tb-cyan); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; overflow: hidden; }
     .inst-scroll-body { flex: 1; overflow-y: auto; padding: 22px 28px; font-size: 14px; line-height: 1.65; }
     .inst-footer { height: 56px; padding: 0 24px; border-top: 1px solid #cbd5e1; background: #fff; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
     .inst-right { width: 280px; background: #f4f7fa; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; flex-shrink: 0; }
@@ -40,16 +42,19 @@
     .cand-photo-box { width: 66px; height: 68px; border: 2px solid #0f172a; border-radius: 6px; overflow: hidden; background: #e2e8f0; position: relative; display: flex; align-items: center; justify-content: center; }
     .cand-photo-box img { width: 100%; height: 100%; object-fit: cover; }
     .box-tag-bottom { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 9px; font-weight: 700; text-align: center; padding: 1px 0; }
-    .live-rec-box { width: 112px; height: 68px; border: 2px solid #dc2626; border-radius: 6px; overflow: hidden; background: #000; position: relative; }
+    .live-rec-box { width: 116px; height: 68px; border: 3px solid #16a34a; border-radius: 6px; overflow: hidden; background: #000; position: relative; transition: border-color 0.2s; }
+    .live-rec-box.face-danger { border-color: #dc2626 !important; box-shadow: 0 0 10px rgba(220, 38, 38, 0.8); }
     .live-rec-box video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .rec-badge-top { position: absolute; top: 3px; left: 4px; background: rgba(220, 38, 38, 0.92); color: #fff; font-size: 8.5px; font-weight: 800; padding: 1px 5px; border-radius: 3px; display: flex; align-items: center; gap: 3px; z-index: 2; }
-    .mic-meter-bar { position: absolute; bottom: 0; left: 0; height: 4px; width: 0%; background: #22c55e; transition: width 0.1s; z-index: 2; }
+    .face-status-tag { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-size: 8.5px; font-weight: 800; color: #fff; background: rgba(22, 163, 74, 0.85); padding: 1px 0; z-index: 2; }
+    .live-rec-box.face-danger .face-status-tag { background: rgba(220, 38, 38, 0.92); }
+    .mic-meter-bar { position: absolute; bottom: 0; left: 0; height: 4px; width: 0%; background: #22c55e; transition: width 0.1s; z-index: 3; }
 
     .icon-btn-box { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .section-strip { height: 38px; background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 0 22px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
     .section-tab-active { height: 100%; display: inline-flex; align-items: center; font-weight: 700; font-size: 13.5px; border-bottom: 2.5px solid var(--text-main); }
 
-    .proctor-alert-banner { background: #dc2626; color: #ffffff; font-weight: 700; font-size: 13.5px; padding: 7px 16px; text-align: center; display: none; animation: pulse 0.9s infinite; }
+    .proctor-alert-banner { background: #dc2626; color: #ffffff; font-weight: 700; font-size: 13.5px; padding: 8px 16px; text-align: center; display: none; animation: pulse 0.9s infinite; }
 
     .cbt-workspace { flex: 1; display: flex; overflow: hidden; }
     .cbt-left-pane { flex: 1; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); background: var(--bg-card); overflow: hidden; }
@@ -84,7 +89,7 @@
     .p-num-btn.marked-eval { background: #16a34a; color: #fff; border: 2px solid #f59e0b; }
     .btn-submit-test { width: 100%; background: #18181b; color: #ffffff; border: none; border-radius: 8px; padding: 11px; font-weight: 700; font-size: 14px; cursor: pointer; flex-shrink: 0; }
 
-    .lock-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.96); color: #fff; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .lock-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.97); color: #fff; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; text-align: center; }
     @media (max-width: 900px) {
       .inst-wrapper { flex-direction: column; }
       .inst-right { width: 100%; }
@@ -96,36 +101,8 @@
 </head>
 <body>
 
-  <!-- STEP 0: DIRECT CANDIDATE LOGIN FOR EXAM -->
-  <div id="step0LoginScreen" class="container py-5 d-none">
-    <div class="card shadow-sm mx-auto p-4 border-0" style="max-width: 440px;">
-      <div class="text-center mb-3">
-        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white mb-2" style="width:52px;height:52px;font-size:22px;">
-          <i class="fa-solid fa-laptop-code"></i>
-        </div>
-        <h5 class="fw-bold mb-1">BPNL ऑनलाइन परीक्षा लॉगिन</h5>
-        <p class="small text-muted mb-0">परीक्षा शुरू करने के लिए अपना पंजीकरण नंबर और जन्म तिथि दर्ज करें</p>
-      </div>
-      <div class="mb-3">
-        <label class="form-label small fw-bold">पंजीकरण संख्या (Registration Number)</label>
-        <input type="text" id="directRegInput" class="form-control" placeholder="जैसे: UP202600110">
-      </div>
-      <div class="mb-3">
-        <label class="form-label small fw-bold">जन्म तिथि (Date of Birth)</label>
-        <input type="date" id="directDobInput" class="form-control">
-      </div>
-      <div id="directLoginErr" class="alert alert-danger py-2 small d-none"></div>
-      <button type="button" id="directLoginBtn" onclick="handleDirectExamLogin()" class="btn btn-primary w-100 fw-bold py-2">
-        परीक्षा पोर्टल में प्रवेश करें <i class="fa-solid fa-arrow-right ms-1"></i>
-      </button>
-      <div class="text-center mt-3">
-        <a href="/" class="small text-decoration-none text-muted">← मुख्य वेबसाइट पर वापस जाएं</a>
-      </div>
-    </div>
-  </div>
-
   <!-- STEP 1: GENERAL INSTRUCTIONS -->
-  <div id="step1Screen" class="inst-wrapper d-none">
+  <div id="step1Screen" class="inst-wrapper">
     <div class="inst-left">
       <div class="inst-topbar">
         <div class="brand-badge"><div class="brand-icon" id="s1LogoIcon"><i class="fa-solid fa-cow"></i></div><span>BPNL</span></div>
@@ -133,7 +110,7 @@
       </div>
 
       <div class="inst-scroll-body">
-        <h6 class="fw-bold mb-2">General Instructions &amp; AI Proctoring Rules:</h6>
+        <h6 class="fw-bold mb-2">General Instructions &amp; Strict AI Full-Face Proctoring Rules:</h6>
         <ol class="ps-3 mb-3">
           <li>The clock will be set at the server. When the timer reaches zero, the examination will end by itself.</li>
           <li class="mt-2">The Question Palette displayed on the right side of screen will show the status of each question:
@@ -145,8 +122,8 @@
               <div class="sym-row"><span class="sym-marked-ans">✓</span> <span>You have answered the question, but marked it for review.</span></div>
             </div>
           </li>
-          <li class="mt-2 text-danger fw-semibold"><strong>कैमरा नियम (Auto-Submit):</strong> पूरी परीक्षा के दौरान आपका चेहरा लाइव कैमरे के सामने रहना अनिवार्य है। यदि आप कैमरे से 8 सेकंड से अधिक गायब रहते हैं, तो आपका टेस्ट <strong>Automatic Submit</strong> हो जाएगा।</li>
-          <li class="mt-1 text-danger fw-semibold"><strong>माइक नियम (Test Lock):</strong> परीक्षा के दौरान किसी से बातचीत करना या कमरे में शोर करना मना है। 3 बार बातचीत/आवाज़ डिटेक्ट होने पर आपका <strong>Test Lock</strong> हो जाएगा।</li>
+          <li class="mt-2 text-danger fw-semibold"><strong>Full-Face नियम (Half Face / Missing Face Lock):</strong> पूरी परीक्षा के दौरान आपका <strong>पूरा चेहरा (Full Face)</strong> कैमरे के ठीक बीच में रहना अनिवार्य है। यदि आधा चेहरा दिखेगा या चेहरा कैमरे से हटेगा तो तुरंत चेतावनी मिलेगी और <strong>3 बार होने पर आपका Exam Lock हो जाएगा</strong> (तथा 8 सेकंड गायब रहने पर Auto-Submit हो जाएगा)।</li>
+          <li class="mt-1 text-danger fw-semibold"><strong>माइक नियम (Voice Lock):</strong> परीक्षा के दौरान किसी से बातचीत करना या कमरे में शोर करना मना है। 3 बार बातचीत/आवाज़ डिटेक्ट होने पर आपका <strong>Test Lock</strong> हो जाएगा।</li>
         </ol>
       </div>
 
@@ -162,7 +139,7 @@
       <div class="small text-muted fw-semibold mb-3" id="s1CandReg">-</div>
 
       <div class="card border-0 shadow-sm p-2 w-100 text-center">
-        <div class="small fw-bold text-danger mb-1"><i class="fa-solid fa-video me-1"></i>Camera + Mic Proctoring</div>
+        <div class="small fw-bold text-danger mb-1"><i class="fa-solid fa-video me-1"></i>Full-Face + Mic Proctoring</div>
         <div style="width: 100%; height: 135px; background: #000; border-radius: 6px; overflow: hidden; margin-bottom: 8px;">
           <video id="previewVideo" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover; transform:scaleX(-1);"></video>
         </div>
@@ -193,7 +170,7 @@
           <li>Each question has 4 options out of which only one is correct.</li>
           <li>You have to finish the test in <strong id="s2Dur2">30</strong> minutes.</li>
           <li>You will be awarded <strong id="s2Pos">1</strong> mark for each correct answer and <strong id="s2Neg">0</strong> will be deducted for each wrong answer.</li>
-          <li><strong>AI Face &amp; Audio Monitoring:</strong> Moving away from the camera will auto-submit your test. Talking to anyone during the exam will lock your test screen.</li>
+          <li><strong>AI Full-Face &amp; Audio Monitoring:</strong> Keep your full face centered in the camera. Half-face or leaving the camera frame will trigger warnings and lock/auto-submit your test.</li>
         </ol>
 
         <div class="border-top pt-3">
@@ -206,7 +183,7 @@
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="agreeCheck" onchange="toggleReadyBtn()">
               <label class="form-check-label small fw-semibold" for="agreeCheck">
-                I have read and understood all instructions including live camera &amp; microphone proctoring rules.
+                I have read and understood all instructions including live full-face camera &amp; microphone proctoring rules.
               </label>
             </div>
           </div>
@@ -231,7 +208,7 @@
   <div id="step3CbtScreen" class="cbt-screen d-none">
     <header class="cbt-top-nav">
       <div class="d-flex align-items-center gap-3">
-        <div id="cbtCornerLogo" style="width: 38px; height: 38px; border-radius: 50%; background: #0b3d75; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; overflow:hidden;">BPNL</div>
+        <div id="cbtCornerLogo" style="width: 38px; height: 38px; border-radius: 50%; background: #0b3d75; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; overflow:hidden;">BPNL</div>
         <div class="timer-pill"><span class="red-pulse"></span><span id="cbtTimerText">00:30:00</span></div>
       </div>
 
@@ -243,14 +220,15 @@
             <img id="headerCandPhoto" src="" alt="Photo">
             <span class="box-tag-bottom">PHOTO</span>
           </div>
-          <div class="live-rec-box" title="Live Camera & Audio Recording">
+          <div class="live-rec-box" id="liveRecContainer" title="Live Camera & Audio Recording">
             <span class="rec-badge-top"><span class="red-pulse" style="width:6px;height:6px;background:#fff;"></span>LIVE REC</span>
             <video id="liveCbtVideo" autoplay playsinline muted></video>
+            <div class="face-status-tag" id="faceBoxStatus">FULL FACE OK</div>
             <div class="mic-meter-bar" id="micLevelBar"></div>
           </div>
         </div>
 
-        <span class="badge bg-warning text-dark ms-1" title="Warnings"><i class="fa-solid fa-triangle-exclamation"></i> <span id="cbtWarnCount">0</span></span>
+        <span class="badge bg-warning text-dark ms-1" title="Total Warnings"><i class="fa-solid fa-triangle-exclamation"></i> <span id="cbtWarnCount">0</span></span>
         <button type="button" onclick="toggleDarkMode()" class="icon-btn-box" title="Dark / Light Mode"><i class="fa-regular fa-moon"></i></button>
         <button type="button" onclick="toggleFullScreen()" class="icon-btn-box" title="Full Screen"><i class="fa-solid fa-expand"></i></button>
       </div>
@@ -260,7 +238,11 @@
 
     <div class="section-strip">
       <span class="section-tab-active">All</span>
-      <span class="small text-muted fw-semibold"><i class="fa-solid fa-microphone text-danger me-1"></i>Mic &amp; Face AI Active &nbsp;|&nbsp; Voice Warnings: <strong id="voiceWarnLabel" class="text-danger">0/3</strong></span>
+      <span class="small text-muted fw-semibold">
+        <i class="fa-solid fa-user-check text-success me-1"></i>Face Warnings: <strong id="faceWarnLabel" class="text-danger">0/3</strong>
+        &nbsp;|&nbsp;
+        <i class="fa-solid fa-microphone text-danger me-1"></i>Voice Warnings: <strong id="voiceWarnLabel" class="text-danger">0/3</strong>
+      </span>
     </div>
 
     <div class="cbt-workspace">
@@ -321,465 +303,536 @@
 
   <!-- TEST LOCKED OVERLAY -->
   <div id="testLockOverlay" class="lock-overlay">
-    <div class="card bg-dark text-white border-danger border-2 p-4 shadow-lg" style="max-width: 480px;">
+    <div class="card bg-dark text-white border-danger border-2 p-4 shadow-lg" style="max-width: 500px;">
       <div class="fs-1 text-danger mb-2"><i class="fa-solid fa-lock"></i></div>
       <h4 class="fw-bold text-danger">आपका टेस्ट लॉक (TEST LOCKED) कर दिया गया है!</h4>
-      <p class="small text-light mt-2" id="lockReasonText">परीक्षा के दौरान बातचीत / तेज़ आवाज़ डिटेक्ट होने के कारण आपका टेस्ट लॉक कर दिया गया है।</p>
+      <p class="small text-light mt-2" id="lockReasonText">सुरक्षा नियमों का उल्लंघन होने के कारण आपका टेस्ट लॉक कर दिया गया है।</p>
       <p class="small text-warning mb-3">अब आप आगे कोई प्रश्न हल नहीं कर सकते। कृपया नीचे बटन दबाकर अपना पेपर सबमिट करें।</p>
-      <button type="button" onclick="submitExam(true, 'Locked due to Talking/Noise')" class="btn btn-danger fw-bold py-2">
+      <button type="button" id="lockedSubmitBtn" onclick="submitExam(true, window.lockReasonCache || 'Locked by AI Proctor')" class="btn btn-danger fw-bold py-2">
         <i class="fa-solid fa-paper-plane me-1"></i> परीक्षा सबमिट करें (Submit Locked Test)
       </button>
     </div>
   </div>
 
   <canvas id="snapCanvas" width="240" height="180" class="d-none"></canvas>
-  <canvas id="faceCheckCanvas" width="80" height="60" class="d-none"></canvas>
 
   <script>
-    let regNo = sessionStorage.getItem("uppnl_exam_reg") || "";
-    let dob = sessionStorage.getItem("uppnl_exam_dob") || "";
-    let examData = null;
-    let questions = [];
-    let currentIndex = 0;
-    let answers = {};
-    let visited = {};
-    let marked = {};
-    let mediaStream = null;
-    let timerInterval = null;
-    let proctorInterval = null;
-    let audioInterval = null;
-    let isSubmitting = false;
-    let tabWarnings = 0;
-    let voiceWarnings = 0;
-    let noFaceSeconds = 0;
-    let lastVoiceAlertTime = 0;
-    let proctorLogs = [];
-
-    window.addEventListener("DOMContentLoaded", () => {
-      if (regNo && dob) {
-        loadExamSession(regNo, dob);
-      } else {
-        document.getElementById("step0LoginScreen").classList.remove("d-none");
-      }
-    });
-
-    async function handleDirectExamLogin() {
-      const r = document.getElementById("directRegInput").value.trim().toUpperCase();
-      const d = document.getElementById("directDobInput").value.trim();
-      const errBox = document.getElementById("directLoginErr");
-      errBox.classList.add("d-none");
-
-      if (!r || !d) {
-        errBox.textContent = "कृपया पंजीकरण संख्या और जन्म तिथि दोनों भरें।";
-        errBox.classList.remove("d-none");
-        return;
-      }
-
-      const btn = document.getElementById("directLoginBtn");
-      btn.disabled = true;
-      btn.textContent = "जाँच हो रही है...";
-
-      const ok = await loadExamSession(r, d, errBox);
-      if (!ok) {
-        btn.disabled = false;
-        btn.innerHTML = 'परीक्षा पोर्टल में प्रवेश करें <i class="fa-solid fa-arrow-right ms-1"></i>';
-      }
+    const regNo = sessionStorage.getItem("uppnl_exam_reg");
+    const dob = sessionStorage.getItem("uppnl_exam_dob");
+    if (!regNo || !dob) {
+      alert("कृपया पहले Candidate Login से लॉगिन करें।");
+      window.location.href = "/login.html";
     }
 
-    async function loadExamSession(r, d, errBox = null) {
+    let mediaStream = null, audioCtx = null, analyser = null;
+    let mpFaceMesh = null, lastFaceState = "MISSING"; // "FULL", "HALF", "MISSING"
+    let questions = [], examConfig = { title: "BPNL ONLINE TEST", duration: 30, posMark: 1, negMark: 0 }, candidateInfo = {};
+    let currentIndex = 0, answers = {}, visited = {}, marked = {}, proctorLogs = [];
+    let tabWarnings = 0, voiceWarnings = 0, faceWarnings = 0;
+    let consecutiveBadFaceSeconds = 0, lastVoiceWarnTime = 0, lastFaceWarnTime = 0;
+    let timerInterval = null, snapInterval = null, proctorInterval = null, remainingSeconds = 1800;
+    let isSubmitted = false, isLocked = false;
+    window.lockReasonCache = "";
+
+    async function loadBrandLogo() {
       try {
-        const res = await fetch("/api/exam/start", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ reg_no: r, dob: d })
+        const res = await fetch('/api/site-content');
+        const data = await res.json();
+        if (data.success && data.content && data.content.logoUrl) {
+          const logoUrl = data.content.logoUrl;
+          document.getElementById('s1LogoIcon').innerHTML = `<img src="${logoUrl}" style="width:100%;height:100%;object-fit:contain;background:#fff;">`;
+          document.getElementById('s2LogoIcon').innerHTML = `<img src="${logoUrl}" style="width:100%;height:100%;object-fit:contain;background:#fff;">`;
+          document.getElementById('cbtCornerLogo').style.background = "#fff";
+          document.getElementById('cbtCornerLogo').innerHTML = `<img src="${logoUrl}" style="width:100%;height:100%;object-fit:contain;">`;
+        }
+      } catch (e) {}
+    }
+
+    async function loadExamSetup() {
+      await loadBrandLogo();
+      try {
+        const res = await fetch('/api/exam/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reg_no: regNo, dob: dob })
         });
         const data = await res.json();
-
         if (!data.success) {
-          if (errBox) {
-            errBox.textContent = data.error || "परीक्षा लोड नहीं हो सकी।";
-            errBox.classList.remove("d-none");
-          } else {
-            alert(data.error || "परीक्षा लोड नहीं हो सकी।");
-            sessionStorage.removeItem("uppnl_exam_reg");
-            sessionStorage.removeItem("uppnl_exam_dob");
-            document.getElementById("step0LoginScreen").classList.remove("d-none");
-          }
-          return false;
+          alert(data.error || "परीक्षा की अनुमति नहीं मिली है।");
+          window.location.href = "/login.html";
+          return;
+        }
+        questions = data.questions || [];
+        examConfig = data.config || examConfig;
+        candidateInfo = data.candidate || {};
+
+        if (!questions.length) {
+          alert("एडमिन द्वारा अभी प्रश्न अपलोड नहीं किए गए हैं।");
+          window.location.href = "/login.html";
+          return;
         }
 
-        if (!data.questions || data.questions.length === 0) {
-          const msg = "एडमिन द्वारा अभी इस परीक्षा में कोई प्रश्न (Questions) नहीं जोड़े गए हैं।";
-          if (errBox) {
-            errBox.textContent = msg;
-            errBox.classList.remove("d-none");
-          } else {
-            alert(msg);
-          }
-          return false;
+        const maxMarks = (questions.length * Number(examConfig.posMark || 1)).toFixed(0);
+        document.getElementById('s1ExamTitle').innerText = examConfig.title;
+        document.getElementById('s2TopTitle').innerText = examConfig.title;
+        document.getElementById('s2MainHeading').innerText = examConfig.title;
+        document.getElementById('cbtCenterTitle').innerText = examConfig.title;
+
+        document.getElementById('s1CandName').innerText = candidateInfo.full_name;
+        document.getElementById('s1CandReg').innerText = candidateInfo.reg_no;
+        document.getElementById('s2CandName').innerText = candidateInfo.full_name;
+        document.getElementById('s2CandReg').innerText = candidateInfo.reg_no;
+
+        if (candidateInfo.photo_data) {
+          document.getElementById('s1AvatarBox').innerHTML = `<img src="${candidateInfo.photo_data}">`;
+          document.getElementById('s2AvatarBox').innerHTML = `<img src="${candidateInfo.photo_data}">`;
+          document.getElementById('headerCandPhoto').src = candidateInfo.photo_data;
         }
-
-        regNo = r;
-        dob = d;
-        sessionStorage.setItem("uppnl_exam_reg", r);
-        sessionStorage.setItem("uppnl_exam_dob", d);
-
-        examData = data;
-        questions = data.questions;
-
-        document.getElementById("s1CandName").textContent = data.candidate.full_name;
-        document.getElementById("s1CandReg").textContent = data.candidate.reg_no;
-        document.getElementById("s2CandName").textContent = data.candidate.full_name;
-        document.getElementById("s2CandReg").textContent = data.candidate.reg_no;
-
-        if (data.candidate.photo_data) {
-          document.getElementById("s1AvatarBox").innerHTML = `<img src="${data.candidate.photo_data}" alt="Candidate">`;
-          document.getElementById("s2AvatarBox").innerHTML = `<img src="${data.candidate.photo_data}" alt="Candidate">`;
-          document.getElementById("headerCandPhoto").src = data.candidate.photo_data;
-        }
-
-        document.getElementById("s1ExamTitle").textContent = data.config.title;
-        document.getElementById("s2TopTitle").textContent = data.config.title;
-        document.getElementById("s2MainHeading").textContent = data.config.title;
-        document.getElementById("cbtCenterTitle").textContent = data.config.title;
-        document.getElementById("s2Duration").textContent = data.config.duration;
-        document.getElementById("s2Dur2").textContent = data.config.duration;
-        document.getElementById("s2TotalQ").textContent = questions.length;
-        document.getElementById("s2MaxMarks").textContent = (questions.length * data.config.posMark).toFixed(2);
-        document.getElementById("s2Pos").textContent = data.config.posMark;
-        document.getElementById("s2Neg").textContent = data.config.negMark;
-
-        document.getElementById("cbtQTotal").textContent = questions.length;
-        document.getElementById("cbtPosMark").textContent = Number(data.config.posMark).toFixed(2);
-        document.getElementById("cbtNegMark").textContent = data.config.negMark;
-
-        document.getElementById("step0LoginScreen").classList.add("d-none");
-        document.getElementById("step1Screen").classList.remove("d-none");
-        return true;
-      } catch (err) {
-        const msg = "सर्वर से जुड़ने में त्रुटि: " + err.message;
-        if (errBox) {
-          errBox.textContent = msg;
-          errBox.classList.remove("d-none");
-        } else {
-          alert(msg);
-        }
-        return false;
+        document.getElementById('s2Duration').innerText = examConfig.duration;
+        document.getElementById('s2Dur2').innerText = examConfig.duration;
+        document.getElementById('s2MaxMarks').innerText = maxMarks;
+        document.getElementById('s2TotalQ').innerText = questions.length;
+        document.getElementById('s2Pos').innerText = examConfig.posMark;
+        document.getElementById('s2Neg').innerText = examConfig.negMark;
+      } catch (e) {
+        alert("नेटवर्क त्रुटि");
       }
     }
 
     async function initCameraAndMic() {
-      const statusMsg = document.getElementById("camStatusMsg");
-      const btn = document.getElementById("camEnableBtn");
       try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        document.getElementById("previewVideo").srcObject = mediaStream;
-        statusMsg.className = "text-success fw-bold mt-1 d-block";
-        statusMsg.textContent = "✓ कैमरा और माइक सफलतापूर्वक चालू हो गया है";
-        btn.className = "btn btn-success btn-sm fw-bold w-100";
-        btn.textContent = "कैमरा व माइक सक्रिय (Ready)";
-      } catch (e) {
-        statusMsg.className = "text-danger fw-bold mt-1 d-block";
-        statusMsg.textContent = "त्रुटि: ब्राउज़र से Camera और Mic की अनुमति दें।";
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: 320, height: 240 },
+          audio: true
+        });
+        document.getElementById('previewVideo').srcObject = mediaStream;
+        document.getElementById('camStatusMsg').className = "text-success fw-bold mt-1 d-block";
+        document.getElementById('camStatusMsg').innerText = "✓ कैमरा और माइक चालू हैं! अब Next दबाएं।";
+      } catch (err) {
+        alert("कैमरा और माइक की अनुमति नहीं मिल पाई! कृपया ब्राउज़र से Camera और Microphone दोनों Allow करें।");
       }
     }
 
     function goToStep2() {
-      if (!mediaStream) {
-        alert("कृपया आगे बढ़ने से पहले 'कैमरा व माइक चालू करें' बटन दबाकर अनुमति दें।");
-        return;
-      }
-      document.getElementById("step1Screen").classList.add("d-none");
-      document.getElementById("step2Screen").classList.remove("d-none");
+      if (!mediaStream) return alert("कृपया पहले दाईं तरफ़ 'कैमरा व माइक चालू करें (Allow)' बटन दबाएं।");
+      document.getElementById('step1Screen').classList.add('d-none');
+      document.getElementById('step2Screen').classList.remove('d-none');
     }
 
     function backToStep1() {
-      document.getElementById("step2Screen").classList.add("d-none");
-      document.getElementById("step1Screen").classList.remove("d-none");
+      document.getElementById('step2Screen').classList.add('d-none');
+      document.getElementById('step1Screen').classList.remove('d-none');
     }
 
     function toggleReadyBtn() {
-      document.getElementById("readyBeginBtn").disabled = !document.getElementById("agreeCheck").checked;
+      document.getElementById('readyBeginBtn').disabled = !document.getElementById('agreeCheck').checked;
+    }
+
+    function showBannerAlert(msg) {
+      const b = document.getElementById('proctorAlertBanner');
+      b.innerText = msg;
+      b.style.display = 'block';
+    }
+
+    function hideBannerAlert() {
+      document.getElementById('proctorAlertBanner').style.display = 'none';
+    }
+
+    function captureSnapshot(eventNote) {
+      if (!mediaStream) return;
+      try {
+        const video = document.getElementById('liveCbtVideo');
+        const canvas = document.getElementById('snapCanvas');
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        proctorLogs.push({
+          time: new Date().toLocaleTimeString('en-IN'),
+          note: eventNote,
+          img: canvas.toDataURL('image/jpeg', 0.45)
+        });
+        if (proctorLogs.length > 14) proctorLogs.shift();
+      } catch (e) {}
+    }
+
+    // Initialize Real-Time AI Full-Face & Half-Face Analyzer (MediaPipe FaceMesh)
+    function initStrictFaceMesh() {
+      if (typeof FaceMesh === "undefined") return;
+      mpFaceMesh = new FaceMesh({
+        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`
+      });
+      mpFaceMesh.setOptions({
+        maxNumFaces: 2,
+        refineLandmarks: false,
+        minDetectionConfidence: 0.65,
+        minTrackingConfidence: 0.65
+      });
+
+      mpFaceMesh.onResults((results) => {
+        const faces = results.multiFaceLandmarks || [];
+        if (faces.length === 0) {
+          lastFaceState = "MISSING";
+          return;
+        }
+        if (faces.length > 1) {
+          lastFaceState = "MULTIPLE";
+          return;
+        }
+
+        const lm = faces[0];
+        let minX = 1, maxX = 0, minY = 1, maxY = 0;
+        for (let i = 0; i < lm.length; i++) {
+          if (lm[i].x < minX) minX = lm[i].x;
+          if (lm[i].x > maxX) maxX = lm[i].x;
+          if (lm[i].y < minY) minY = lm[i].y;
+          if (lm[i].y > maxY) maxY = lm[i].y;
+        }
+
+        // Strict Full-Face Check: Forehead(10), Chin(152), Left Cheek(234), Right Cheek(454)
+        // must all stay clearly inside camera frame (not cut off / half face)
+        const faceW = maxX - minX;
+        const faceH = maxY - minY;
+        const isCutAtEdge = (minX < 0.03 || maxX > 0.97 || minY < 0.03 || maxY > 0.97);
+        const isTooSmallOrPartial = (faceW < 0.14 || faceH < 0.18);
+
+        if (isCutAtEdge || isTooSmallOrPartial) {
+          lastFaceState = "HALF";
+        } else {
+          lastFaceState = "FULL";
+        }
+      });
+    }
+
+    function startAiProctoring() {
+      // 1. Setup Audio Analyser
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(mediaStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+      } catch (e) {}
+
+      // 2. Setup MediaPipe FaceMesh
+      initStrictFaceMesh();
+      const nativeDetector = ('FaceDetector' in window) ? new window.FaceDetector({ fastMode: true, maxDetectedFaces: 2 }) : null;
+
+      proctorInterval = setInterval(async () => {
+        if (isSubmitted || isLocked) return;
+        const video = document.getElementById('liveCbtVideo');
+        if (!video || video.readyState < 2) return;
+
+        // --- A. CHECK MICROPHONE (TALKING DETECTION) ---
+        if (analyser) {
+          const dataArray = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+          const avgVolume = sum / dataArray.length;
+          const bar = document.getElementById('micLevelBar');
+          bar.style.width = Math.min(100, Math.round((avgVolume / 70) * 100)) + "%";
+          bar.style.background = avgVolume > 38 ? "#ef4444" : "#22c55e";
+
+          if (avgVolume > 42 && (Date.now() - lastVoiceWarnTime > 4000)) {
+            lastVoiceWarnTime = Date.now();
+            voiceWarnings++;
+            document.getElementById('voiceWarnLabel').innerText = `${voiceWarnings}/3`;
+            updateTotalWarnings();
+            captureSnapshot(`Talking/Noise Detected (${voiceWarnings}/3)`);
+            showBannerAlert(`⚠️ चेतावनी (${voiceWarnings}/3): बातचीत या आवाज़ डिटेक्ट हुई है! 3 बार होने पर टेस्ट लॉक हो जाएगा।`);
+            if (voiceWarnings >= 3) {
+              lockTestScreen("परीक्षा के दौरान 3 बार बातचीत / तेज़ आवाज़ डिटेक्ट होने के कारण आपका टेस्ट लॉक (LOCK) कर दिया गया है।");
+              return;
+            }
+          }
+        }
+
+        // --- B. STRICT FULL-FACE & HALF-FACE DETECTION ---
+        if (mpFaceMesh) {
+          try {
+            await mpFaceMesh.send({ image: video });
+          } catch (e) {}
+        } else if (nativeDetector) {
+          try {
+            const faces = await nativeDetector.detect(video);
+            if (!faces || faces.length === 0) lastFaceState = "MISSING";
+            else if (faces.length > 1) lastFaceState = "MULTIPLE";
+            else {
+              const box = faces[0].boundingBox;
+              const vw = video.videoWidth || 320, vh = video.videoHeight || 240;
+              if (box.x < 8 || box.y < 8 || (box.x + box.width) > (vw - 8) || (box.y + box.height) > (vh - 8)) {
+                lastFaceState = "HALF";
+              } else {
+                lastFaceState = "FULL";
+              }
+            }
+          } catch (e) {
+            lastFaceState = "MISSING";
+          }
+        }
+
+        const recBox = document.getElementById('liveRecContainer');
+        const statusTag = document.getElementById('faceBoxStatus');
+
+        if (lastFaceState === "FULL") {
+          recBox.classList.remove('face-danger');
+          statusTag.innerText = "FULL FACE OK";
+          if (consecutiveBadFaceSeconds > 0) {
+            consecutiveBadFaceSeconds = 0;
+            hideBannerAlert();
+          }
+        } else {
+          // Face is MISSING, HALF (cut off), or MULTIPLE
+          recBox.classList.add('face-danger');
+          consecutiveBadFaceSeconds++;
+
+          let reasonLabel = "चेहरा नहीं दिख रहा है (Face Missing)";
+          if (lastFaceState === "HALF") {
+            statusTag.innerText = "HALF FACE! LOCK RISK";
+            reasonLabel = "आधा चेहरा दिख रहा है (Half Face Detected) — पूरा चेहरा कैमरे के बीच रखें";
+          } else if (lastFaceState === "MULTIPLE") {
+            statusTag.innerText = "2 FACES DETECTED!";
+            reasonLabel = "कैमरे में एक से अधिक व्यक्ति दिख रहे हैं";
+          } else {
+            statusTag.innerText = "NO FACE DETECTED!";
+          }
+
+          // Issue Face Warning every 3 seconds of bad/half/missing face
+          if (consecutiveBadFaceSeconds === 2 || (Date.now() - lastFaceWarnTime > 3500)) {
+            lastFaceWarnTime = Date.now();
+            faceWarnings++;
+            document.getElementById('faceWarnLabel').innerText = `${faceWarnings}/3`;
+            updateTotalWarnings();
+            captureSnapshot(`${reasonLabel} (Warn ${faceWarnings}/3)`);
+
+            if (faceWarnings >= 3) {
+              lockTestScreen(`चेहरा न दिखने या आधा चेहरा (Half Face) दिखने की 3 चेतावनी पूरी होने के कारण आपका Exam Lock कर दिया गया है।`);
+              return;
+            }
+          }
+
+          const leftSec = Math.max(0, 8 - consecutiveBadFaceSeconds);
+          showBannerAlert(`🚨 चेतावनी (${faceWarnings}/3): ${reasonLabel}! 3 चेतावनी पर Exam Lock या ${leftSec} सेकंड में Auto-Submit हो जाएगा!`);
+
+          if (consecutiveBadFaceSeconds >= 8) {
+            captureSnapshot("Auto-Submitted: Face Missing/Half Face");
+            submitExam(true, "Auto-Submitted (Face Missing / Half Face)");
+          }
+        }
+      }, 1000);
+    }
+
+    function lockTestScreen(reason) {
+      isLocked = true;
+      window.lockReasonCache = reason;
+      clearInterval(proctorInterval);
+      document.getElementById('lockReasonText').innerText = reason;
+      document.getElementById('testLockOverlay').style.display = 'flex';
+    }
+
+    function updateTotalWarnings() {
+      document.getElementById('cbtWarnCount').innerText = tabWarnings + voiceWarnings + faceWarnings;
     }
 
     function startCbtExam() {
-      if (!mediaStream) {
-        alert("कैमरा सक्रिय नहीं है। कृपया कैमरा चालू करें।");
-        return;
-      }
-      document.getElementById("step2Screen").classList.add("d-none");
-      document.getElementById("step3CbtScreen").classList.remove("d-none");
-      document.getElementById("liveCbtVideo").srcObject = mediaStream;
+      if (!mediaStream) return alert("कैमरा और माइक चालू करना अनिवार्य है।");
+      document.getElementById('step2Screen').classList.add('d-none');
+      document.getElementById('step3CbtScreen').classList.remove('d-none');
 
-      try { document.documentElement.requestFullscreen(); } catch (e) {}
+      document.getElementById('liveCbtVideo').srcObject = mediaStream;
+      document.getElementById('cbtQTotal').innerText = questions.length;
+      document.getElementById('cbtPosMark').innerText = Number(examConfig.posMark || 1).toFixed(2);
+      document.getElementById('cbtNegMark').innerText = Number(examConfig.negMark || 0);
+
+      remainingSeconds = Number(examConfig.duration || 30) * 60;
+      startTimer();
+      startAiProctoring();
+
+      setTimeout(() => captureSnapshot("Exam Started"), 1500);
+      snapInterval = setInterval(() => captureSnapshot("Live Monitoring"), 25000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && !isSubmitted && !isLocked) {
+          tabWarnings++;
+          updateTotalWarnings();
+          captureSnapshot(`Tab Switch Warning #${tabWarnings}`);
+          showBannerAlert(`⚠️ चेतावनी: परीक्षा के दौरान टैब बदलना वर्जित है! (Tab Warning #${tabWarnings})`);
+        }
+      });
 
       renderQuestion(0);
-      startExamTimer(Number(examData.config.duration || 30) * 60);
-      startProctoringMonitors();
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (isLocked) return;
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true, "Time Over Auto-Submit");
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const hrs = Math.floor(remainingSeconds / 3600);
+      const mins = Math.floor((remainingSeconds % 3600) / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById('cbtTimerText').innerText =
+        `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
     }
 
     function renderQuestion(idx) {
+      if (isLocked) return;
       currentIndex = idx;
       const q = questions[idx];
       visited[q.id] = true;
 
-      document.getElementById("cbtQIndex").textContent = idx + 1;
-      document.getElementById("cbtQuestionBox").textContent = q.q_text;
+      document.getElementById('cbtQIndex').innerText = idx + 1;
+      document.getElementById('cbtQuestionBox').innerText = q.q_text;
 
-      const markBtn = document.getElementById("topMarkBtn");
+      const markBtn = document.getElementById('topMarkBtn');
       if (marked[q.id]) {
-        markBtn.classList.add("active");
-        markBtn.innerHTML = '<i class="fa-solid fa-star me-1"></i> Marked';
+        markBtn.classList.add('active');
+        markBtn.innerHTML = '<i class="fa-solid fa-star text-warning me-1"></i> Marked';
       } else {
-        markBtn.classList.remove("active");
+        markBtn.classList.remove('active');
         markBtn.innerHTML = '<i class="fa-regular fa-star me-1"></i> Mark for Review';
       }
 
       const opts = [
-        { key: "A", text: q.opt_a },
-        { key: "B", text: q.opt_b },
-        { key: "C", text: q.opt_c },
-        { key: "D", text: q.opt_d }
+        { key: 'A', text: q.opt_a },
+        { key: 'B', text: q.opt_b },
+        { key: 'C', text: q.opt_c },
+        { key: 'D', text: q.opt_d }
       ];
 
-      const listEl = document.getElementById("cbtOptionsList");
-      listEl.innerHTML = "";
-      opts.forEach((o) => {
-        const isSel = answers[q.id] === o.key;
-        const row = document.createElement("div");
-        row.className = "opt-row-card" + (isSel ? " selected" : "");
-        row.onclick = () => selectOption(q.id, o.key);
-        row.innerHTML = `<div class="opt-circle-badge">${o.key}</div><div>${o.text}</div>`;
-        listEl.appendChild(row);
-      });
+      document.getElementById('cbtOptionsList').innerHTML = opts.map(o => `
+        <div class="opt-row-card ${answers[q.id] === o.key ? 'selected' : ''}" onclick="selectOption(${q.id}, '${o.key}')">
+          <div class="opt-circle-badge">${o.key}</div>
+          <div>${o.text}</div>
+        </div>
+      `).join('');
 
-      updatePaletteAndCounts();
+      updatePalette();
     }
 
     function selectOption(qId, optKey) {
+      if (isLocked) return;
       answers[qId] = optKey;
       renderQuestion(currentIndex);
     }
 
-    function clearResponse() {
-      const q = questions[currentIndex];
-      delete answers[q.id];
-      renderQuestion(currentIndex);
-    }
-
     function toggleMarkCurrent() {
+      if (isLocked) return;
       const q = questions[currentIndex];
       marked[q.id] = !marked[q.id];
       renderQuestion(currentIndex);
     }
 
-    function reviewAndNext() {
+    function clearResponse() {
+      if (isLocked) return;
       const q = questions[currentIndex];
-      marked[q.id] = true;
-      if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
-      else updatePaletteAndCounts();
+      delete answers[q.id];
+      delete marked[q.id];
+      renderQuestion(currentIndex);
     }
 
     function saveAndNext() {
+      if (isLocked) return;
+      const q = questions[currentIndex];
+      if (answers[q.id]) delete marked[q.id];
       if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
-      else updatePaletteAndCounts();
+      else updatePalette();
+    }
+
+    function reviewAndNext() {
+      if (isLocked) return;
+      const q = questions[currentIndex];
+      marked[q.id] = true;
+      if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
+      else updatePalette();
     }
 
     function prevQuestion() {
+      if (isLocked) return;
       if (currentIndex > 0) renderQuestion(currentIndex - 1);
     }
 
-    function updatePaletteAndCounts() {
-      const grid = document.getElementById("cbtPaletteGrid");
-      grid.innerHTML = "";
+    function updatePalette() {
+      let cMarkedOnly = 0, cAttempted = 0, cUnattempted = 0, cNotVisited = 0, cMarkedEval = 0;
 
-      let cntMarkedOnly = 0, cntAttempted = 0, cntUnattempted = 0, cntNotVisited = 0, cntMarkedEval = 0;
+      document.getElementById('cbtPaletteGrid').innerHTML = questions.map((q, i) => {
+        const isAns = Boolean(answers[q.id]);
+        const isMark = Boolean(marked[q.id]);
+        const isVis = Boolean(visited[q.id]);
 
-      questions.forEach((q, idx) => {
-        const hasAns = !!answers[q.id];
-        const isMark = !!marked[q.id];
-        const isVis = !!visited[q.id];
+        let cls = '';
+        if (isAns && isMark) { cls = 'marked-eval'; cMarkedEval++; }
+        else if (isAns) { cls = 'attempted'; cAttempted++; }
+        else if (isMark) { cls = 'marked'; cMarkedOnly++; }
+        else if (isVis) { cls = 'unattempted'; cUnattempted++; }
+        else { cNotVisited++; }
 
-        let cls = "p-num-btn";
-        if (hasAns && isMark) { cls += " marked-eval"; cntMarkedEval++; }
-        else if (isMark) { cls += " marked"; cntMarkedOnly++; }
-        else if (hasAns) { cls += " attempted"; cntAttempted++; }
-        else if (isVis) { cls += " unattempted"; cntUnattempted++; }
-        else { cntNotVisited++; }
+        if (i === currentIndex) cls += ' current';
+        return `<button type="button" onclick="renderQuestion(${i})" class="p-num-btn ${cls}">${i + 1}</button>`;
+      }).join('');
 
-        if (idx === currentIndex) cls += " current";
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = cls;
-        btn.textContent = idx + 1;
-        btn.onclick = () => renderQuestion(idx);
-        grid.appendChild(btn);
-      });
-
-      document.getElementById("cntMarkedOnly").textContent = cntMarkedOnly;
-      document.getElementById("cntAttempted").textContent = cntAttempted;
-      document.getElementById("cntUnattempted").textContent = cntUnattempted;
-      document.getElementById("cntNotVisited").textContent = cntNotVisited;
-      document.getElementById("cntMarkedEval").textContent = cntMarkedEval;
+      document.getElementById('cntMarkedOnly').innerText = cMarkedOnly;
+      document.getElementById('cntAttempted').innerText = cAttempted;
+      document.getElementById('cntUnattempted').innerText = cUnattempted;
+      document.getElementById('cntNotVisited').innerText = cNotVisited;
+      document.getElementById('cntMarkedEval').innerText = cMarkedEval;
     }
 
-    function startExamTimer(totalSeconds) {
-      let rem = totalSeconds;
-      timerInterval = setInterval(() => {
-        if (isSubmitting) return;
-        const hrs = Math.floor(rem / 3600);
-        const mins = Math.floor((rem % 3600) / 60);
-        const secs = rem % 60;
-        document.getElementById("cbtTimerText").textContent =
-          `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    async function submitExam(isAuto, reasonText) {
+      if (isSubmitted) return;
+      if (!isAuto && !confirm("क्या आप वाकई अपनी परीक्षा Submit Test करना चाहते हैं?")) return;
 
-        if (rem <= 0) {
-          submitExam(true, "Time Expired Auto-Submit");
-        }
-        rem--;
-      }, 1000);
-    }
-
-    function showProctorAlert(msg) {
-      const banner = document.getElementById("proctorAlertBanner");
-      banner.textContent = msg;
-      banner.style.display = "block";
-      setTimeout(() => { banner.style.display = "none"; }, 4000);
-    }
-
-    function startProctoringMonitors() {
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden && !isSubmitting) {
-          tabWarnings++;
-          document.getElementById("cbtWarnCount").textContent = tabWarnings + voiceWarnings;
-          proctorLogs.push({ time: new Date().toISOString(), event: "Tab Switched" });
-          showProctorAlert(`चेतावनी: परीक्षा के दौरान टैब बदलना मना है! (Tab Warning: ${tabWarnings})`);
-        }
-      });
-
-      const video = document.getElementById("liveCbtVideo");
-      const canvas = document.getElementById("faceCheckCanvas");
-      const ctx = canvas.getContext("2d");
-
-      proctorInterval = setInterval(() => {
-        if (isSubmitting) return;
-        const vTrack = mediaStream && mediaStream.getVideoTracks()[0];
-        if (!vTrack || !vTrack.enabled || vTrack.readyState !== "live") {
-          proctorLogs.push({ time: new Date().toISOString(), event: "Camera Disconnected" });
-          submitExam(true, "Auto-Submitted: Camera Turned Off");
-          return;
-        }
-
-        if (video.videoWidth > 0) {
-          ctx.drawImage(video, 0, 0, 80, 60);
-          const pixels = ctx.getImageData(0, 0, 80, 60).data;
-          let sum = 0;
-          for (let i = 0; i < pixels.length; i += 4) {
-            sum += (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
-          }
-          const avgBrightness = sum / (80 * 60);
-          if (avgBrightness < 12) {
-            noFaceSeconds += 2;
-            showProctorAlert(`चेतावनी: आपका चेहरा कैमरे में स्पष्ट नहीं दिख रहा है! (${noFaceSeconds}/8 सेकंड)`);
-            if (noFaceSeconds >= 8) {
-              proctorLogs.push({ time: new Date().toISOString(), event: "Face Absent > 8s" });
-              submitExam(true, "Auto-Submitted: Candidate Absent from Camera");
-            }
-          } else {
-            noFaceSeconds = 0;
-          }
-        }
-      }, 2000);
-
-      try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const source = audioCtx.createMediaStreamSource(mediaStream);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        source.connect(analyser);
-        const dataArray = new Uint8Array(analyser.frequencyBinCount);
-
-        audioInterval = setInterval(() => {
-          if (isSubmitting) return;
-          analyser.getByteFrequencyData(dataArray);
-          let avgVol = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
-          document.getElementById("micLevelBar").style.width = Math.min(100, avgVol * 2) + "%";
-
-          if (avgVol > 42 && Date.now() - lastVoiceAlertTime > 4000) {
-            lastVoiceAlertTime = Date.now();
-            voiceWarnings++;
-            document.getElementById("voiceWarnLabel").textContent = `${voiceWarnings}/3`;
-            document.getElementById("cbtWarnCount").textContent = tabWarnings + voiceWarnings;
-            proctorLogs.push({ time: new Date().toISOString(), event: `Voice/Noise Warning ${voiceWarnings}/3` });
-
-            if (voiceWarnings >= 3) {
-              clearInterval(timerInterval);
-              clearInterval(proctorInterval);
-              clearInterval(audioInterval);
-              document.getElementById("testLockOverlay").style.display = "flex";
-            } else {
-              showProctorAlert(`चेतावनी (${voiceWarnings}/3): परीक्षा के दौरान बोलना या शोर करना मना है! 3 चेतावनी पर टेस्ट लॉक हो जाएगा।`);
-            }
-          }
-        }, 500);
-      } catch (e) {}
-    }
-
-    async function submitExam(isAuto, reason) {
-      if (isSubmitting) return;
-      if (!isAuto && !confirm("क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?")) return;
-
-      isSubmitting = true;
+      isSubmitted = true;
       clearInterval(timerInterval);
+      clearInterval(snapInterval);
       clearInterval(proctorInterval);
-      clearInterval(audioInterval);
+      captureSnapshot(reasonText || "Test Submitted");
 
-      if (mediaStream) {
-        mediaStream.getTracks().forEach((t) => t.stop());
-      }
+      if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+      if (audioCtx) audioCtx.close().catch(() => {});
 
       try {
-        const res = await fetch("/api/exam/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+        const res = await fetch('/api/exam/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             reg_no: regNo,
             dob: dob,
             answers: answers,
             tab_warnings: tabWarnings,
-            voice_warnings: voiceWarnings,
-            submit_reason: reason,
+            voice_warnings: voiceWarnings + faceWarnings,
+            submit_reason: reasonText || "Normal Submit",
             proctor_logs: proctorLogs
           })
         });
         const data = await res.json();
         if (data.success) {
-          sessionStorage.removeItem("uppnl_exam_reg");
-          sessionStorage.removeItem("uppnl_exam_dob");
-          alert("आपकी परीक्षा सफलतापूर्वक सबमिट हो गई है! परिणाम जारी होने पर आप अपने डैशबोर्ड में देख सकेंगे।");
+          alert(isAuto
+            ? `सुरक्षा नियम (${reasonText}) के तहत आपकी परीक्षा सबमिट कर दी गई है।`
+            : "आपकी परीक्षा सफलतापूर्वक सबमिट हो गई है! एडमिन द्वारा रिजल्ट जारी होने पर आप डैशबोर्ड पर स्कोर देख सकेंगे।");
           window.location.href = "/login.html";
         } else {
-          alert("सबमिट करने में त्रुटि: " + (data.error || "Unknown error"));
-          isSubmitting = false;
+          alert(data.error || "सबमिट करने में त्रुटि हुई");
         }
-      } catch (err) {
-        alert("नेटवर्क त्रुटि: " + err.message);
-        isSubmitting = false;
+      } catch (e) {
+        alert("नेटवर्क त्रुटि");
       }
     }
 
-    function toggleDarkMode() {
-      document.body.classList.toggle("dark-mode");
-    }
-
-    function toggleFullScreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
+    loadExamSetup();
   </script>
 </body>
 </html>
