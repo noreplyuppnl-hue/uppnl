@@ -29,7 +29,6 @@
     </div>
   </header>
 
-  <!-- LOGIN BOX -->
   <div id="loginSection" class="container py-5">
     <div class="dash-card mx-auto" style="max-width: 430px;">
       <h5 class="fw-bold text-center text-primary mb-3"><i class="fa-solid fa-user-graduate me-2"></i>कैंडिडेट लॉगिन (Candidate Login)</h5>
@@ -46,7 +45,6 @@
     </div>
   </div>
 
-  <!-- CANDIDATE DASHBOARD -->
   <div id="dashboardSection" class="container py-4 d-none">
     <div class="dash-card">
       <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-3 gap-2">
@@ -76,9 +74,7 @@
         </div>
       </div>
 
-      <!-- ACTION CARDS: ONLINE FEE / ADMIT CARD / ONLINE TEST -->
       <div class="row g-3 mt-3 no-print">
-        <!-- 1. Online Fee Box -->
         <div class="col-md-4">
           <div class="border rounded p-3 h-100 bg-light text-center">
             <h6 class="fw-bold text-primary"><i class="fa-solid fa-credit-card me-1"></i>1. ऑनलाइन शुल्क भुगतान</h6>
@@ -89,7 +85,6 @@
           </div>
         </div>
 
-        <!-- 2. Admit Card Box -->
         <div class="col-md-4">
           <div class="border rounded p-3 h-100 bg-light text-center">
             <h6 class="fw-bold text-success"><i class="fa-solid fa-id-card me-1"></i>2. प्रवेश पत्र (Admit Card)</h6>
@@ -100,7 +95,6 @@
           </div>
         </div>
 
-        <!-- 3. Online CBT Exam Box -->
         <div class="col-md-4">
           <div class="border rounded p-3 h-100 bg-light text-center">
             <h6 class="fw-bold text-danger"><i class="fa-solid fa-laptop-code me-1"></i>3. ऑनलाइन परीक्षा (CBT)</h6>
@@ -112,14 +106,12 @@
         </div>
       </div>
 
-      <!-- RESULT BOX -->
       <div id="resultBox" class="alert alert-info mt-3 mb-0 d-none">
         <h6 class="fw-bold mb-1"><i class="fa-solid fa-award me-1"></i>ऑनलाइन परीक्षा परिणाम (Exam Result):</h6>
         <div id="resultText" class="fw-semibold"></div>
       </div>
     </div>
 
-    <!-- ADMIT CARD PREVIEW -->
     <div id="admitCardBox" class="dash-card border-primary d-none">
       <div class="text-center border-bottom pb-2 mb-3">
         <h5 class="fw-bold text-primary mb-0">भारतीय पशुपालन निगम लिमिटेड</h5>
@@ -134,7 +126,6 @@
     </div>
   </div>
 
-  <!-- HIDDEN FORM FOR PAYU MONEY AUTO SUBMIT -->
   <form id="payuHiddenForm" method="POST" action="" class="d-none"></form>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -205,7 +196,7 @@
       } else {
         document.getElementById("dPayStatus").innerHTML = `<span class="badge bg-danger">UNPAID (₹${cand.fee_amount})</span>`;
         document.getElementById("dTxnId").textContent = "-";
-        document.getElementById("payBoxText").textContent = `देय आवेदन शुल्क: ₹${cand.fee_amount}`;
+        document.getElementById("payBoxText").textContent = `देय आवेदन शुल्क (${cand.category}): ₹${cand.fee_amount}`;
       }
 
       if (Number(cand.admit_issued) === 1) {
@@ -257,7 +248,6 @@
           return;
         }
 
-        // 1. PAYU MONEY REDIRECT
         if (data.gateway === "payu") {
           const form = document.getElementById("payuHiddenForm");
           form.action = data.action_url;
@@ -273,7 +263,6 @@
           return;
         }
 
-        // 2. RAZORPAY CHECKOUT POPUP
         if (data.gateway === "razorpay") {
           const options = {
             key: data.key_id,

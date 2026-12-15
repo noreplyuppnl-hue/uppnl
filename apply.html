@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ऑनलाइन पंजीकरण एवं आवेदन प्रपत्र | उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</title>
+  <title>ऑनलाइन पंजीकरण एवं आवेदन प्रपत्र | भारतीय पशुपालन निगम लिमिटेड</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <style>
@@ -28,11 +28,10 @@
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header class="top-header">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div>
-        <h4 class="fw-bold mb-0" id="portalOrgTitle">उत्तर प्रदेश पशुपालन निगम लिमिटेड (UPPNL)</h4>
+        <h4 class="fw-bold mb-0" id="portalOrgTitle">भारतीय पशुपालन निगम लिमिटेड</h4>
         <div class="small" style="color: #fde047;">ऑनलाइन एकल पंजीकरण एवं आवेदन प्रपत्र (Online Registration Form 2026-27)</div>
       </div>
       <div class="d-flex gap-2">
@@ -43,7 +42,6 @@
   </header>
 
   <div class="container">
-    <!-- 5 STEP PROGRESS BAR -->
     <div class="step-bar">
       <div class="step-pill active" id="tab1">भाग-1: पद व संपर्क</div>
       <div class="step-pill" id="tab2">भाग-2: व्यक्तिगत विवरण</div>
@@ -59,7 +57,7 @@
 
     <form id="registrationForm" onsubmit="return false;">
 
-      <!-- ==================== भाग-1: आवेदन पद एवं संपर्क विवरण ==================== -->
+      <!-- भाग-1 -->
       <div id="stepPanel1" class="step-panel">
         <div class="section-card">
           <div class="section-head">भाग-1: आवेदन पद एवं संपर्क विवरण (Post &amp; Contact Details)</div>
@@ -69,10 +67,9 @@
                 <label class="form-label">आवेदित पद / प्रशिक्षण योजना चुनें <span class="req">*</span></label>
                 <select id="scheme_name" class="form-select" required>
                   <option value="">-- पद / योजना का चयन करें --</option>
-                  <option value="पशुपालन विकास अधिकारी (PDO)">पशुपालन विकास अधिकारी (PDO)</option>
-                  <option value="पशुधन प्रसार कार्यकर्ता (LEW)">पशुधन प्रसार कार्यकर्ता (LEW)</option>
-                  <option value="कृत्रिम गर्भाधान एवं पशु स्वास्थ्य सहायक">कृत्रिम गर्भाधान एवं पशु स्वास्थ्य सहायक</option>
-                  <option value="डेयरी एवं पशुपालन प्रशिक्षण योजना 2026-27">डेयरी एवं पशुपालन प्रशिक्षण योजना 2026-27</option>
+                  <option value="पशुपालक सेवा केंद्र संचालक">पशुपालक सेवा केंद्र संचालक</option>
+                  <option value="डेयरी उद्यमिता विकास प्रशिक्षण">डेयरी उद्यमिता विकास प्रशिक्षण</option>
+                  <option value="पशु आहार सर्वेक्षण एवं वितरण">पशु आहार सर्वेक्षण एवं वितरण</option>
                 </select>
               </div>
               <div class="col-md-6">
@@ -91,15 +88,14 @@
           </div>
         </div>
 
-        <div class="step-nav-bar">
-          <span class="text-muted small fw-semibold">भाग 1 / 5: आवेदन पद एवं संपर्क विवरण</span>
+        <div class="step-nav-bar justify-content-end">
           <button type="button" onclick="goToStep(2)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (भाग-2 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
+            Next <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== भाग-2: अभ्यर्थी का व्यक्तिगत विवरण ==================== -->
+      <!-- भाग-2 -->
       <div id="stepPanel2" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-2: अभ्यर्थी का व्यक्तिगत विवरण (Personal Details)</div>
@@ -134,11 +130,11 @@
                 <label class="form-label">श्रेणी (Category) <span class="req">*</span></label>
                 <select id="category" class="form-select" required>
                   <option value="">-- श्रेणी चुनें --</option>
-                  <option value="GEN">सामान्य (General / UR)</option>
+                  <option value="UR">सामान्य (UR / General)</option>
+                  <option value="EWS">आर्थिक रूप से कमजोर (EWS)</option>
                   <option value="OBC">अन्य पिछड़ा वर्ग (OBC)</option>
                   <option value="SC">अनुसूचित जाति (SC)</option>
                   <option value="ST">अनुसूचित जनजाति (ST)</option>
-                  <option value="EWS">आर्थिक रूप से कमजोर (EWS)</option>
                 </select>
               </div>
               <div class="col-md-3">
@@ -163,16 +159,15 @@
 
         <div class="step-nav-bar">
           <button type="button" onclick="goToStep(1)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-1)
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous
           </button>
-          <span class="text-muted small fw-semibold d-none d-md-inline">भाग 2 / 5: व्यक्तिगत विवरण</span>
           <button type="button" onclick="goToStep(3)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (भाग-3 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
+            Next <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== भाग-3: निवास एवं पत्राचार पता ==================== -->
+      <!-- भाग-3 -->
       <div id="stepPanel3" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-3: निवास एवं पत्राचार पता (Address &amp; Domicile Details)</div>
@@ -213,16 +208,15 @@
 
         <div class="step-nav-bar">
           <button type="button" onclick="goToStep(2)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-2)
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous
           </button>
-          <span class="text-muted small fw-semibold d-none d-md-inline">भाग 3 / 5: निवास एवं पत्राचार पता</span>
           <button type="button" onclick="goToStep(4)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (भाग-4 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
+            Next <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== भाग-4: शैक्षणिक योग्यता विवरण ==================== -->
+      <!-- भाग-4 -->
       <div id="stepPanel4" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-4: शैक्षणिक योग्यता विवरण (Educational Qualification)</div>
@@ -278,16 +272,15 @@
 
         <div class="step-nav-bar">
           <button type="button" onclick="goToStep(3)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-3)
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous
           </button>
-          <span class="text-muted small fw-semibold d-none d-md-inline">भाग 4 / 5: शैक्षणिक योग्यता विवरण</span>
           <button type="button" onclick="goToStep(5)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (भाग-5 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
+            Next <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== भाग-5: फ़ोटो, हस्ताक्षर एवं सबमिट ==================== -->
+      <!-- भाग-5 -->
       <div id="stepPanel5" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-5: नवीनतम फ़ोटो, हस्ताक्षर अपलोड एवं अंतिम सबमिट</div>
@@ -320,7 +313,7 @@
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="finalDeclaration">
                 <label class="form-check-label small fw-semibold" for="finalDeclaration">
-                  मैं घोषणा करता/करती हूँ कि मेरे द्वारा आवेदन प्रपत्र में भरी गई सभी सूचनाएं एवं संलग्न फ़ोटो व हस्ताक्षर पूर्णतः सत्य और सही हैं। किसी भी त्रुटि या असत्य सूचना पाए जाने पर मेरा आवेदन निरस्त किया जा सकता है।
+                  मैं घोषणा करता/करती हूँ कि मेरे द्वारा आवेदन प्रपत्र में भरी गई सभी सूचनाएं एवं संलग्न फ़ोटो व हस्ताक्षर पूर्णतः सत्य और सही हैं।
                 </label>
               </div>
             </div>
@@ -329,10 +322,10 @@
 
         <div class="step-nav-bar">
           <button type="button" onclick="goToStep(4)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-4)
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous
           </button>
           <button type="button" id="finalSubmitBtn" onclick="submitApplication()" class="btn btn-success fw-bold px-5 py-2">
-            <i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)
+            <i class="fa-solid fa-paper-plane me-1"></i> Submit
           </button>
         </div>
       </div>
@@ -353,7 +346,7 @@
             <div class="small text-muted">पंजीकरण संख्या (Registration Number)</div>
             <h3 class="fw-bold text-primary mb-0" id="modalRegNo">UP202600110</h3>
           </div>
-          <p class="small text-danger fw-semibold mb-3">अगला चरण: कृपया कैंडिडेट लॉगिन पर जाकर आवेदन शुल्क (₹<span id="modalFee">250</span>) जमा करें।</p>
+          <p class="small text-danger fw-semibold mb-3">अगला चरण: कृपया कैंडिडेट लॉगिन पर जाकर आवेदन शुल्क (₹<span id="modalFee">1000</span>) जमा करें।</p>
           <a href="/login.html" class="btn btn-primary fw-bold w-100 py-2">अभी कैंडिडेट लॉगिन करें और शुल्क जमा करें →</a>
         </div>
       </div>
@@ -525,18 +518,18 @@
 
         if (data.success) {
           document.getElementById("modalRegNo").textContent = data.reg_no;
-          document.getElementById("modalFee").textContent = data.fee_amount || "250";
+          document.getElementById("modalFee").textContent = data.fee_amount || "1000";
           const modal = new bootstrap.Modal(document.getElementById("successModal"));
           modal.show();
         } else {
           alert("पंजीकरण विफल: " + (data.error || "सर्वर त्रुटि"));
           btn.disabled = false;
-          btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)';
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Submit';
         }
       } catch (err) {
         alert("नेटवर्क त्रुटि: " + err.message);
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)';
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane me-1"></i> Submit';
       }
     }
   </script>

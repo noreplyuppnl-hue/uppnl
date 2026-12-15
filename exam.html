@@ -96,7 +96,7 @@
 </head>
 <body>
 
-  <!-- STEP 0: DIRECT CANDIDATE LOGIN FOR EXAM (If opened directly without session) -->
+  <!-- STEP 0: DIRECT CANDIDATE LOGIN FOR EXAM -->
   <div id="step0LoginScreen" class="container py-5 d-none">
     <div class="card shadow-sm mx-auto p-4 border-0" style="max-width: 440px;">
       <div class="text-center mb-3">
@@ -427,7 +427,6 @@
         examData = data;
         questions = data.questions;
 
-        // Populate Candidate & Exam Info
         document.getElementById("s1CandName").textContent = data.candidate.full_name;
         document.getElementById("s1CandReg").textContent = data.candidate.reg_no;
         document.getElementById("s2CandName").textContent = data.candidate.full_name;
@@ -650,7 +649,6 @@
     }
 
     function startProctoringMonitors() {
-      // 1. Tab Switch Detection
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && !isSubmitting) {
           tabWarnings++;
@@ -660,7 +658,6 @@
         }
       });
 
-      // 2. Camera Absence / Covered Check (Auto-submit after 8 seconds)
       const video = document.getElementById("liveCbtVideo");
       const canvas = document.getElementById("faceCheckCanvas");
       const ctx = canvas.getContext("2d");
@@ -695,7 +692,6 @@
         }
       }, 2000);
 
-      // 3. Microphone Audio Level & Talking Lock (3 Warnings -> Test Lock)
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const source = audioCtx.createMediaStreamSource(mediaStream);

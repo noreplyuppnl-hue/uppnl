@@ -171,7 +171,6 @@ export default {
           return Response.json({ success: true });
         }
 
-        // Calculate Category-wise Fee from CMS settings
         let cfg = {};
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
@@ -225,7 +224,6 @@ export default {
           return Response.json({ success: false, error: "पंजीकरण संख्या या जन्मतिथि मेल नहीं खा रही है।" }, { status: 401 });
         }
 
-        // Sync latest category fee if still UNPAID
         if (row.payment_status !== "PAID") {
           try {
             const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();

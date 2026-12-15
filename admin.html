@@ -613,7 +613,6 @@
         document.getElementById("dateAdmit").value = c.dateAdmit || "परीक्षा से 7 दिन पूर्व";
         document.getElementById("dateExam").value = c.dateExam || "फरवरी 2027";
 
-        // Category Fees
         document.getElementById("feeUr").value = c.fee_ur || c.formFee || "1000";
         document.getElementById("feeEws").value = c.fee_ews || c.formFee || "800";
         document.getElementById("feeObc").value = c.fee_obc || c.formFee || "800";
@@ -893,7 +892,7 @@
           : `<span class="badge bg-danger">UNPAID (₹${a.fee_amount})</span> <button class="btn btn-outline-success btn-sm py-0 mt-1" onclick="appAction('mark_paid', ${a.id})">Mark Paid</button>`;
         return `<tr>
           <td>${a.photo_data ? `<img src="${a.photo_data}" style="width:40px;height:46px;object-fit:cover;" class="rounded d-block mb-1">` : ''}<strong>${a.reg_no}</strong><br>${a.dob}</td>
-          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}<br>मो.: ${a.mobile}<br><span class="text-primary">${a.scheme_name}</span></td>
+          <td><strong>${a.full_name}</strong><br>पिता: ${a.father_name}<br>मो.: ${a.mobile} | ${a.category}<br><span class="text-primary">${a.scheme_name}</span></td>
           <td>${a.district}, ${a.domicile_state} (${a.pincode})<br>10th: ${a.edu_10_board} (${a.edu_10_percent}%)</td>
           <td><span class="badge bg-dark mb-1">${a.category || "UR"}</span><br>${paidBadge}</td>
           <td><button class="btn btn-danger btn-sm py-0" onclick="deleteApp(${a.id})">Delete</button></td>
