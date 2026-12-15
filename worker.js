@@ -105,8 +105,8 @@ export default {
       }
     }
 
-    // 3. Applications API (Registration with Category-wise Fee, Admin List, Admit Card, Test & Result Controls)
-    if (url.pathname === "/api/apply" && request.method === "POST") {
+    // 3. Applications API (Supports both /api/apply and /api/register)
+    if ((url.pathname === "/api/apply" || url.pathname === "/api/register") && request.method === "POST") {
       try {
         const data = await request.json();
 
@@ -157,7 +157,7 @@ export default {
           return Response.json({ success: true });
         }
 
-        // Calculate Fee by Candidate Category (UR, EWS, OBC, SC, ST)
+        // Calculate Category-wise Fee
         let cfg = {};
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
@@ -198,7 +198,7 @@ export default {
       }
     }
 
-    // 4. Candidate Login API (Always reflects latest Category Fee if UNPAID)
+    // 4. Candidate Login API
     if (url.pathname === "/api/candidate-login" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -231,7 +231,7 @@ export default {
       }
     }
 
-    // 5A. PAYU MONEY INITIATE PAYMENT (Generates SHA-512 Hash)
+    // 5A. PAYU MONEY INITIATE
     if (url.pathname === "/api/payu/initiate" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -244,7 +244,7 @@ export default {
 
         const merchantKey = (cfg.payu_key || "").trim();
         const merchantSalt = (cfg.payu_salt || "").trim();
-        const payuMode = (cfg.payu_env || "live").trim(); // 'live' or 'test'
+        const payuMode = (cfg.payu_env || "live").trim();
 
         if (!merchantKey || !merchantSalt) {
           return Response.json({ success: false, error: "एडमिन पैनल में PayU Merchant Key और Salt सेट नहीं हैं।" }, { status: 400 });
@@ -259,32 +259,18 @@ export default {
         const udf1 = appRow.reg_no;
         const udf2 = appRow.dob;
 
-        // PayU Hash Formula: sha512(key|txnid|amount|productinfo|firstname|email|udf1|udf2|||||||||salt)
         const hashString = `${merchantKey}|${txnid}|${feeAmount}|${productinfo}|${firstname}|${email}|${udf1}|${udf2}|||||||||${merchantSalt}`;
         const hash = await sha512Hex(hashString);
 
-        const actionUrl = payuMode === "test"
-          ? "https://test.payu.in/_payment"
-          : "https://secure.payu.in/_payment";
-
+        const actionUrl = payuMode === "test" ? "https://test.payu.in/_payment" : "https://secure.payu.in/_payment";
         const callbackUrl = `${url.origin}/api/payu/callback`;
 
         return Response.json({
           success: true,
           action_url: actionUrl,
           params: {
-            key: merchantKey,
-            txnid: txnid,
-            amount: feeAmount,
-            productinfo: productinfo,
-            firstname: firstname,
-            email: email,
-            phone: phone,
-            udf1: udf1,
-            udf2: udf2,
-            surl: callbackUrl,
-            furl: callbackUrl,
-            hash: hash
+            key: merchantKey, txnid, amount: feeAmount, productinfo, firstname, email, phone,
+            udf1, udf2, surl: callbackUrl, furl: callbackUrl, hash
           }
         });
       } catch (err) {
@@ -292,7 +278,7 @@ export default {
       }
     }
 
-    // 5B. PAYU MONEY CALLBACK (Auto-Verifies Reverse SHA-512 Hash & Marks PAID)
+    // 5B. PAYU MONEY CALLBACK
     if (url.pathname === "/api/payu/callback" && request.method === "POST") {
       try {
         const formData = await request.formData();
@@ -302,8 +288,8 @@ export default {
         const productinfo = (formData.get("productinfo") || "").toString();
         const firstname = (formData.get("firstname") || "").toString();
         const email = (formData.get("email") || "").toString();
-        const udf1 = (formData.get("udf1") || "").toString(); // reg_no
-        const udf2 = (formData.get("udf2") || "").toString(); // dob
+        const udf1 = (formData.get("udf1") || "").toString();
+        const udf2 = (formData.get("udf2") || "").toString();
         const mihpayid = (formData.get("mihpayid") || txnid).toString();
         const postedHash = (formData.get("hash") || "").toString();
         const additionalCharges = (formData.get("additionalCharges") || "").toString();
@@ -313,11 +299,8 @@ export default {
         const merchantKey = (cfg.payu_key || "").trim();
         const merchantSalt = (cfg.payu_salt || "").trim();
 
-        // Reverse Hash Formula: sha512(SALT|status||||||udf5|udf4|udf3|udf2|udf1|email|firstname|productinfo|amount|txnid|key)
         let reverseStr = `${merchantSalt}|${status}|||||||||${udf2}|${udf1}|${email}|${firstname}|${productinfo}|${amount}|${txnid}|${merchantKey}`;
-        if (additionalCharges) {
-          reverseStr = `${additionalCharges}|${reverseStr}`;
-        }
+        if (additionalCharges) reverseStr = `${additionalCharges}|${reverseStr}`;
         const expectedHash = await sha512Hex(reverseStr);
 
         if (status === "success" && expectedHash === postedHash) {
@@ -352,7 +335,7 @@ export default {
       }
     }
 
-    // 6A. RAZORPAY CREATE ORDER API
+    // 6A. RAZORPAY CREATE ORDER
     if (url.pathname === "/api/razorpay/create-order" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -386,19 +369,15 @@ export default {
           return Response.json({ success: false, error: orderData.error?.description || "Razorpay Order नहीं बन पाया" }, { status: 400 });
         }
         return Response.json({
-          success: true,
-          order_id: orderData.id,
-          amount: orderData.amount,
-          currency: orderData.currency,
-          key_id: keyId,
-          fee_inr: feeAmount
+          success: true, order_id: orderData.id, amount: orderData.amount, currency: orderData.currency,
+          key_id: keyId, fee_inr: feeAmount
         });
       } catch (err) {
         return Response.json({ success: false, error: err.message }, { status: 500 });
       }
     }
 
-    // 6B. RAZORPAY VERIFY PAYMENT API
+    // 6B. RAZORPAY VERIFY
     if (url.pathname === "/api/razorpay/verify" && request.method === "POST") {
       try {
         const { reg_no, dob, razorpay_order_id, razorpay_payment_id, razorpay_signature, fee_inr } = await request.json();
@@ -468,11 +447,7 @@ export default {
 
         return Response.json({
           success: true,
-          candidate: {
-            full_name: appRow.full_name,
-            reg_no: appRow.reg_no,
-            photo_data: appRow.photo_data || ""
-          },
+          candidate: { full_name: appRow.full_name, reg_no: appRow.reg_no, photo_data: appRow.photo_data || "" },
           config: {
             title: cfg.examTitle || "BPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27",
             duration: Number(cfg.examDuration || 30),
@@ -517,11 +492,7 @@ export default {
 
         await env.DB.prepare(
           `UPDATE applications SET 
-            test_submitted = 1,
-            test_score = ?,
-            test_total = ?,
-            test_summary = ?,
-            proctor_logs = ?
+            test_submitted = 1, test_score = ?, test_total = ?, test_summary = ?, proctor_logs = ?
            WHERE id = ?`
         ).bind(obtainedMarks, totalMarks, summary, JSON.stringify(proctor_logs || []), appRow.id).run();
 
