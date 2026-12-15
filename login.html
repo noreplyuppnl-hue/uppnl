@@ -15,6 +15,38 @@
     .admit-table th, .admit-table td { border: 1.5px solid #000 !important; padding: 6px 8px !important; font-size: 13.5px; vertical-align: middle; }
     .admit-table th { background-color: #f1f5f9 !important; font-weight: 700; color: #000; }
     .admit-outer { border: 2.5px solid #000; background: #fff; padding: 18px; color: #000; }
+
+    /* UPTET Style Official Registration Form Slip CSS */
+    .reg-sheet { background: #fff; border: 1.5px solid #333; padding: 14px; color: #000; font-family: Arial, Helvetica, sans-serif; }
+    .reg-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 12px; }
+    .reg-table th, .reg-table td { border: 1px solid #333 !important; padding: 4px 7px !important; vertical-align: middle; color: #000; }
+    .reg-table th { background: #f8fafc !important; font-weight: 600; }
+    .reg-sec-bar {
+      background: #c95b42 !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      text-align: center;
+      font-size: 12.5px;
+      padding: 4px 8px !important;
+      letter-spacing: 0.3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .barcode-bars {
+      height: 24px;
+      width: 190px;
+      background: repeating-linear-gradient(
+        90deg,
+        #000 0px, #000 2px,
+        #fff 2px, #fff 4px,
+        #000 4px, #000 5px,
+        #fff 5px, #fff 8px,
+        #000 8px, #000 11px,
+        #fff 11px, #fff 13px
+      );
+      display: inline-block;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
@@ -204,18 +236,17 @@
         </div>
       </div>
 
-      <!-- APPLICATION FORM RECEIPT -->
+      <!-- OFFICIAL UPTET-STYLE REGISTRATION APPLICATION FORM RECEIPT -->
       <div class="mb-4">
         <div class="d-flex justify-content-between align-items-center mb-2 no-print">
-          <h5 class="fw-bold text-primary mb-0">पंजीकरण आवेदन प्रपत्र (Application Slip)</h5>
-          <button onclick="printSection('slipPrintBox')" class="btn btn-outline-primary btn-sm fw-bold"><i class="fa-solid fa-print me-1"></i> आवेदन प्रिंट करें</button>
+          <h5 class="fw-bold text-primary mb-0">पंजीकरण आवेदन प्रपत्र (Official Registration Form Slip)</h5>
+          <button onclick="printSection('slipPrintBox')" class="btn btn-primary btn-sm fw-bold px-3"><i class="fa-solid fa-print me-1"></i> आवेदन फॉर्म प्रिंट / PDF डाउनलोड करें</button>
         </div>
-        <div class="card-box p-4" id="slipPrintBox"></div>
+        <div id="slipPrintBox"></div>
       </div>
     </div>
   </div>
 
-  <!-- Hidden Auto-Submit Form for PayU Money Redirect -->
   <form id="payuHiddenForm" method="POST" action="" class="d-none"></form>
 
   <script>
@@ -241,14 +272,34 @@
 
     function printSection(elementId) {
       const content = document.getElementById(elementId).innerHTML;
-      const win = window.open('', '', 'width=950,height=800');
-      win.document.write(`<html><head><title>Print Document</title>
+      const win = window.open('', '', 'width=950,height=850');
+      win.document.write(`<html><head><title>Official Application Form - BPNL</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
-          body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 16px; color: #000; }
+          body { font-family: Arial, Helvetica, sans-serif; padding: 12px; color: #000; background: #fff; }
           .admit-table th, .admit-table td { border: 1.5px solid #000 !important; padding: 5px 8px !important; font-size: 13px; vertical-align: middle; }
           .admit-table th { background-color: #f1f5f9 !important; font-weight: 700; }
           .admit-outer { border: 2.5px solid #000; padding: 16px; }
+          .reg-sheet { background: #fff; border: 1.5px solid #333; padding: 12px; color: #000; }
+          .reg-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 11.5px; }
+          .reg-table th, .reg-table td { border: 1px solid #333 !important; padding: 3.5px 6px !important; vertical-align: middle; color: #000; }
+          .reg-table th { background: #f8fafc !important; font-weight: 600; }
+          .reg-sec-bar {
+            background: #c95b42 !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            text-align: center;
+            font-size: 12px;
+            padding: 3.5px 8px !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .barcode-bars {
+            height: 22px; width: 180px; display: inline-block;
+            background: repeating-linear-gradient(90deg, #000 0px, #000 2px, #fff 2px, #fff 4px, #000 4px, #000 5px, #fff 5px, #fff 8px, #000 8px, #000 11px, #fff 11px, #fff 13px);
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
         </style>
         </head><body>${content}</body></html>`);
       win.document.close();
@@ -290,7 +341,6 @@
       }
     });
 
-    // 1. Start PayU Money Payment
     async function startPayuPayment() {
       const btn = document.getElementById('payuPayNowBtn');
       btn.disabled = true;
@@ -322,7 +372,6 @@
       }
     }
 
-    // 2. Start Razorpay Payment
     async function startRazorpayPayment() {
       const btn = document.getElementById('rzpPayNowBtn');
       btn.disabled = true;
@@ -461,27 +510,186 @@
         document.getElementById('ac_exam_center').innerText = a.exam_center || "-";
       }
 
+      // RENDER UPTET-STYLE OFFICIAL REGISTRATION FORM SLIP
+      const logoMarkup = siteLogo
+        ? `<img src="${siteLogo}" style="max-height:54px; max-width:120px; object-fit:contain;">`
+        : `<div style="width:52px;height:52px;border-radius:50%;border:2px solid #0b3d75;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#0b3d75;font-size:14px;">BPNL</div>`;
+
+      const nowPrintStr = new Date().toLocaleString('en-IN');
+      const subDateStr = a.created_at || nowPrintStr;
+
       document.getElementById('slipPrintBox').innerHTML = `
-        <div class="text-center border-bottom pb-2 mb-3">
-          <h5 class="fw-bold mb-0">भारतीय पशुपालन निगम लिमिटेड (BPNL)</h5>
-          <small class="fw-semibold">पंजीकरण विवरण (Registration Summary)</small>
-        </div>
-        <div class="row">
-          <div class="col-9">
-            <table class="table table-bordered table-sm small">
-              <tr><th style="width:35%">पंजीकरण संख्या</th><td class="fw-bold">${a.reg_no}</td></tr>
-              <tr><th>पद / योजना</th><td>${a.scheme_name}</td></tr>
-              <tr><th>अभ्यर्थी / पिता / माता</th><td>${a.full_name} / ${a.father_name} / ${a.mother_name}</td></tr>
-              <tr><th>जन्मतिथि / वर्ग / लिंग</th><td>${a.dob} | ${a.category} | ${a.gender}</td></tr>
-              <tr><th>मोबाइल / ईमेल / आधार</th><td>${a.mobile} | ${a.email} | ${a.aadhaar}</td></tr>
-              <tr><th>पता</th><td>${a.address}, ${a.block_tehsil}, ${a.district}, ${a.domicile_state} - ${a.pincode}</td></tr>
-              <tr><th>शुल्क भुगतान स्थिति</th><td><strong>${a.payment_status}</strong> (₹${payableFee}) ${a.transaction_id ? '| Transaction ID: ' + a.transaction_id : ''}</td></tr>
-            </table>
+        <div class="reg-sheet">
+          <!-- Top Logo & Organization Heading -->
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div style="width:120px;">${logoMarkup}</div>
+            <div class="text-center flex-grow-1">
+              <div class="fw-bold" style="font-size:16px;">भारतीय पशुपालन निगम लिमिटेड</div>
+              <div class="fw-bold" style="font-size:13px;">BHARATIYA PASHUPALAN NIGAM LIMITED — आवेदन विवरण 2026-27</div>
+            </div>
+            <div style="width:120px;"></div>
           </div>
-          <div class="col-3 text-center">
-            <div class="border p-1 mb-2"><img src="${a.photo_data}" style="width:105px;height:130px;object-fit:contain;"></div>
-            <div class="border p-1"><img src="${a.sign_data}" style="width:120px;height:40px;object-fit:contain;"></div>
+
+          <!-- Registration No & Barcode Row -->
+          <div class="d-flex justify-content-between align-items-center px-1 mb-1" style="font-size:12.5px;">
+            <div><strong>Registration No:</strong> &nbsp;&nbsp; <span class="fw-bold">${a.reg_no}</span></div>
+            <div><span class="barcode-bars"></span></div>
           </div>
+
+          <!-- 1. EXAMINATION / POST DETAILS -->
+          <table class="reg-table">
+            <tr><td colspan="4" class="reg-sec-bar">Examination / Post Details</td></tr>
+            <tr>
+              <th style="width:22%;">Post Applied For</th>
+              <td colspan="3" class="fw-bold text-uppercase">${a.scheme_name || '-'}</td>
+            </tr>
+            <tr>
+              <th style="width:22%;">Examination Mode</th>
+              <td style="width:28%;">ONLINE CBT (AI PROCTORED)</td>
+              <th style="width:22%;">Medium</th>
+              <td style="width:28%;">HINDI / ENGLISH</td>
+            </tr>
+            <tr>
+              <th>Application Status</th>
+              <td>${a.payment_status === 'PAID' ? 'SUBMITTED & FEE PAID' : 'REGISTERED (FEE PENDING)'}</td>
+              <th>Nationality</th>
+              <td>INDIAN</td>
+            </tr>
+
+            <!-- 2. PERSONAL DETAILS -->
+            <tr><td colspan="4" class="reg-sec-bar">Personal Details</td></tr>
+            <tr>
+              <th>Candidate Name</th>
+              <td class="fw-bold text-uppercase">${a.full_name || '-'}</td>
+              <th>Date of Birth</th>
+              <td>${a.dob || '-'} (As Per 10th Certificate)</td>
+            </tr>
+            <tr>
+              <th>Mother's Name</th>
+              <td class="text-uppercase">${a.mother_name || '-'}</td>
+              <th>Gender</th>
+              <td class="text-uppercase">${a.gender || '-'}</td>
+            </tr>
+            <tr>
+              <th>Father's Name</th>
+              <td class="text-uppercase">${a.father_name || '-'}</td>
+              <th>Category</th>
+              <td class="text-uppercase fw-bold">${a.category || 'UR'}</td>
+            </tr>
+            <tr>
+              <th>Sub Category</th>
+              <td class="text-uppercase">${a.sub_category || 'NA'}</td>
+              <th>Marital Status</th>
+              <td class="text-uppercase">${a.marital_status || 'UNMARRIED'}</td>
+            </tr>
+            <tr>
+              <th>ID Type</th>
+              <td>AADHAAR CARD</td>
+              <th>ID No</th>
+              <td class="fw-bold">${a.aadhaar || '-'}</td>
+            </tr>
+
+            <!-- 3. EDUCATIONAL DETAILS -->
+            <tr><td colspan="4" class="reg-sec-bar">Educational Details</td></tr>
+            <tr>
+              <td colspan="4" class="p-0">
+                <table class="reg-table" style="border:none;">
+                  <tr>
+                    <th style="width:22%;">Qualification</th>
+                    <th style="width:13%;">Year</th>
+                    <th style="width:27%;">Board / University</th>
+                    <th style="width:20%;">Roll No.</th>
+                    <th style="width:18%;">Marks (%)</th>
+                  </tr>
+                  <tr>
+                    <td><strong>10th OR EQUIVALENT</strong></td>
+                    <td>${a.edu_10_year || '-'}</td>
+                    <td class="text-uppercase">${a.edu_10_board || '-'}</td>
+                    <td>${a.edu_10_roll || '-'}</td>
+                    <td>${a.edu_10_percent || '-'}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>INTERMEDIATE (10+2)</strong></td>
+                    <td>${a.edu_12_year || '-'}</td>
+                    <td class="text-uppercase">${a.edu_12_board || '-'}</td>
+                    <td>${a.edu_12_roll || '-'}</td>
+                    <td>${a.edu_12_percent || '-'}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>GRADUATION / OTHER</strong></td>
+                    <td colspan="4" class="text-uppercase">${a.edu_grad_details || 'NA'}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- 4. COMMUNICATION / CORRESPONDENCE DETAILS -->
+            <tr><td colspan="4" class="reg-sec-bar">Communication / Correspondence Details</td></tr>
+            <tr>
+              <th>Address</th>
+              <td colspan="3" class="text-uppercase">${a.address || ''}, ${a.block_tehsil || ''}</td>
+            </tr>
+            <tr>
+              <th>District</th>
+              <td class="text-uppercase">${a.district || '-'}</td>
+              <th>State</th>
+              <td class="text-uppercase">${a.domicile_state || '-'}</td>
+            </tr>
+            <tr>
+              <th>Pin Code</th>
+              <td>${a.pincode || '-'}</td>
+              <th>Email ID</th>
+              <td>${a.email || '-'}</td>
+            </tr>
+            <tr>
+              <th>Mobile Number</th>
+              <td colspan="3" class="fw-bold">${a.mobile || '-'}</td>
+            </tr>
+
+            <!-- 5. REGISTRATION FEE DETAILS -->
+            <tr><td colspan="4" class="reg-sec-bar">Registration Fee Details</td></tr>
+            <tr>
+              <th>Payment Mode</th>
+              <td class="text-uppercase">${a.payment_account || 'ONLINE GATEWAY'}</td>
+              <th>Transaction ID</th>
+              <td class="fw-bold">${a.transaction_id || 'PENDING'}</td>
+            </tr>
+            <tr>
+              <th>Amount</th>
+              <td class="fw-bold">₹ ${payableFee}</td>
+              <th>Payment Status</th>
+              <td class="fw-bold">${a.payment_status}</td>
+            </tr>
+
+            <!-- 6. DOCUMENT UPLOADED -->
+            <tr><td colspan="4" class="reg-sec-bar">Document Uploaded</td></tr>
+            <tr>
+              <th colspan="2" class="text-center">Photograph</th>
+              <th colspan="2" class="text-center">Signature</th>
+            </tr>
+            <tr>
+              <td colspan="2" class="text-center py-2" style="height:145px;">
+                ${a.photo_data ? `<img src="${a.photo_data}" style="width:110px; height:132px; object-fit:contain; border:1px solid #999;">` : '-'}
+              </td>
+              <td colspan="2" class="text-center py-2" style="height:145px;">
+                ${a.sign_data ? `<img src="${a.sign_data}" style="width:180px; height:65px; object-fit:contain; border:1px solid #999;">` : '-'}
+              </td>
+            </tr>
+
+            <!-- 7. DECLARATION -->
+            <tr><td colspan="4" class="reg-sec-bar">DECLARATION</td></tr>
+            <tr>
+              <td colspan="4" style="font-size:11px; line-height:1.55; text-align:justify; padding:7px 9px !important;">
+                मैं प्रमाणित करता / करती हूँ कि ऑनलाइन आवेदन में भरी गई सभी प्रविष्टियाँ मेरे पास उपलब्ध अभिलेखों पर आधारित हैं एवं मेरे संज्ञान में सही एवं सत्य हैं। आवेदन करने की तिथि को मेरे पास आवेदन पत्र में उल्लिखित समस्त अंकपत्र/प्रमाणपत्र/आरक्षण एवं विशेष आरक्षण सम्बन्धी प्रमाणपत्र उपलब्ध हैं। ऑनलाइन आवेदन में अंकित की गई प्रविष्टियों में किसी भी प्रकार की त्रुटि पाए जाने पर मेरा अभ्यर्थन निरस्त किया जा सकता है तथा निगम द्वारा लिया गया निर्णय मुझे मान्य होगा।
+              </td>
+            </tr>
+
+            <!-- 8. FOOTER TIMESTAMPS -->
+            <tr>
+              <td colspan="2" class="fw-bold">Submission Date: ${subDateStr}</td>
+              <td colspan="2" class="fw-bold text-end">Print Date: ${nowPrintStr}</td>
+            </tr>
+          </table>
         </div>
       `;
     }
