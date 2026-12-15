@@ -9,12 +9,17 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root { --bpnl-blue: #0b3d75; --bpnl-dark: #07274d; --bpnl-orange: #e65100; }
-    body { background: #eef2f7; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #eef2f7; font-family: Arial, Helvetica, sans-serif; }
     .top-header { background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue)); color: #fff; padding: 14px 0; border-bottom: 4px solid var(--bpnl-orange); }
     .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .admit-table th, .admit-table td { border: 1.5px solid #000 !important; padding: 6px 8px !important; font-size: 13.5px; vertical-align: middle; }
-    .admit-table th { background-color: #f1f5f9 !important; font-weight: 700; color: #000; }
-    .admit-outer { border: 2.5px solid #000; background: #fff; padding: 18px; color: #000; }
+
+    /* CTET-Style Admit Card CSS */
+    .ctet-sheet { background: #fff; border: 1.5px solid #000; padding: 14px; color: #000; font-family: Arial, Helvetica, sans-serif; }
+    .ctet-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 12px; }
+    .ctet-table th, .ctet-table td { border: 1px solid #000 !important; padding: 5px 7px !important; vertical-align: middle; color: #000; }
+    .ctet-table th { background-color: #f8fafc !important; font-weight: 700; }
+    .ctet-sub-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .ctet-sub-table th, .ctet-sub-table td { border: 1px solid #000 !important; padding: 5px 7px !important; vertical-align: middle; color: #000; }
 
     /* UPTET Style Official Registration Form Slip CSS */
     .reg-sheet { background: #fff; border: 1.5px solid #333; padding: 14px; color: #000; font-family: Arial, Helvetica, sans-serif; }
@@ -33,8 +38,8 @@
       print-color-adjust: exact;
     }
     .barcode-bars {
-      height: 24px;
-      width: 190px;
+      height: 26px;
+      width: 175px;
       background: repeating-linear-gradient(
         90deg,
         #000 0px, #000 2px,
@@ -45,12 +50,13 @@
         #fff 11px, #fff 13px
       );
       display: inline-block;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
-      .admit-outer { border: 2px solid #000 !important; box-shadow: none !important; }
     }
   </style>
 </head>
@@ -157,86 +163,17 @@
         </div>
       </div>
 
-      <!-- OFFICIAL ADMIT CARD -->
+      <!-- CTET-STYLE OFFICIAL ADMIT CARD -->
       <div id="admitCardWrapper" class="d-none mb-4">
         <div class="d-flex justify-content-between align-items-center mb-2 no-print">
           <h5 class="fw-bold text-success mb-0"><i class="fa-solid fa-id-card me-1"></i> आपका प्रवेश पत्र (Provisional Admit Card)</h5>
           <button onclick="printSection('admitPrintBox')" class="btn btn-success fw-bold px-4"><i class="fa-solid fa-print me-1"></i> एडमिट कार्ड प्रिंट / PDF डाउनलोड करें</button>
         </div>
 
-        <div id="admitPrintBox">
-          <div class="admit-outer">
-            <div class="d-flex align-items-center justify-content-between border-bottom border-2 border-dark pb-2 mb-3">
-              <div id="ac_logo_box" style="width: 72px; height: 65px; border: 1.5px solid #000; border-radius: 6px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; overflow:hidden; padding:2px;">BPNL</div>
-              <div class="text-center flex-grow-1 px-2">
-                <h4 class="fw-bold mb-0">भारतीय पशुपालन निगम लिमिटेड</h4>
-                <div class="fw-bold small">BHARATIYA PASHUPALAN NIGAM LIMITED</div>
-                <div class="badge bg-dark text-white mt-1 px-3 py-1 fs-6">प्रवेश पत्र / PROVISIONAL E-ADMIT CARD - 2026-27</div>
-              </div>
-              <div class="text-end small fw-bold" style="width: 110px;">विज्ञापन संख्या:<br>01/BPNL/2026</div>
-            </div>
-
-            <table class="table admit-table mb-2">
-              <tr>
-                <th style="width: 24%;">अनुक्रमांक (Roll Number):</th>
-                <td style="width: 26%;" class="fw-bold fs-5" id="ac_roll"></td>
-                <th style="width: 24%;">पंजीकरण संख्या (Reg. No.):</th>
-                <td style="width: 26%;" class="fw-bold fs-6" id="ac_reg"></td>
-              </tr>
-              <tr><th>आवेदित पद / परीक्षा नाम:</th><td colspan="3" class="fw-bold" id="ac_post"></td></tr>
-            </table>
-
-            <div class="row g-0 mb-2">
-              <div class="col-9 pe-2">
-                <table class="table admit-table mb-0">
-                  <tr><th style="width: 35%;">अभ्यर्थी का नाम:</th><td class="fw-bold text-uppercase" id="ac_name"></td></tr>
-                  <tr><th>पिता / पति का नाम:</th><td class="text-uppercase" id="ac_father"></td></tr>
-                  <tr><th>माता का नाम:</th><td class="text-uppercase" id="ac_mother"></td></tr>
-                  <tr><th>जन्मतिथि:</th><td id="ac_dob"></td></tr>
-                  <tr><th>लिंग / श्रेणी:</th><td id="ac_cat"></td></tr>
-                  <tr><th>आधार संख्या:</th><td id="ac_aadhaar"></td></tr>
-                  <tr><th>स्थायी पता:</th><td class="small" id="ac_address"></td></tr>
-                </table>
-              </div>
-              <div class="col-3">
-                <div style="border: 1.5px solid #000; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 6px; text-align: center;">
-                  <div>
-                    <div class="small fw-bold border-bottom border-dark mb-1">अभ्यर्थी का फ़ोटो</div>
-                    <img id="ac_photo" src="" style="width: 115px; height: 140px; object-fit: contain; border: 1px solid #666;">
-                  </div>
-                  <div class="mt-2">
-                    <img id="ac_sign" src="" style="width: 135px; height: 42px; object-fit: contain; border: 1px solid #666;">
-                    <div class="small fw-bold border-top border-dark mt-1" style="font-size: 11px;">अभ्यर्थी के हस्ताक्षर</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <table class="table admit-table mb-3">
-              <tr><th colspan="2" class="text-center" style="background:#0b3d75 !important; color:#fff !important;">परीक्षा केंद्र एवं तिथि का विवरण</th></tr>
-              <tr><th style="width: 30%;">परीक्षा की तिथि:</th><td class="fw-bold fs-6" id="ac_exam_date"></td></tr>
-              <tr><th>परीक्षा का समय एवं पाली:</th><td class="fw-bold" id="ac_exam_time"></td></tr>
-              <tr><th>परीक्षा केंद्र कोड एवं पता:</th><td class="fw-bold" id="ac_exam_center"></td></tr>
-            </table>
-
-            <div class="row align-items-end border-top border-dark pt-2 mb-3">
-              <div class="col-7 small"><strong>कक्ष निरीक्षक के समक्ष अभ्यर्थी के हस्ताक्षर:</strong><br><br><span style="display:inline-block; width:220px; border-bottom:1px dashed #000;"></span></div>
-              <div class="col-5 text-end small"><div class="fw-bold">परीक्षा नियंत्रक / सचिव</div><div>भारतीय पशुपालन निगम लिमिटेड</div></div>
-            </div>
-
-            <div style="border: 1.5px solid #000; padding: 10px; font-size: 12px; line-height: 1.55;">
-              <div class="fw-bold text-decoration-underline mb-1">अभ्यर्थियों के लिए महत्वपूर्ण अनुदेश:</div>
-              <ol class="mb-0 ps-3">
-                <li>परीक्षा केंद्र पर प्रवेश पत्र के साथ मूल फोटो पहचान पत्र (<strong>आधार कार्ड / पैन कार्ड / ड्राइविंग लाइसेंस</strong>) एवं <strong>02 पासपोर्ट साइज फ़ोटो</strong> अनिवार्य रूप से लाएं।</li>
-                <li>परीक्षा प्रारंभ होने से <strong>90 मिनट पूर्व</strong> परीक्षा केंद्र पर रिपोर्ट करना अनिवार्य है।</li>
-                <li>मोबाइल फोन, स्मार्ट वॉच या कोई भी इलेक्ट्रॉनिक उपकरण पूर्णतः वर्जित है।</li>
-              </ol>
-            </div>
-          </div>
-        </div>
+        <div id="admitPrintBox"></div>
       </div>
 
-      <!-- OFFICIAL UPTET-STYLE REGISTRATION APPLICATION FORM RECEIPT -->
+      <!-- UPTET-STYLE OFFICIAL REGISTRATION APPLICATION FORM RECEIPT -->
       <div class="mb-4">
         <div class="d-flex justify-content-between align-items-center mb-2 no-print">
           <h5 class="fw-bold text-primary mb-0">पंजीकरण आवेदन प्रपत्र (Official Registration Form Slip)</h5>
@@ -272,14 +209,18 @@
 
     function printSection(elementId) {
       const content = document.getElementById(elementId).innerHTML;
-      const win = window.open('', '', 'width=950,height=850');
-      win.document.write(`<html><head><title>Official Application Form - BPNL</title>
+      const win = window.open('', '', 'width=960,height=850');
+      win.document.write(`<html><head><title>Official Document - BPNL</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
-          body { font-family: Arial, Helvetica, sans-serif; padding: 12px; color: #000; background: #fff; }
-          .admit-table th, .admit-table td { border: 1.5px solid #000 !important; padding: 5px 8px !important; font-size: 13px; vertical-align: middle; }
-          .admit-table th { background-color: #f1f5f9 !important; font-weight: 700; }
-          .admit-outer { border: 2.5px solid #000; padding: 16px; }
+          body { font-family: Arial, Helvetica, sans-serif; padding: 10px; color: #000; background: #fff; }
+          .ctet-sheet { background: #fff; border: 1.5px solid #000; padding: 12px; color: #000; }
+          .ctet-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 11.5px; }
+          .ctet-table th, .ctet-table td { border: 1px solid #000 !important; padding: 4px 6px !important; vertical-align: middle; color: #000; }
+          .ctet-table th { background-color: #f8fafc !important; font-weight: 700; }
+          .ctet-sub-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+          .ctet-sub-table th, .ctet-sub-table td { border: 1px solid #000 !important; padding: 4px 6px !important; vertical-align: middle; color: #000; }
+
           .reg-sheet { background: #fff; border: 1.5px solid #333; padding: 12px; color: #000; }
           .reg-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 11.5px; }
           .reg-table th, .reg-table td { border: 1px solid #333 !important; padding: 3.5px 6px !important; vertical-align: middle; color: #000; }
@@ -295,7 +236,7 @@
             print-color-adjust: exact !important;
           }
           .barcode-bars {
-            height: 22px; width: 180px; display: inline-block;
+            height: 24px; width: 170px; display: inline-block;
             background: repeating-linear-gradient(90deg, #000 0px, #000 2px, #fff 2px, #fff 4px, #000 4px, #000 5px, #fff 5px, #fff 8px, #000 8px, #000 11px, #fff 11px, #fff 13px);
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
@@ -455,10 +396,6 @@
         document.getElementById('payuPayNowBtn').classList.add('d-none');
       }
 
-      if (siteLogo) {
-        document.getElementById('ac_logo_box').innerHTML = `<img src="${siteLogo}" style="max-width:100%;max-height:100%;object-fit:contain;">`;
-      }
-
       if (a.payment_status === 'PAID') {
         document.getElementById('d_payBadge').innerHTML = '<span class="badge bg-success">PAID (भुगतान पूर्ण)</span>';
         document.getElementById('d_txnShow').innerText = `Transaction ID: ${a.transaction_id} (${a.payment_account || 'Online'})`;
@@ -488,39 +425,178 @@
         examActionEl.innerHTML = '<button class="btn btn-secondary btn-sm" disabled>Test Locked (प्रतीक्षारत)</button>';
       }
 
+      const logoMarkup = siteLogo
+        ? `<img src="${siteLogo}" style="max-height:54px; max-width:120px; object-fit:contain;">`
+        : `<div style="width:54px;height:54px;border-radius:50%;border:2px solid #0b3d75;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#0b3d75;font-size:14px;">BPNL</div>`;
+
+      // RENDER CTET-STYLE OFFICIAL ADMIT CARD
       if (a.payment_status === 'PAID' && Number(a.admit_issued) === 1) {
         document.getElementById('admitWaitMsg').innerText = "आपका प्रवेश पत्र जारी हो चुका है, नीचे से प्रिंट/डाउनलोड करें।";
         document.getElementById('admitCardWrapper').classList.remove('d-none');
 
-        const rollNumber = "26" + String(a.id).padStart(6, "0");
-        document.getElementById('ac_roll').innerText = rollNumber;
-        document.getElementById('ac_reg').innerText = a.reg_no;
-        document.getElementById('ac_post').innerText = a.scheme_name;
-        document.getElementById('ac_name').innerText = a.full_name;
-        document.getElementById('ac_father').innerText = a.father_name;
-        document.getElementById('ac_mother').innerText = a.mother_name;
-        document.getElementById('ac_dob').innerText = a.dob;
-        document.getElementById('ac_cat').innerText = `${a.gender} / ${a.category} (${a.sub_category || 'None'})`;
-        document.getElementById('ac_aadhaar').innerText = a.aadhaar;
-        document.getElementById('ac_address').innerText = `${a.address}, ${a.block_tehsil}, जनपद: ${a.district}, ${a.domicile_state} - ${a.pincode}`;
-        document.getElementById('ac_photo').src = a.photo_data || "";
-        document.getElementById('ac_sign').src = a.sign_data || "";
-        document.getElementById('ac_exam_date').innerText = a.exam_date || "-";
-        document.getElementById('ac_exam_time').innerText = a.exam_time || "-";
-        document.getElementById('ac_exam_center').innerText = a.exam_center || "-";
+        const rollNumber = "26" + String(a.id).padStart(7, "0");
+        const centreCode = "21" + String(a.id).padStart(4, "0");
+        const isPwbd = (a.sub_category === "PH") ? "Yes" : "No";
+
+        document.getElementById('admitPrintBox').innerHTML = `
+          <div class="ctet-sheet">
+            <!-- Header matching CBSE / CTET Admit Card -->
+            <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom border-dark">
+              <div style="width:130px;">${logoMarkup}</div>
+              <div class="text-center flex-grow-1 px-2">
+                <div class="fw-bold" style="font-size:15px;">भारतीय पशुपालन निगम लिमिटेड</div>
+                <div class="fw-bold" style="font-size:13.5px;">BHARATIYA PASHUPALAN NIGAM LIMITED</div>
+                <div class="fw-bold" style="font-size:12.5px;">ADMIT CARD FOR RECRUITMENT &amp; TRAINING EXAMINATION (2026-27)</div>
+              </div>
+              <div class="text-end" style="width:180px;">
+                <span class="barcode-bars"></span>
+                <div style="font-size:10px; font-weight:700;">${a.reg_no}</div>
+              </div>
+            </div>
+
+            <!-- Main Two-Column Grid matching CTET Layout -->
+            <table class="ctet-table">
+              <tr>
+                <!-- LEFT HALF: Candidate & Exam Info -->
+                <td style="width:48%; padding:0 !important; vertical-align:top;">
+                  <table class="ctet-sub-table" style="border:none;">
+                    <tr>
+                      <th style="width:45%;">Application Number</th>
+                      <td class="fw-bold">${a.reg_no}</td>
+                    </tr>
+                    <tr>
+                      <th>Roll No.</th>
+                      <td class="fw-bold fs-6">${rollNumber}</td>
+                    </tr>
+                    <tr>
+                      <th>Date of Birth</th>
+                      <td>${a.dob || '-'}</td>
+                    </tr>
+                    <tr>
+                      <th>Gender</th>
+                      <td class="text-uppercase">${a.gender || '-'}</td>
+                    </tr>
+                    <tr>
+                      <th>Category</th>
+                      <td class="text-uppercase fw-bold">${a.category || 'UR'}</td>
+                    </tr>
+                    <tr>
+                      <th>Is PwBD as per section 2(r)?</th>
+                      <td>${isPwbd}</td>
+                    </tr>
+                    <tr>
+                      <th>Person with Disability (PwD) &amp; Scribe Required?</th>
+                      <td>${isPwbd}</td>
+                    </tr>
+                    <tr>
+                      <th>Scribe Required</th>
+                      <td>${isPwbd}</td>
+                    </tr>
+                    <tr>
+                      <th>Language Offered 1</th>
+                      <td>HINDI</td>
+                    </tr>
+                    <tr>
+                      <th>Language Offered 2</th>
+                      <td>ENGLISH</td>
+                    </tr>
+                    <tr>
+                      <th>Post / Subject Offered</th>
+                      <td class="fw-bold text-uppercase">${a.scheme_name || '-'}</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" style="padding:10px 7px !important; line-height:1.7;">
+                        <div><strong>Candidate's Name:</strong> <span class="text-uppercase fw-bold">${a.full_name || '-'}</span></div>
+                        <div><strong>Father's Name:</strong> <span class="text-uppercase">${a.father_name || '-'}</span></div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+
+                <!-- RIGHT HALF: Centre Details, Address, Photo, Candidate Sign & Controller Sign -->
+                <td style="width:52%; padding:0 !important; vertical-align:top;">
+                  <table class="ctet-sub-table" style="border:none;">
+                    <tr>
+                      <td colspan="2" style="padding:7px !important; line-height:1.5;">
+                        <div class="fw-bold">Centre No.: ${centreCode}</div>
+                        <div class="fw-bold text-decoration-underline mt-1">Examination Centre Details :</div>
+                        <div class="text-uppercase fw-semibold mt-1">${a.exam_center || 'ONLINE / DESIGNATED EXAMINATION CENTRE'}</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" style="padding:7px !important; line-height:1.45;">
+                        <div class="fw-bold">Candidate's Address :</div>
+                        <div class="text-uppercase mt-1">${a.address || ''}, ${a.block_tehsil || ''}, ${a.district || ''}, ${a.domicile_state || ''} - ${a.pincode || ''}</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th style="width:50%; text-align:center;">Photograph</th>
+                      <th style="width:50%; text-align:center;">Signature &amp; Authority</th>
+                    </tr>
+                    <tr>
+                      <td style="text-align:center; padding:8px !important; vertical-align:middle;">
+                        ${a.photo_data ? `<img src="${a.photo_data}" style="width:112px; height:136px; object-fit:contain; border:1px solid #666;">` : '-'}
+                      </td>
+                      <td style="text-align:center; padding:6px !important; vertical-align:middle;">
+                        <div style="border-bottom:1px solid #999; padding-bottom:6px; margin-bottom:6px;">
+                          ${a.sign_data ? `<img src="${a.sign_data}" style="width:145px; height:44px; object-fit:contain;">` : ''}
+                          <div style="font-size:10.5px; font-weight:700;">Candidate's Signature</div>
+                        </div>
+                        <div style="padding-top:4px;">
+                          <div style="font-family:'Brush Script MT', cursive; font-size:18px; color:#0b3d75; font-weight:700;">Controller BPNL</div>
+                          <div style="font-size:10.5px; font-weight:700;">Controller of Examination (BPNL)</div>
+                        </div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Schedule Row matching CTET Bottom Table -->
+            <table class="ctet-table" style="border-top:none;">
+              <tr>
+                <th style="width:22%;">Post / Paper</th>
+                <th style="width:20%;">Date of Exam</th>
+                <th style="width:24%;">Timings</th>
+                <th style="width:17%;">Reporting Time</th>
+                <th style="width:17%;">Gate Closure Time</th>
+              </tr>
+              <tr>
+                <td class="fw-bold">Written / CBT</td>
+                <td class="fw-bold">${a.exam_date || '-'}</td>
+                <td class="fw-bold">${a.exam_time || '02:30 PM to 05:00 PM'}</td>
+                <td>90 Mins Before</td>
+                <td>30 Mins Before</td>
+              </tr>
+            </table>
+
+            <!-- NOTE & IMPORTANT DIRECTIONS FOR CANDIDATES -->
+            <div style="font-size:11px; line-height:1.48; margin-top:8px;">
+              <p class="mb-1">
+                <strong>NOTE:</strong> Candidates having admit card without proper/visible photograph and signature will not be allowed to appear in the BPNL Examination in any condition. Further please check the particulars i.e. Name, Date of Birth, Gender, Category on admit card with the Final Confirmation Page.
+              </p>
+              <div class="fw-bold text-center text-decoration-underline my-1" style="font-size:12px;">IMPORTANT DIRECTIONS FOR CANDIDATES</div>
+              <ol class="mb-0 ps-3">
+                <li>Candidates must follow all instructions mentioned in this admit card strictly.</li>
+                <li>Candidates should report to the exam centre at least 90–120 minutes before the exam begins. No candidate will be allowed to enter after Gate Closure Time.</li>
+                <li>Bring your own blue/black ballpoint pen to write particulars if needed.</li>
+                <li>Without a valid printed admit card and original government photo ID (Aadhaar Card / PAN Card / Driving Licence / Voter ID), entry is strictly prohibited.</li>
+                <li>No candidate shall leave the exam hall before conclusion and signing the attendance sheet.</li>
+                <li>Mobile phones, smart watches, calculators, Bluetooth devices or any electronic gadgets are strictly prohibited inside the examination hall.</li>
+                <li>This admit card is provisional. Eligibility will be verified by Bharatiya Pashupalan Nigam Limited (BPNL).</li>
+              </ol>
+            </div>
+          </div>
+        `;
       }
 
       // RENDER UPTET-STYLE OFFICIAL REGISTRATION FORM SLIP
-      const logoMarkup = siteLogo
-        ? `<img src="${siteLogo}" style="max-height:54px; max-width:120px; object-fit:contain;">`
-        : `<div style="width:52px;height:52px;border-radius:50%;border:2px solid #0b3d75;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#0b3d75;font-size:14px;">BPNL</div>`;
-
       const nowPrintStr = new Date().toLocaleString('en-IN');
       const subDateStr = a.created_at || nowPrintStr;
 
       document.getElementById('slipPrintBox').innerHTML = `
         <div class="reg-sheet">
-          <!-- Top Logo & Organization Heading -->
           <div class="d-flex align-items-center justify-content-between mb-2">
             <div style="width:120px;">${logoMarkup}</div>
             <div class="text-center flex-grow-1">
@@ -530,13 +606,11 @@
             <div style="width:120px;"></div>
           </div>
 
-          <!-- Registration No & Barcode Row -->
           <div class="d-flex justify-content-between align-items-center px-1 mb-1" style="font-size:12.5px;">
             <div><strong>Registration No:</strong> &nbsp;&nbsp; <span class="fw-bold">${a.reg_no}</span></div>
             <div><span class="barcode-bars"></span></div>
           </div>
 
-          <!-- 1. EXAMINATION / POST DETAILS -->
           <table class="reg-table">
             <tr><td colspan="4" class="reg-sec-bar">Examination / Post Details</td></tr>
             <tr>
@@ -556,7 +630,6 @@
               <td>INDIAN</td>
             </tr>
 
-            <!-- 2. PERSONAL DETAILS -->
             <tr><td colspan="4" class="reg-sec-bar">Personal Details</td></tr>
             <tr>
               <th>Candidate Name</th>
@@ -589,7 +662,6 @@
               <td class="fw-bold">${a.aadhaar || '-'}</td>
             </tr>
 
-            <!-- 3. EDUCATIONAL DETAILS -->
             <tr><td colspan="4" class="reg-sec-bar">Educational Details</td></tr>
             <tr>
               <td colspan="4" class="p-0">
@@ -623,7 +695,6 @@
               </td>
             </tr>
 
-            <!-- 4. COMMUNICATION / CORRESPONDENCE DETAILS -->
             <tr><td colspan="4" class="reg-sec-bar">Communication / Correspondence Details</td></tr>
             <tr>
               <th>Address</th>
@@ -646,7 +717,6 @@
               <td colspan="3" class="fw-bold">${a.mobile || '-'}</td>
             </tr>
 
-            <!-- 5. REGISTRATION FEE DETAILS -->
             <tr><td colspan="4" class="reg-sec-bar">Registration Fee Details</td></tr>
             <tr>
               <th>Payment Mode</th>
@@ -661,7 +731,6 @@
               <td class="fw-bold">${a.payment_status}</td>
             </tr>
 
-            <!-- 6. DOCUMENT UPLOADED -->
             <tr><td colspan="4" class="reg-sec-bar">Document Uploaded</td></tr>
             <tr>
               <th colspan="2" class="text-center">Photograph</th>
@@ -676,7 +745,6 @@
               </td>
             </tr>
 
-            <!-- 7. DECLARATION -->
             <tr><td colspan="4" class="reg-sec-bar">DECLARATION</td></tr>
             <tr>
               <td colspan="4" style="font-size:11px; line-height:1.55; text-align:justify; padding:7px 9px !important;">
@@ -684,7 +752,6 @@
               </td>
             </tr>
 
-            <!-- 8. FOOTER TIMESTAMPS -->
             <tr>
               <td colspan="2" class="fw-bold">Submission Date: ${subDateStr}</td>
               <td colspan="2" class="fw-bold text-end">Print Date: ${nowPrintStr}</td>
