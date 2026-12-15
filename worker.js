@@ -121,7 +121,7 @@ export default {
       }
     }
 
-    // 3. Applications API (List, Delete, Admit Card, Test Allow, Result Release)
+    // 3. Applications API
     if (url.pathname === "/api/apply" && request.method === "POST") {
       try {
         const data = await request.json();
@@ -155,28 +155,24 @@ export default {
           return Response.json({ success: true });
         }
 
-        // Admin: Allow or Stop Online Test for Candidate
         if (data.action === "toggle_test") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           await env.DB.prepare("UPDATE applications SET test_allowed = ? WHERE id = ?").bind(data.allow ? 1 : 0, data.id).run();
           return Response.json({ success: true });
         }
 
-        // Admin: Reset Test (Allow Re-attempt)
         if (data.action === "reset_test") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           await env.DB.prepare("UPDATE applications SET test_submitted = 0, test_score = 0, test_summary = '', result_released = 0, proctor_logs = '[]' WHERE id = ?").bind(data.id).run();
           return Response.json({ success: true });
         }
 
-        // Admin: Release or Hide Result
         if (data.action === "toggle_result") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           await env.DB.prepare("UPDATE applications SET result_released = ? WHERE id = ?").bind(data.release ? 1 : 0, data.id).run();
           return Response.json({ success: true });
         }
 
-        // New Candidate Registration
         let currentFee = "250";
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
@@ -219,7 +215,7 @@ export default {
       }
     }
 
-    // 4. Candidate Login API (Hide result score if admin has not released it yet)
+    // 4. Candidate Login API
     if (url.pathname === "/api/candidate-login" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -230,7 +226,6 @@ export default {
         if (!row) {
           return Response.json({ success: false, error: "पंजीकरण संख्या या जन्मतिथि मेल नहीं खा रही है।" }, { status: 401 });
         }
-        // Hide proctor logs and un-released scores from candidate response
         delete row.proctor_logs;
         if (Number(row.result_released) !== 1) {
           row.test_score = null;
@@ -305,7 +300,7 @@ export default {
       }
     }
 
-    // 6. EXAM QUESTIONS CRUD API (Admin Panel)
+    // 6. EXAM QUESTIONS CRUD API
     if (url.pathname === "/api/exam/questions" && request.method === "POST") {
       try {
         const data = await request.json();
@@ -330,7 +325,7 @@ export default {
       }
     }
 
-    // 7. CANDIDATE EXAM START API (Checks Admin Permission & Loads Questions WITHOUT Answers)
+    // 7. CANDIDATE EXAM START API (Includes Candidate Uploaded Photo for Top-Right Comparison)
     if (url.pathname === "/api/exam/start" && request.method === "POST") {
       try {
         const { reg_no, dob } = await request.json();
@@ -354,7 +349,11 @@ export default {
 
         return Response.json({
           success: true,
-          candidate: { full_name: appRow.full_name, reg_no: appRow.reg_no },
+          candidate: {
+            full_name: appRow.full_name,
+            reg_no: appRow.reg_no,
+            photo_data: appRow.photo_data || ""
+          },
           config: {
             title: cfg.examTitle || "UPPNL ऑनलाइन पात्रता एवं चयन परीक्षा - 2026-27",
             duration: Number(cfg.examDuration || 30),
@@ -368,10 +367,10 @@ export default {
       }
     }
 
-    // 8. CANDIDATE EXAM SUBMIT API (Auto-Calculates Score + Saves Camera Proctor Snapshots)
+    // 8. CANDIDATE EXAM SUBMIT API
     if (url.pathname === "/api/exam/submit" && request.method === "POST") {
       try {
-        const { reg_no, dob, answers, tab_warnings, proctor_logs } = await request.json();
+        const { reg_no, dob, answers, tab_warnings, voice_warnings, submit_reason, proctor_logs } = await request.json();
         const appRow = await env.DB.prepare("SELECT * FROM applications WHERE UPPER(reg_no) = ? AND dob = ?")
           .bind((reg_no || "").trim().toUpperCase(), (dob || "").trim()).first();
 
@@ -394,7 +393,8 @@ export default {
 
         const totalMarks = qList.length * posMark;
         const obtainedMarks = Number(((rightCount * posMark) - (wrongCount * negMark)).toFixed(2));
-        const summary = `कुल प्रश्न: ${qList.length} | सही: ${rightCount} | गलत: ${wrongCount} | छोड़े गए: ${unattemptedCount} | Tab Warnings: ${tab_warnings || 0}`;
+        const reasonTag = submit_reason ? ` | Status: ${submit_reason}` : "";
+        const summary = `कुल: ${qList.length} | सही: ${rightCount} | गलत: ${wrongCount} | Tab Warn: ${tab_warnings || 0} | Voice Warn: ${voice_warnings || 0}${reasonTag}`;
 
         await env.DB.prepare(
           `UPDATE applications SET 
