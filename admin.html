@@ -57,7 +57,7 @@
       <ul class="nav nav-tabs mb-3 fw-bold" id="adminTabs">
         <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabPaidApps">1. Fees Paid व Admit Card (<span id="paidCount">0</span>)</button></li>
         <li class="nav-item"><button class="nav-link text-danger" data-bs-toggle="tab" data-bs-target="#tabExamControl">2. Online Test, Camera व Result (<span id="examQCount">0</span> Qs)</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAllApps">3. सभी आवेदन (<span id="appCount">0</span>)</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAllApps">3. सभी आवेदन व Export/Import (<span id="appCount">0</span>)</button></li>
         <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFeeSettings">4. PayU Money, Razorpay व UR/OBC/EWS/SC/ST फीस</button></li>
         <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabNotices">5. नोटिस बोर्ड</button></li>
         <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabMenuPages">6. मेन्यू व पेजेस</button></li>
@@ -65,18 +65,27 @@
       </ul>
 
       <div class="tab-content">
-        <!-- TAB 1: FEES PAID & ADMIT CARD -->
+        <!-- TAB 1: FEES PAID & BULK ADMIT CARD -->
         <div class="tab-pane fade show active" id="tabPaidApps">
           <div class="card shadow-sm p-4 border-top border-4 border-success">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-              <div><h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5></div>
-              <div class="d-flex gap-2 align-items-center">
-                <select id="gatewayFilter" onchange="filterPaidByGateway()" class="form-select form-select-sm fw-bold" style="width: 195px;">
-                  <option value="ALL">सभी Gateways दिखाएं</option>
+              <div>
+                <h5 class="fw-bold text-success mb-0">शुल्क जमा करने वाले अभ्यर्थी (Fees Paid Candidates)</h5>
+                <small class="text-muted">एक साथ सभी Paid अभ्यर्थियों का Admit Card जारी करें या व्यक्तिगत एडिट करें</small>
+              </div>
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <button onclick="openBulkAdmitModal()" class="btn btn-warning btn-sm fw-bold text-dark shadow-sm">
+                  <i class="fa-solid fa-id-card-clip me-1"></i> एक साथ सभी Paid का Admit Card जारी करें
+                </button>
+                <button onclick="bulkRevokeAdmit()" class="btn btn-outline-danger btn-sm fw-bold">
+                  सभी Admit Card रोकें
+                </button>
+                <select id="gatewayFilter" onchange="filterPaidByGateway()" class="form-select form-select-sm fw-bold" style="width: 175px;">
+                  <option value="ALL">सभी Gateways</option>
                   <option value="PayU Money">केवल PayU Money</option>
                   <option value="Razorpay">केवल Razorpay</option>
                 </select>
-                <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold text-nowrap"><i class="fa-solid fa-rotate me-1"></i> रिफ्रेश करें</button>
+                <button onclick="loadApplications()" class="btn btn-outline-success btn-sm fw-bold"><i class="fa-solid fa-rotate"></i></button>
               </div>
             </div>
             <div class="table-responsive">
@@ -97,16 +106,45 @@
           </div>
         </div>
 
-        <!-- TAB 2: ONLINE TEST, CAMERA & RESULT -->
+        <!-- TAB 2: BULK TEST ALLOW, CAMERA & CUSTOM RESULT CONTROL -->
         <div class="tab-pane fade" id="tabExamControl">
           <div class="card shadow-sm p-4 border-top border-4 border-danger mb-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-              <div><h5 class="fw-bold text-danger mb-0"><i class="fa-solid fa-video me-1"></i> कैंडिडेट टेस्ट अनुमति (Allow), कैमरा मॉनिटरिंग एवं रिजल्ट नियंत्रण</h5></div>
-              <button onclick="loadApplications()" class="btn btn-outline-danger btn-sm fw-bold">रिफ्रेश करें</button>
+              <div>
+                <h5 class="fw-bold text-danger mb-0"><i class="fa-solid fa-video me-1"></i> एक साथ Test Allow, कैमरा मॉनिटरिंग व Result नियंत्रण</h5>
+                <small class="text-muted">एक क्लिक में सभी का टेस्ट चालू/बंद करें और अपने अनुसार स्कोर व रिजल्ट जारी करें</small>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button onclick="bulkToggleTest(true, false)" class="btn btn-primary btn-sm fw-bold">
+                  <i class="fa-solid fa-check-double me-1"></i> एक साथ सभी का Test Allow करें
+                </button>
+                <button onclick="bulkToggleTest(true, true)" class="btn btn-outline-primary btn-sm fw-bold">
+                  केवल Paid का Test Allow करें
+                </button>
+                <button onclick="bulkToggleTest(false, false)" class="btn btn-outline-danger btn-sm fw-bold">
+                  सभी का Test रोकें
+                </button>
+                <button onclick="bulkToggleResult(true)" class="btn btn-success btn-sm fw-bold">
+                  <i class="fa-solid fa-award me-1"></i> सभी Result एक साथ जारी करें
+                </button>
+                <button onclick="bulkToggleResult(false)" class="btn btn-outline-secondary btn-sm fw-bold">
+                  सभी Result छिपाएं
+                </button>
+                <button onclick="loadApplications()" class="btn btn-dark btn-sm fw-bold"><i class="fa-solid fa-rotate"></i></button>
+              </div>
             </div>
+
             <div class="table-responsive">
               <table class="table table-bordered table-striped align-middle small">
-                <thead class="table-dark"><tr><th>पंजीकरण नं. / नाम</th><th>टेस्ट अनुमति</th><th>परीक्षा स्थिति व स्कोर</th><th>लाइव कैमरा गतिविधि</th><th>रिजल्ट नियंत्रण</th></tr></thead>
+                <thead class="table-dark">
+                  <tr>
+                    <th>पंजीकरण नं. / नाम</th>
+                    <th>टेस्ट अनुमति</th>
+                    <th>परीक्षा स्थिति व स्कोर</th>
+                    <th>लाइव कैमरा गतिविधि</th>
+                    <th>रिजल्ट नियंत्रण (अपने अनुसार जारी करें)</th>
+                  </tr>
+                </thead>
                 <tbody id="examCandidatesBody"></tbody>
               </table>
             </div>
@@ -142,10 +180,28 @@
           </div>
         </div>
 
-        <!-- TAB 3: ALL APPLICATIONS -->
+        <!-- TAB 3: ALL APPLICATIONS + EXPORT / IMPORT DATA -->
         <div class="tab-pane fade" id="tabAllApps">
-          <div class="card shadow-sm p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold text-primary mb-0">सभी प्राप्त आवेदन</h5><button onclick="loadApplications()" class="btn btn-outline-primary btn-sm">रिफ्रेश करें</button></div>
+          <div class="card shadow-sm p-4 border-top border-4 border-primary">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold text-primary mb-0">सभी प्राप्त आवेदन एवं डेटा Export / Import</h5>
+                <small class="text-muted">Excel (CSV) या Full Backup (JSON) डाउनलोड करें और नई सूची इंपोर्ट करें</small>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button onclick="exportCandidatesCSV()" class="btn btn-success btn-sm fw-bold">
+                  <i class="fa-solid fa-file-excel me-1"></i> Export CSV (Excel)
+                </button>
+                <button onclick="exportCandidatesJSON()" class="btn btn-dark btn-sm fw-bold">
+                  <i class="fa-solid fa-download me-1"></i> Export Full Backup (JSON)
+                </button>
+                <button onclick="openImportModal()" class="btn btn-warning btn-sm fw-bold text-dark">
+                  <i class="fa-solid fa-file-import me-1"></i> Import Candidates (CSV / JSON)
+                </button>
+                <button onclick="loadApplications()" class="btn btn-outline-primary btn-sm fw-bold"><i class="fa-solid fa-rotate"></i></button>
+              </div>
+            </div>
+
             <div class="table-responsive">
               <table class="table table-bordered table-striped align-middle small">
                 <thead class="table-primary"><tr><th>पंजीकरण नं. / वर्ग</th><th>अभ्यर्थी विवरण</th><th>संपर्क</th><th>पद</th><th>पेमेंट / फीस</th><th>फ़ोटो</th><th>डिलीट</th></tr></thead>
@@ -165,7 +221,6 @@
               </button>
             </div>
 
-            <!-- Category-wise Fees -->
             <div class="border rounded p-3 mb-4 bg-light border-primary">
               <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-indian-rupee-sign me-1"></i> श्रेणीवार आवेदन शुल्क निर्धारित करें (₹ INR में)</h6>
               <div class="row g-2">
@@ -192,7 +247,6 @@
               </div>
             </div>
 
-            <!-- Active Gateway Selector -->
             <div class="row g-3 mb-3">
               <div class="col-md-6">
                 <label class="form-label fw-bold text-danger">कैंडिडेट को कौन-सा पेमेंट गेटवे दिखाएं?</label>
@@ -204,9 +258,7 @@
               </div>
             </div>
 
-            <!-- PayU Money & Razorpay Config Boxes -->
             <div class="row g-3 mb-4">
-              <!-- PayU Money -->
               <div class="col-md-6">
                 <div class="border rounded p-3 bg-light h-100 border-success">
                   <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
@@ -231,7 +283,6 @@
                 </div>
               </div>
 
-              <!-- Razorpay -->
               <div class="col-md-6">
                 <div class="border rounded p-3 bg-light h-100 border-primary">
                   <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
@@ -338,22 +389,101 @@
     </div>
   </div>
 
-  <!-- MODAL: ISSUE ADMIT CARD -->
+  <!-- MODAL: IMPORT CANDIDATES (CSV / JSON) -->
+  <div class="modal fade" id="importDataModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-import me-1"></i> कैंडिडेट डेटा Import करें (CSV / JSON)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-2">
+            आप पहले से एक्सपोर्ट की गई <strong>.csv</strong> या <strong>.json</strong> फ़ाइल चुनकर एक साथ सभी कैंडिडेट्स का डेटा इंपोर्ट कर सकते हैं।
+          </p>
+          <div class="mb-3">
+            <button type="button" onclick="downloadSampleCSV()" class="btn btn-outline-primary btn-sm fw-bold">
+              <i class="fa-solid fa-file-arrow-down me-1"></i> Sample CSV फ़ॉर्मेट डाउनलोड करें
+            </button>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold small">CSV या JSON फ़ाइल चुनें *</label>
+            <input type="file" id="importFileInput" accept=".csv,.json" class="form-control">
+          </div>
+          <div id="importPreviewStatus" class="small fw-bold text-primary"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">बंद करें</button>
+          <button type="button" id="startImportBtn" onclick="processCandidateImport()" class="btn btn-success fw-bold px-4">Import शुरू करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ISSUE ADMIT CARD (SINGLE & BULK) -->
   <div class="modal fade" id="admitIssueModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow">
         <div class="modal-header text-white" style="background: #0b3d75;">
-          <h5 class="modal-title fw-bold">प्रवेश पत्र (Admit Card) जारी करें</h5>
+          <h5 class="modal-title fw-bold" id="admitModalHeading">प्रवेश पत्र (Admit Card) जारी करें</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
           <input type="hidden" id="modalAppId">
-          <div class="alert alert-info py-2 small mb-3"><strong>अभ्यर्थी:</strong> <span id="modalCandName"></span> (<span id="modalCandReg" class="text-danger fw-bold"></span>)</div>
+          <input type="hidden" id="modalIsBulk" value="0">
+          <div class="alert alert-info py-2 small mb-3" id="admitModalTargetInfo">
+            <strong>अभ्यर्थी:</strong> <span id="modalCandName"></span> (<span id="modalCandReg" class="text-danger fw-bold"></span>)
+          </div>
           <div class="mb-3"><label class="form-label fw-bold small">परीक्षा तिथि *</label><input type="text" id="modalExamDate" class="form-control" value="25-01-2027"></div>
           <div class="mb-3"><label class="form-label fw-bold small">परीक्षा समय एवं पाली *</label><input type="text" id="modalExamTime" class="form-control" value="प्रथम पाली - प्रातः 10:00 से 12:00 बजे"></div>
-          <div class="mb-3"><label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पता *</label><textarea id="modalExamCenter" class="form-control" rows="2">[Center Code: 1042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ</textarea></div>
+          <div class="mb-3"><label class="form-label fw-bold small">परीक्षा केंद्र कोड एवं पता *</label><textarea id="modalExamCenter" class="form-control" rows="2">[Center Code: 211042] राजकीय इंटर कॉलेज परीक्षा केंद्र, लखनऊ</textarea></div>
         </div>
-        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">रद्द करें</button><button type="button" onclick="confirmIssueAdmit()" class="btn btn-success fw-bold px-4">जारी करें</button></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">रद्द करें</button>
+          <button type="button" onclick="confirmIssueAdmit()" class="btn btn-success fw-bold px-4" id="confirmAdmitBtn">जारी करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM RESULT EDIT & PUBLISH -->
+  <div class="modal fade" id="customResultModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-award me-1"></i> अपने अनुसार Result एडिट व जारी करें</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="resModalAppId">
+          <div class="alert alert-success py-2 small mb-3">
+            <strong>अभ्यर्थी:</strong> <span id="resModalName"></span> (<span id="resModalReg" class="fw-bold"></span>)
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label fw-bold small">प्राप्तांक (Obtained Marks) *</label>
+              <input type="number" step="0.25" id="resModalScore" class="form-control fw-bold" placeholder="जैसे: 85">
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">पूर्णांक (Total Marks) *</label>
+              <input type="number" step="0.25" id="resModalTotal" class="form-control fw-bold" placeholder="जैसे: 100">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold small">रिजल्ट स्टेटस / रिमार्क (Candidate को दिखेगा)</label>
+            <input type="text" id="resModalSummary" class="form-control" placeholder="जैसे: QUALIFIED / SELECTED FOR TRAINING">
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="resModalPublishCheck" checked>
+            <label class="form-check-label fw-bold small text-success" for="resModalPublishCheck">
+              अभी कैंडिडेट डैशबोर्ड पर Result लाइव (Publish) करें
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">रद्द करें</button>
+          <button type="button" onclick="saveCustomResult()" class="btn btn-success fw-bold px-4">Result सेव व जारी करें</button>
+        </div>
       </div>
     </div>
   </div>
@@ -408,6 +538,153 @@
       stats: [{ num: "75", label: "जनपद" }, { num: "825+", label: "विकास खंड" }, { num: "15,000+", label: "कार्यकर्ता" }, { num: "50,000+", label: "पशुपालक" }],
       schemes: ["पशु स्वास्थ्य कार्यकर्ता प्रशिक्षण (AHW)", "पशुपालक सेवा केंद्र संचालक", "डेयरी उद्यमिता विकास प्रशिक्षण"]
     };
+
+    // --- EXPORT CSV (EXCEL) ---
+    function exportCandidatesCSV() {
+      if (!allApplicationsCache.length) return alert("एक्सपोर्ट करने के लिए कोई डेटा उपलब्ध नहीं है।");
+      const headers = [
+        "reg_no", "scheme_name", "full_name", "father_name", "mother_name", "dob", "gender",
+        "category", "sub_category", "marital_status", "aadhaar", "mobile", "email",
+        "domicile_state", "district", "block_tehsil", "address", "pincode",
+        "edu_10_board", "edu_10_year", "edu_10_roll", "edu_10_percent",
+        "edu_12_board", "edu_12_year", "edu_12_roll", "edu_12_percent",
+        "edu_grad_details", "fee_amount", "payment_status", "transaction_id",
+        "payment_account", "admit_issued", "exam_date", "exam_time", "exam_center",
+        "test_allowed", "test_submitted", "test_score", "test_total", "test_summary", "result_released"
+      ];
+
+      const escapeCsv = (val) => {
+        const str = val === null || val === undefined ? "" : String(val);
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+
+      const csvRows = [headers.join(",")];
+      allApplicationsCache.forEach(row => {
+        csvRows.push(headers.map(h => escapeCsv(row[h])).join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `BPNL_Candidates_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- EXPORT FULL BACKUP (JSON INCLUDING PHOTOS & SIGNATURES) ---
+    function exportCandidatesJSON() {
+      if (!allApplicationsCache.length) return alert("बैकअप लेने के लिए कोई डेटा उपलब्ध नहीं है।");
+      const cleanList = allApplicationsCache.map(({ id, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify(cleanList, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `BPNL_Full_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- SAMPLE CSV TEMPLATE DOWNLOAD ---
+    function downloadSampleCSV() {
+      const sample = [
+        "reg_no,scheme_name,full_name,father_name,mother_name,dob,gender,category,aadhaar,mobile,email,domicile_state,district,block_tehsil,address,pincode,fee_amount,payment_status,transaction_id,payment_account",
+        "UP202600201,पशुपालक सेवा केंद्र संचालक,RAHUL KUMAR,SURESH KUMAR,SUNITA DEVI,1998-05-14,Male,OBC,123456789012,9876543210,rahul@gmail.com,Uttar Pradesh,Lucknow,Sadar,Gomti Nagar,226010,400,PAID,TXN987654,PayU Money"
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "BPNL_Import_Sample.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openImportModal() {
+      document.getElementById("importFileInput").value = "";
+      document.getElementById("importPreviewStatus").innerText = "";
+      new bootstrap.Modal(document.getElementById("importDataModal")).show();
+    }
+
+    function parseCsvText(text) {
+      const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim() !== "");
+      if (lines.length < 2) return [];
+      const parseLine = (line) => {
+        const out = [];
+        let cur = "", inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+
+      const headers = parseLine(lines[0]);
+      const records = [];
+      for (let i = 1; i < lines.length; i++) {
+        const vals = parseLine(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = vals[idx] !== undefined ? vals[idx] : ""; });
+        records.push(obj);
+      }
+      return records;
+    }
+
+    async function processCandidateImport() {
+      const fileInput = document.getElementById("importFileInput");
+      const file = fileInput.files[0];
+      if (!file) return alert("कृपया पहले कोई .csv या .json फ़ाइल चुनें।");
+
+      const btn = document.getElementById("startImportBtn");
+      const statusEl = document.getElementById("importPreviewStatus");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> इंपोर्ट हो रहा है...';
+
+      try {
+        const text = await file.text();
+        let records = [];
+        if (file.name.toLowerCase().endsWith(".json")) {
+          const parsed = JSON.parse(text);
+          records = Array.isArray(parsed) ? parsed : (parsed.applications || []);
+        } else {
+          records = parseCsvText(text);
+        }
+
+        if (!records.length) {
+          alert("फ़ाइल खाली है या फ़ॉर्मेट सही नहीं है।");
+          return;
+        }
+
+        statusEl.innerText = `${records.length} रिकॉर्ड मिले हैं, डेटाबेस में सेव हो रहे हैं...`;
+        const res = await fetch('/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'import_candidates', password: savedPassword, records })
+        });
+        const data = await res.json();
+        if (data.success) {
+          bootstrap.Modal.getInstance(document.getElementById("importDataModal")).hide();
+          alert(`सफलता! कुल ${data.imported} कैंडिडेट्स का डेटा सफलतापूर्वक Import हो गया है।`);
+          loadApplications();
+        } else {
+          alert("Import त्रुटि: " + (data.error || "डेटा सेव नहीं हो पाया"));
+        }
+      } catch (err) {
+        alert("फ़ाइल पढ़ने में त्रुटि: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Import शुरू करें";
+      }
+    }
 
     function updateLogoPreview(src) {
       const box = document.getElementById('logoPreviewBox');
@@ -519,7 +796,7 @@
 
       const res = await fetch('/api/site-content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: savedPassword, content: currentContent }) });
       const data = await res.json();
-      if (data.success) { alert('श्रेणीवार फीस, PayU Money, Razorpay और सभी सेटिंग्स सेव हो गई हैं!'); loadAdminContent(); }
+      if (data.success) { alert('सभी सेटिंग्स सफलतापूर्वक सेव हो गई हैं!'); loadAdminContent(); }
       else alert('त्रुटि: ' + (data.error || 'सेव नहीं हो पाया'));
     }
 
@@ -563,6 +840,22 @@
       if ((await res.json()).success) loadApplications();
     }
 
+    async function bulkToggleTest(allow, onlyPaid) {
+      const msg = allow
+        ? (onlyPaid ? "क्या आप सभी PAID अभ्यर्थियों की परीक्षा की अनुमति (Allow) एक साथ चालू करना चाहते हैं?" : "क्या आप सभी पंजीकृत अभ्यर्थियों की परीक्षा की अनुमति (Allow) एक साथ चालू करना चाहते हैं?")
+        : "क्या आप एक साथ सभी अभ्यर्थियों की परीक्षा की अनुमति रोकना चाहते हैं?";
+      if (!confirm(msg)) return;
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'bulk_toggle_test', password: savedPassword, allow, only_paid: onlyPaid })
+      });
+      if ((await res.json()).success) {
+        alert(allow ? "सभी चयनित अभ्यर्थियों का Test Allow हो गया है!" : "सभी का Test रोक दिया गया है।");
+        loadApplications();
+      }
+    }
+
     async function resetCandidateTest(id, regNo) {
       if (!confirm(`क्या आप ${regNo} का टेस्ट रीसेट करके दोबारा परीक्षा देने की अनुमति देना चाहते हैं?`)) return;
       const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset_test', password: savedPassword, id }) });
@@ -572,6 +865,51 @@
     async function toggleResultRelease(id, release) {
       const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'toggle_result', password: savedPassword, id, release }) });
       if ((await res.json()).success) { alert(release ? "रिजल्ट जारी कर दिया गया है!" : "रिजल्ट छिपा दिया गया है।"); loadApplications(); }
+    }
+
+    async function bulkToggleResult(release) {
+      if (!confirm(release ? "क्या आप परीक्षा दे चुके सभी अभ्यर्थियों का Result एक साथ जारी करना चाहते हैं?" : "क्या आप सभी अभ्यर्थियों का Result छिपाना चाहते हैं?")) return;
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'bulk_toggle_result', password: savedPassword, release })
+      });
+      if ((await res.json()).success) {
+        alert(release ? "सभी अभ्यर्थियों का Result एक साथ जारी हो गया है!" : "सभी Result छिपा दिए गए हैं।");
+        loadApplications();
+      }
+    }
+
+    function openCustomResultModal(appId) {
+      const a = allApplicationsCache.find(x => x.id === appId);
+      if (!a) return;
+      document.getElementById('resModalAppId').value = a.id;
+      document.getElementById('resModalName').innerText = a.full_name;
+      document.getElementById('resModalReg').innerText = a.reg_no;
+      document.getElementById('resModalScore').value = a.test_score || 0;
+      document.getElementById('resModalTotal').value = a.test_total || 100;
+      document.getElementById('resModalSummary').value = a.test_summary || "QUALIFIED / PASSED";
+      document.getElementById('resModalPublishCheck').checked = true;
+      new bootstrap.Modal(document.getElementById('customResultModal')).show();
+    }
+
+    async function saveCustomResult() {
+      const id = document.getElementById('resModalAppId').value;
+      const test_score = document.getElementById('resModalScore').value;
+      const test_total = document.getElementById('resModalTotal').value;
+      const test_summary = document.getElementById('resModalSummary').value.trim();
+      const release = document.getElementById('resModalPublishCheck').checked;
+
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'custom_result', password: savedPassword, id, test_score, test_total, test_summary, release })
+      });
+      if ((await res.json()).success) {
+        bootstrap.Modal.getInstance(document.getElementById('customResultModal')).hide();
+        alert("अभ्यर्थी का Result अपडेट और जारी कर दिया गया है!");
+        loadApplications();
+      }
     }
 
     function viewProctorLogs(appId) {
@@ -599,31 +937,61 @@
     }
 
     function openAdmitModal(id, regNo, fullName, existingDate, existingTime, existingCenter) {
+      document.getElementById('modalIsBulk').value = "0";
       document.getElementById('modalAppId').value = id;
-      document.getElementById('modalCandReg').innerText = regNo;
-      document.getElementById('modalCandName').innerText = fullName;
+      document.getElementById('admitModalHeading').innerText = "प्रवेश पत्र (Admit Card) जारी करें";
+      document.getElementById('admitModalTargetInfo').innerHTML = `<strong>अभ्यर्थी:</strong> ${fullName} (<span class="text-danger fw-bold">${regNo}</span>)`;
+      document.getElementById('confirmAdmitBtn').innerText = "जारी करें";
       if (existingDate) document.getElementById('modalExamDate').value = existingDate;
       if (existingTime) document.getElementById('modalExamTime').value = existingTime;
       if (existingCenter) document.getElementById('modalExamCenter').value = existingCenter;
       new bootstrap.Modal(document.getElementById('admitIssueModal')).show();
     }
 
+    function openBulkAdmitModal() {
+      const paidCount = allApplicationsCache.filter(a => a.payment_status === 'PAID').length;
+      if (!paidCount) return alert("अभी कोई भी Fees Paid अभ्यर्थी उपलब्ध नहीं है।");
+      document.getElementById('modalIsBulk').value = "1";
+      document.getElementById('admitModalHeading').innerText = "एक साथ सभी Paid का Admit Card जारी करें";
+      document.getElementById('admitModalTargetInfo').innerHTML = `<strong>कुल लाभार्थी:</strong> सभी <span class="text-danger fw-bold">${paidCount} Fees Paid</span> अभ्यर्थियों का प्रवेश पत्र एक साथ जारी हो जाएगा।`;
+      document.getElementById('confirmAdmitBtn').innerText = `सभी (${paidCount}) का Admit Card जारी करें`;
+      new bootstrap.Modal(document.getElementById('admitIssueModal')).show();
+    }
+
     async function confirmIssueAdmit() {
+      const isBulk = document.getElementById('modalIsBulk').value === "1";
       const appId = document.getElementById('modalAppId').value;
       const exam_date = document.getElementById('modalExamDate').value.trim();
       const exam_time = document.getElementById('modalExamTime').value.trim();
       const exam_center = document.getElementById('modalExamCenter').value.trim();
       if (!exam_date || !exam_center) return alert("कृपया परीक्षा तिथि और परीक्षा केंद्र भरें।");
-      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'issue_admit', password: savedPassword, id: appId, exam_date, exam_time, exam_center }) });
+
+      const payload = isBulk
+        ? { action: 'bulk_issue_admit', password: savedPassword, exam_date, exam_time, exam_center }
+        : { action: 'issue_admit', password: savedPassword, id: appId, exam_date, exam_time, exam_center };
+
+      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const data = await res.json();
-      if (data.success) { bootstrap.Modal.getInstance(document.getElementById('admitIssueModal')).hide(); alert("Admit Card जारी हो गया है!"); loadApplications(); }
-      else alert(data.error || "त्रुटि हुई");
+      if (data.success) {
+        bootstrap.Modal.getInstance(document.getElementById('admitIssueModal')).hide();
+        alert(isBulk ? "सभी Fees Paid अभ्यर्थियों का Admit Card एक साथ जारी हो गया है!" : "Admit Card जारी हो गया है!");
+        loadApplications();
+      } else alert(data.error || "त्रुटि हुई");
     }
 
     async function revokeAdmitCard(appId, regNo) {
       if (!confirm(`क्या आप ${regNo} का Admit Card रोकना चाहते हैं?`)) return;
       const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'revoke_admit', password: savedPassword, id: appId }) });
       if ((await res.json()).success) loadApplications();
+    }
+
+    async function bulkRevokeAdmit() {
+      if (!confirm("क्या आप एक साथ सभी अभ्यर्थियों का Admit Card रोकना चाहते हैं?")) return;
+      const res = await fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'bulk_revoke_admit', password: savedPassword }) });
+      if ((await res.json()).success) {
+        alert("सभी के Admit Card रोक दिए गए हैं।");
+        loadApplications();
+      }
     }
 
     function updateCollectionCards(paidApps, totalAppsCount) {
@@ -699,11 +1067,14 @@
           </td>
           <td><button onclick="viewProctorLogs(${a.id})" class="btn btn-dark btn-sm"><i class="fa-solid fa-camera text-warning me-1"></i> Camera Photos देखें</button></td>
           <td>
-            ${Number(a.test_submitted) === 1
-              ? (Number(a.result_released) === 1
-                  ? `<span class="badge bg-success mb-1">Result जारी है</span><br><button onclick="toggleResultRelease(${a.id}, false)" class="btn btn-outline-warning btn-sm py-0">Result छिपाएं</button>`
-                  : `<button onclick="toggleResultRelease(${a.id}, true)" class="btn btn-success btn-sm fw-bold">Result जारी करें</button>`)
-              : `<span class="text-muted small">सबमिट का इंतज़ार</span>`
+            ${Number(a.result_released) === 1
+              ? `<span class="badge bg-success mb-1">Result जारी है (${a.test_score}/${a.test_total})</span><br>
+                 <button onclick="openCustomResultModal(${a.id})" class="btn btn-outline-primary btn-sm py-0">Edit Score</button>
+                 <button onclick="toggleResultRelease(${a.id}, false)" class="btn btn-outline-warning btn-sm py-0">छिपाएं</button>`
+              : `${Number(a.test_submitted) === 1
+                  ? `<button onclick="toggleResultRelease(${a.id}, true)" class="btn btn-success btn-sm fw-bold mb-1">Result जारी करें</button> `
+                  : ``}
+                 <button onclick="openCustomResultModal(${a.id})" class="btn btn-outline-success btn-sm py-0">Custom Result</button>`
             }
           </td>
         </tr>
