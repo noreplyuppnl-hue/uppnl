@@ -9,14 +9,14 @@
   <style>
     body { background-color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; }
     .top-header { background: linear-gradient(90deg, #072f5f 0%, #0b4a8f 100%); color: #fff; border-bottom: 4px solid #f97316; padding: 14px 0; }
-    .step-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 16px; }
-    @media (max-width: 768px) { .step-bar { grid-template-columns: repeat(2, 1fr); } }
-    .step-pill { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 11px 12px; text-align: center; font-weight: 700; font-size: 13.5px; color: #334155; transition: all 0.2s; }
+    .step-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px 0 14px; }
+    @media (max-width: 992px) { .step-bar { grid-template-columns: repeat(2, 1fr); } }
+    .step-pill { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 10px 8px; text-align: center; font-weight: 700; font-size: 12.5px; color: #475569; transition: all 0.2s; }
     .step-pill.active { background: #0b4a8f; color: #fff; border-color: #0b4a8f; box-shadow: 0 4px 10px rgba(11, 74, 143, 0.22); }
     .step-pill.done { background: #dcfce7; color: #15803d; border-color: #22c55e; }
     .info-banner { background: #fef9c3; border: 1px solid #fde047; color: #713f12; border-radius: 8px; padding: 10px 16px; font-size: 13.5px; margin-bottom: 18px; }
-    .section-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
-    .section-head { background: #e0f2fe; border-left: 5px solid #ea580c; padding: 10px 16px; font-weight: 700; font-size: 15px; color: #0c4a6e; }
+    .section-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .section-head { background: #e0f2fe; border-left: 5px solid #ea580c; padding: 11px 16px; font-weight: 700; font-size: 15px; color: #0c4a6e; }
     .section-body { padding: 18px 20px; }
     .form-label { font-weight: 600; font-size: 13.5px; color: #1e293b; margin-bottom: 5px; }
     .req { color: #dc2626; font-weight: 700; }
@@ -43,12 +43,13 @@
   </header>
 
   <div class="container">
-    <!-- 4 STEP INDICATOR TABS -->
+    <!-- 5 STEP PROGRESS TABS -->
     <div class="step-bar">
-      <div class="step-pill active" id="tab1">1. व्यक्तिगत व संपर्क विवरण</div>
-      <div class="step-pill" id="tab2">2. निवास एवं पत्राचार पता</div>
-      <div class="step-pill" id="tab3">3. शैक्षणिक योग्यता विवरण</div>
-      <div class="step-pill" id="tab4">4. फ़ोटो, हस्ताक्षर एवं सबमिट</div>
+      <div class="step-pill active" id="tab1">भाग-1: पद व संपर्क</div>
+      <div class="step-pill" id="tab2">भाग-2: व्यक्तिगत विवरण</div>
+      <div class="step-pill" id="tab3">भाग-3: निवास पता</div>
+      <div class="step-pill" id="tab4">भाग-4: शैक्षणिक योग्यता</div>
+      <div class="step-pill" id="tab5">भाग-5: फ़ोटो व सबमिट</div>
     </div>
 
     <div class="info-banner">
@@ -58,7 +59,7 @@
 
     <form id="registrationForm" onsubmit="return false;">
 
-      <!-- ==================== STEP 1: व्यक्तिगत व संपर्क विवरण ==================== -->
+      <!-- ==================== भाग-1: आवेदन पद एवं संपर्क विवरण ==================== -->
       <div id="stepPanel1" class="step-panel">
         <div class="section-card">
           <div class="section-head">भाग-1: आवेदन पद एवं संपर्क विवरण (Post &amp; Contact Details)</div>
@@ -90,6 +91,16 @@
           </div>
         </div>
 
+        <div class="step-nav-bar">
+          <span class="text-muted small fw-semibold">भाग 1 / 5: आवेदन पद एवं संपर्क विवरण</span>
+          <button type="button" onclick="goToStep(2)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (भाग-2 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== भाग-2: अभ्यर्थी का व्यक्तिगत विवरण ==================== -->
+      <div id="stepPanel2" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-2: अभ्यर्थी का व्यक्तिगत विवरण (Personal Details)</div>
           <div class="section-body">
@@ -151,15 +162,18 @@
         </div>
 
         <div class="step-nav-bar">
-          <span class="text-muted small fw-semibold">चरण 1 / 4: व्यक्तिगत व संपर्क विवरण</span>
-          <button type="button" onclick="goToStep(2)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (अगला) <i class="fa-solid fa-arrow-right ms-1"></i>
+          <button type="button" onclick="goToStep(1)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-1)
+          </button>
+          <span class="text-muted small fw-semibold d-none d-md-inline">भाग 2 / 5: व्यक्तिगत विवरण</span>
+          <button type="button" onclick="goToStep(3)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (भाग-3 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== STEP 2: निवास एवं पत्राचार पता ==================== -->
-      <div id="stepPanel2" class="step-panel d-none">
+      <!-- ==================== भाग-3: निवास एवं पत्राचार पता ==================== -->
+      <div id="stepPanel3" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-3: निवास एवं पत्राचार पता (Address &amp; Domicile Details)</div>
           <div class="section-body">
@@ -198,18 +212,18 @@
         </div>
 
         <div class="step-nav-bar">
-          <button type="button" onclick="goToStep(1)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (पिछला)
+          <button type="button" onclick="goToStep(2)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-2)
           </button>
-          <span class="text-muted small fw-semibold d-none d-md-inline">चरण 2 / 4: निवास एवं पत्राचार पता</span>
-          <button type="button" onclick="goToStep(3)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (अगला) <i class="fa-solid fa-arrow-right ms-1"></i>
+          <span class="text-muted small fw-semibold d-none d-md-inline">भाग 3 / 5: निवास एवं पत्राचार पता</span>
+          <button type="button" onclick="goToStep(4)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (भाग-4 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== STEP 3: शैक्षणिक योग्यता विवरण ==================== -->
-      <div id="stepPanel3" class="step-panel d-none">
+      <!-- ==================== भाग-4: शैक्षणिक योग्यता विवरण ==================== -->
+      <div id="stepPanel4" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-4: शैक्षणिक योग्यता विवरण (Educational Qualification)</div>
           <div class="section-body">
@@ -263,18 +277,18 @@
         </div>
 
         <div class="step-nav-bar">
-          <button type="button" onclick="goToStep(2)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (पिछला)
+          <button type="button" onclick="goToStep(3)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-3)
           </button>
-          <span class="text-muted small fw-semibold d-none d-md-inline">चरण 3 / 4: शैक्षणिक योग्यता विवरण</span>
-          <button type="button" onclick="goToStep(4)" class="btn btn-primary fw-bold px-4 py-2">
-            Next (अगला) <i class="fa-solid fa-arrow-right ms-1"></i>
+          <span class="text-muted small fw-semibold d-none d-md-inline">भाग 4 / 5: शैक्षणिक योग्यता विवरण</span>
+          <button type="button" onclick="goToStep(5)" class="btn btn-primary fw-bold px-4 py-2">
+            Next (भाग-5 खोलें) <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </div>
 
-      <!-- ==================== STEP 4: फ़ोटो, हस्ताक्षर एवं सबमिट ==================== -->
-      <div id="stepPanel4" class="step-panel d-none">
+      <!-- ==================== भाग-5: फ़ोटो, हस्ताक्षर एवं सबमिट ==================== -->
+      <div id="stepPanel5" class="step-panel d-none">
         <div class="section-card">
           <div class="section-head">भाग-5: नवीनतम फ़ोटो, हस्ताक्षर अपलोड एवं अंतिम सबमिट</div>
           <div class="section-body">
@@ -314,8 +328,8 @@
         </div>
 
         <div class="step-nav-bar">
-          <button type="button" onclick="goToStep(3)" class="btn btn-outline-secondary fw-bold px-4 py-2">
-            <i class="fa-solid fa-arrow-left me-1"></i> Previous (पिछला)
+          <button type="button" onclick="goToStep(4)" class="btn btn-outline-secondary fw-bold px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-1"></i> Previous (भाग-4)
           </button>
           <button type="button" id="finalSubmitBtn" onclick="submitApplication()" class="btn btn-success fw-bold px-5 py-2">
             <i class="fa-solid fa-paper-plane me-1"></i> आवेदन सबमिट करें (Submit)
@@ -352,7 +366,6 @@
     let photoBase64 = "";
     let signBase64 = "";
 
-    // Load dynamic schemes & org title from CMS if available
     window.addEventListener("DOMContentLoaded", async () => {
       try {
         const res = await fetch("/api/site-content");
@@ -384,12 +397,12 @@
       for (const field of requiredFields) {
         if (!field.value || !field.value.trim()) {
           field.focus();
-          alert("कृपया आगे बढ़ने से पहले सभी अनिवार्य (*) फ़ील्ड भरें।");
+          alert(`कृपया भाग-${step} के सभी अनिवार्य (*) फ़ील्ड भरें, तभी अगला भाग खुलेगा।`);
           return false;
         }
         if (field.pattern && !new RegExp(`^${field.pattern}$`).test(field.value.trim())) {
           field.focus();
-          alert("कृपया सही प्रारूप में जानकारी दर्ज करें (जैसे 12 अंकों का आधार, 10 अंकों का मोबाइल, 6 अंकों का पिन कोड)।");
+          alert("कृपया सही अंकों/प्रारूप में जानकारी भरें (जैसे 12 अंकों का आधार, 10 अंकों का मोबाइल, 6 अंकों का पिन कोड)।");
           return false;
         }
       }
@@ -397,12 +410,11 @@
     }
 
     function goToStep(targetStep) {
-      // Moving forward requires validating current step
       if (targetStep > currentStep && !validateStep(currentStep)) {
         return;
       }
 
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 5; i++) {
         document.getElementById(`stepPanel${i}`).classList.add("d-none");
         const tab = document.getElementById(`tab${i}`);
         tab.classList.remove("active", "done");
