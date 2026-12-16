@@ -8,7 +8,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
-    :root { --bpnl-blue: #0b3d75; --bpnl-dark: #07274d; --bpnl-orange: #e65100; }
+    :root { --bpnl-blue: #0b3d75; --bpnl-dark: #07274d; --bpnl-green: #1e7e34; --bpnl-orange: #e65100; }
     body { background: #eef2f7; font-family: Arial, Helvetica, sans-serif; }
     .top-header { background: linear-gradient(90deg, var(--bpnl-dark), var(--bpnl-blue)); color: #fff; padding: 14px 0; border-bottom: 4px solid var(--bpnl-orange); }
     .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
@@ -21,19 +21,53 @@
     .ctet-sub-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .ctet-sub-table th, .ctet-sub-table td { border: 1px solid #000 !important; padding: 5px 7px !important; vertical-align: middle; color: #000; }
 
-    /* UPTET Style Official Registration Form Slip CSS */
-    .reg-sheet { background: #fff; border: 1.5px solid #333; padding: 14px; color: #000; font-family: Arial, Helvetica, sans-serif; }
+    /* Official Blue & Green Registration Form Slip CSS */
+    .reg-sheet { background: #fff; border: 2px solid #0b3d75; padding: 14px; color: #000; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+    .reg-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 2.5px solid #1e7e34;
+    }
+    .reg-title-hi {
+      color: #0b3d75 !important;
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .reg-title-en {
+      color: #1e7e34 !important;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.6px;
+      margin: 2px 0;
+    }
+    .reg-sub-badge {
+      display: inline-block;
+      background: #e8f5e9 !important;
+      color: #0b3d75 !important;
+      border: 1px solid #1e7e34;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 2px 10px;
+      border-radius: 3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     .reg-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 12px; }
-    .reg-table th, .reg-table td { border: 1px solid #333 !important; padding: 4px 7px !important; vertical-align: middle; color: #000; }
-    .reg-table th { background: #f8fafc !important; font-weight: 600; }
+    .reg-table th, .reg-table td { border: 1px solid #0b3d75 !important; padding: 4.5px 7px !important; vertical-align: middle; color: #000; }
+    .reg-table th { background: #f0f7ff !important; font-weight: 700; color: #07274d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .reg-sec-bar {
-      background: #c95b42 !important;
+      background: linear-gradient(90deg, #0b3d75 0%, #1e7e34 100%) !important;
       color: #ffffff !important;
       font-weight: 700;
       text-align: center;
       font-size: 12.5px;
-      padding: 4px 8px !important;
-      letter-spacing: 0.3px;
+      padding: 5px 8px !important;
+      letter-spacing: 0.4px;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -85,7 +119,7 @@
       <form id="candidateLoginForm">
         <div class="mb-3">
           <label class="form-label fw-semibold">पंजीकरण संख्या (Registration No.) *</label>
-          <input type="text" id="loginRegNo" class="form-control text-uppercase" required placeholder="जैसे: UP202600110">
+          <input type="text" id="loginRegNo" class="form-control text-uppercase" required placeholder="जैसे: BPNL20269871">
         </div>
         <div class="mb-3">
           <label class="form-label fw-semibold">जन्मतिथि (Date of Birth) *</label>
@@ -173,7 +207,7 @@
         <div id="admitPrintBox"></div>
       </div>
 
-      <!-- UPTET-STYLE OFFICIAL REGISTRATION APPLICATION FORM RECEIPT -->
+      <!-- OFFICIAL BLUE & GREEN REGISTRATION APPLICATION FORM SLIP -->
       <div class="mb-4">
         <div class="d-flex justify-content-between align-items-center mb-2 no-print">
           <h5 class="fw-bold text-primary mb-0">पंजीकरण आवेदन प्रपत्र (Official Registration Form Slip)</h5>
@@ -213,7 +247,7 @@
       win.document.write(`<html><head><title>Official Document - BPNL</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
-          body { font-family: Arial, Helvetica, sans-serif; padding: 10px; color: #000; background: #fff; }
+          body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; padding: 10px; color: #000; background: #fff; }
           .ctet-sheet { background: #fff; border: 1.5px solid #000; padding: 12px; color: #000; }
           .ctet-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 11.5px; }
           .ctet-table th, .ctet-table td { border: 1px solid #000 !important; padding: 4px 6px !important; vertical-align: middle; color: #000; }
@@ -221,17 +255,61 @@
           .ctet-sub-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
           .ctet-sub-table th, .ctet-sub-table td { border: 1px solid #000 !important; padding: 4px 6px !important; vertical-align: middle; color: #000; }
 
-          .reg-sheet { background: #fff; border: 1.5px solid #333; padding: 12px; color: #000; }
+          .reg-sheet { background: #fff; border: 2px solid #0b3d75; padding: 12px; color: #000; }
+          .reg-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            border-bottom: 2.5px solid #1e7e34;
+          }
+          .reg-title-hi {
+            color: #0b3d75 !important;
+            font-weight: 800;
+            font-size: 22px;
+            line-height: 1.15;
+            margin: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .reg-title-en {
+            color: #1e7e34 !important;
+            font-weight: 700;
+            font-size: 12.5px;
+            letter-spacing: 0.5px;
+            margin: 2px 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .reg-sub-badge {
+            display: inline-block;
+            background: #e8f5e9 !important;
+            color: #0b3d75 !important;
+            border: 1px solid #1e7e34;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 2px 10px;
+            border-radius: 3px;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
           .reg-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-size: 11.5px; }
-          .reg-table th, .reg-table td { border: 1px solid #333 !important; padding: 3.5px 6px !important; vertical-align: middle; color: #000; }
-          .reg-table th { background: #f8fafc !important; font-weight: 600; }
+          .reg-table th, .reg-table td { border: 1px solid #0b3d75 !important; padding: 3.5px 6px !important; vertical-align: middle; color: #000; }
+          .reg-table th {
+            background: #f0f7ff !important;
+            font-weight: 700;
+            color: #07274d !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
           .reg-sec-bar {
-            background: #c95b42 !important;
+            background: linear-gradient(90deg, #0b3d75 0%, #1e7e34 100%) !important;
             color: #ffffff !important;
             font-weight: 700;
             text-align: center;
             font-size: 12px;
-            padding: 3.5px 8px !important;
+            padding: 4px 8px !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
@@ -428,8 +506,8 @@
       }
 
       const logoMarkup = siteLogo
-        ? `<img src="${siteLogo}" style="max-height:54px; max-width:120px; object-fit:contain;">`
-        : `<div style="width:54px;height:54px;border-radius:50%;border:2px solid #0b3d75;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#0b3d75;font-size:14px;">BPNL</div>`;
+        ? `<img src="${siteLogo}" style="max-height:68px; max-width:140px; object-fit:contain;">`
+        : `<div style="width:66px;height:66px;border-radius:50%;border:2.5px solid #0b3d75;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#0b3d75;font-size:16px;">BPNL</div>`;
 
       // RENDER CTET-STYLE OFFICIAL ADMIT CARD
       if (a.payment_status === 'PAID' && Number(a.admit_issued) === 1) {
@@ -587,23 +665,24 @@
         `;
       }
 
-      // RENDER UPTET-STYLE OFFICIAL REGISTRATION FORM SLIP
+      // RENDER BLUE & GREEN REGISTRATION FORM SLIP WITH LARGE HEADER NEXT TO LOGO
       const nowPrintStr = new Date().toLocaleString('en-IN');
       const subDateStr = a.created_at || nowPrintStr;
 
       document.getElementById('slipPrintBox').innerHTML = `
         <div class="reg-sheet">
-          <div class="d-flex align-items-center justify-content-between mb-2">
-            <div style="width:120px;">${logoMarkup}</div>
-            <div class="text-center flex-grow-1">
-              <div class="fw-bold" style="font-size:16px;">भारतीय पशुपालन निगम लिमिटेड</div>
-              <div class="fw-bold" style="font-size:13px;">BHARATIYA PASHUPALAN NIGAM LIMITED — आवेदन विवरण 2026-27</div>
+          <!-- Logo + Large Heading Right Next to Logo (Front Page Style) -->
+          <div class="reg-brand-row">
+            <div style="flex-shrink:0;">${logoMarkup}</div>
+            <div>
+              <h2 class="reg-title-hi">भारतीय पशुपालन निगम लिमिटेड</h2>
+              <div class="reg-title-en">BHARATIYA PASHUPALAN NIGAM LIMITED</div>
+              <div class="reg-sub-badge">आवेदन विवरण 2026-27</div>
             </div>
-            <div style="width:120px;"></div>
           </div>
 
           <div class="d-flex justify-content-between align-items-center px-1 mb-1" style="font-size:12.5px;">
-            <div><strong>Registration No:</strong> &nbsp;&nbsp; <span class="fw-bold">${a.reg_no}</span></div>
+            <div><strong style="color:#0b3d75;">Registration No:</strong> &nbsp;&nbsp; <span class="fw-bold" style="color:#1e7e34; font-size:14px;">${a.reg_no}</span></div>
             <div><span class="barcode-bars"></span></div>
           </div>
 
@@ -621,7 +700,7 @@
             </tr>
             <tr>
               <th>Application Status</th>
-              <td>${a.payment_status === 'PAID' ? 'SUBMITTED &amp; FEE PAID' : 'REGISTERED (FEE PENDING)'}</td>
+              <td class="fw-bold" style="color:${a.payment_status === 'PAID' ? '#1e7e34' : '#0b3d75'};">${a.payment_status === 'PAID' ? 'SUBMITTED &amp; FEE PAID' : 'REGISTERED (FEE PENDING)'}</td>
               <th>Nationality</th>
               <td>INDIAN</td>
             </tr>
@@ -722,9 +801,9 @@
             </tr>
             <tr>
               <th>Amount</th>
-              <td class="fw-bold">₹ ${payableFee}</td>
+              <td class="fw-bold" style="color:#1e7e34;">₹ ${payableFee}</td>
               <th>Payment Status</th>
-              <td class="fw-bold">${a.payment_status}</td>
+              <td class="fw-bold" style="color:${a.payment_status === 'PAID' ? '#1e7e34' : '#0b3d75'};">${a.payment_status}</td>
             </tr>
 
             <tr><td colspan="4" class="reg-sec-bar">Document Uploaded</td></tr>
@@ -734,10 +813,10 @@
             </tr>
             <tr>
               <td colspan="2" class="text-center py-2" style="height:145px;">
-                ${a.photo_data ? `<img src="${a.photo_data}" style="width:110px; height:132px; object-fit:contain; border:1px solid #999;">` : '-'}
+                ${a.photo_data ? `<img src="${a.photo_data}" style="width:110px; height:132px; object-fit:contain; border:1px solid #0b3d75;">` : '-'}
               </td>
               <td colspan="2" class="text-center py-2" style="height:145px;">
-                ${a.sign_data ? `<img src="${a.sign_data}" style="width:180px; height:65px; object-fit:contain; border:1px solid #999;">` : '-'}
+                ${a.sign_data ? `<img src="${a.sign_data}" style="width:180px; height:65px; object-fit:contain; border:1px solid #0b3d75;">` : '-'}
               </td>
             </tr>
 
@@ -749,8 +828,8 @@
             </tr>
 
             <tr>
-              <td colspan="2" class="fw-bold">Submission Date: ${subDateStr}</td>
-              <td colspan="2" class="fw-bold text-end">Print Date: ${nowPrintStr}</td>
+              <td colspan="2" class="fw-bold" style="color:#0b3d75;">Submission Date: ${subDateStr}</td>
+              <td colspan="2" class="fw-bold text-end" style="color:#1e7e34;">Print Date: ${nowPrintStr}</td>
             </tr>
           </table>
         </div>
