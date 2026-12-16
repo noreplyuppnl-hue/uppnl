@@ -105,7 +105,7 @@ export default {
       }
     }
 
-    // 3. Applications API (List, Delete, Import, Bulk Admit Card, Test Allow & Custom Result)
+    // 3. Applications API (List, Delete, Mark Paid/Unpaid, Import, Bulk Admit Card, Test Allow & Custom Result)
     if ((url.pathname === "/api/apply" || url.pathname === "/api/register") && request.method === "POST") {
       try {
         const data = await request.json();
@@ -122,7 +122,24 @@ export default {
           return Response.json({ success: true });
         }
 
-        // BULK IMPORT CANDIDATES FROM CSV / JSON
+        if (data.action === "mark_paid") {
+          if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          const txnId = `ADMIN_${Date.now()}`;
+          await env.DB.prepare(
+            "UPDATE applications SET payment_status = 'PAID', transaction_id = ?, payment_account = 'Admin Manual' WHERE id = ?"
+          ).bind(txnId, data.id).run();
+          return Response.json({ success: true });
+        }
+
+        if (data.action === "mark_unpaid") {
+          if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
+          await env.DB.prepare(
+            "UPDATE applications SET payment_status = 'UNPAID', transaction_id = '', payment_account = '', admit_issued = 0 WHERE id = ?"
+          ).bind(data.id).run();
+          return Response.json({ success: true });
+        }
+
+        // BULK IMPORT CANDIDATES (Starts from BPNL20269871 if reg_no is empty)
         if (data.action === "import_candidates") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           const rows = Array.isArray(data.records) ? data.records : [];
@@ -134,11 +151,13 @@ export default {
             if (cfgRow) cfg = JSON.parse(cfgRow.content_json);
           } catch (e) {}
 
-          const lastRow = await env.DB.prepare("SELECT reg_no FROM applications ORDER BY id DESC LIMIT 1").first();
-          let nextSeq = 110;
-          if (lastRow && lastRow.reg_no && lastRow.reg_no.startsWith("UP2026")) {
-            const numPart = parseInt(lastRow.reg_no.replace("UP2026", ""), 10);
-            if (!isNaN(numPart) && numPart >= 110) nextSeq = numPart + 1;
+          const lastBpnl = await env.DB.prepare(
+            "SELECT reg_no FROM applications WHERE reg_no LIKE 'BPNL2026%' ORDER BY id DESC LIMIT 1"
+          ).first();
+          let nextSeq = 9871;
+          if (lastBpnl && lastBpnl.reg_no) {
+            const numPart = parseInt(lastBpnl.reg_no.replace("BPNL2026", ""), 10);
+            if (!isNaN(numPart) && numPart >= 9871) nextSeq = numPart + 1;
           }
 
           let importedCount = 0;
@@ -149,7 +168,7 @@ export default {
 
             let regNo = String(item.reg_no || item["Registration No"] || item["Reg No"] || "").trim().toUpperCase();
             if (!regNo) {
-              regNo = `UP2026${String(nextSeq).padStart(5, "0")}`;
+              regNo = `BPNL2026${nextSeq}`;
               nextSeq++;
             }
 
@@ -215,7 +234,6 @@ export default {
           return Response.json({ success: true, imported: importedCount });
         }
 
-        // Single Admit Card Issue
         if (data.action === "issue_admit") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           const appRow = await env.DB.prepare("SELECT payment_status FROM applications WHERE id = ?").bind(data.id).first();
@@ -227,7 +245,6 @@ export default {
           return Response.json({ success: true });
         }
 
-        // BULK ISSUE ADMIT CARD FOR ALL PAID CANDIDATES AT ONCE
         if (data.action === "bulk_issue_admit") {
           if (data.password !== "admin123") return Response.json({ success: false, error: "गलत एडमिन पासवर्ड" }, { status: 401 });
           await env.DB.prepare(
@@ -297,7 +314,7 @@ export default {
           return Response.json({ success: true });
         }
 
-        // New Registration Insert
+        // NEW REGISTRATION INSERT: STARTS FROM BPNL20269871
         let cfg = {};
         try {
           const cfgRow = await env.DB.prepare("SELECT content_json FROM site_data WHERE id = 1").first();
@@ -305,13 +322,15 @@ export default {
         } catch (e) {}
         const currentFee = getCategoryFee(cfg, data.category);
 
-        const lastRow = await env.DB.prepare("SELECT reg_no FROM applications ORDER BY id DESC LIMIT 1").first();
-        let nextSeq = 110;
-        if (lastRow && lastRow.reg_no && lastRow.reg_no.startsWith("UP2026")) {
-          const numPart = parseInt(lastRow.reg_no.replace("UP2026", ""), 10);
-          if (!isNaN(numPart) && numPart >= 110) nextSeq = numPart + 1;
+        const lastBpnl = await env.DB.prepare(
+          "SELECT reg_no FROM applications WHERE reg_no LIKE 'BPNL2026%' ORDER BY id DESC LIMIT 1"
+        ).first();
+        let nextSeq = 9871;
+        if (lastBpnl && lastBpnl.reg_no) {
+          const numPart = parseInt(lastBpnl.reg_no.replace("BPNL2026", ""), 10);
+          if (!isNaN(numPart) && numPart >= 9871) nextSeq = numPart + 1;
         }
-        const regNo = `UP2026${String(nextSeq).padStart(5, "0")}`;
+        const regNo = `BPNL2026${nextSeq}`;
 
         await env.DB.prepare(
           `INSERT INTO applications (
